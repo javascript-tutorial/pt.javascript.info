@@ -150,6 +150,15 @@ lexenv-makearmy-while-fixed.svg:
     position: left
   "while iteration":
     text: "iteração do while"
+recursion-pow.svg:
+  "Yes":
+    text: "Sim"
+    position: center
+  "No":
+    text: "Não"
+    position: center
+  "recursive call until n==1":
+    text: "chamada recursiva até n==1"
     position: left
 array-pop.svg:
   "clear":
