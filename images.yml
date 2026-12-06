@@ -177,6 +177,9 @@ array-shift.svg:
   "to the left":
     text: "para a esquerda"
     position: left
+dom-class-hierarchy.svg:
+  "Document as a whole":
+    text: "Documento como um todo"
 websocket-handshake.svg:
 long-polling.svg:
 xhr-another-domain.svg:
