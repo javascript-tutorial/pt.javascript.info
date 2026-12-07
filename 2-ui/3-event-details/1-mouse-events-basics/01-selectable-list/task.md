@@ -15,4 +15,4 @@ A demonstração:
 
 P.S. Para esta tarefa podemos supor que os itens da lista são só texto. Sem tags aninhadas.
 
-P.P.S. Previna a seleção nativa do navegador do texto nos cliques.
+P.P.S. Impeça a seleção de texto nativa do navegador ao clicar.

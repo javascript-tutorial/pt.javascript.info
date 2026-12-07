@@ -65,7 +65,7 @@ Os valores possíveis de `event.button` são:
 | Botão X1 (voltar) | 3 |
 | Botão X2 (avançar) | 4 |
 
-A maioria dos dispositivos de mouse só tem os botões esquerdo e direito, então os valores possíveis são `0` ou `2`. Dispositivos touch também geram eventos parecidos quando se toca neles.
+A maioria dos dispositivos de mouse só tem os botões esquerdo e direito, então os valores possíveis são `0` ou `2`. Dispositivos sensíveis ao toque também geram eventos parecidos quando se toca neles.
 
 Há também a propriedade `event.buttons`, que tem todos os botões pressionados no momento como um inteiro, um bit por botão. Na prática essa propriedade é muito raramente usada, você pode encontrar detalhes no [MDN](mdn:/api/MouseEvent/buttons) se precisar dela algum dia.
 
@@ -76,7 +76,7 @@ Código antigo pode usar a propriedade `event.which`, que é uma forma antiga e 
 - `event.which == 2` -- botão do meio,
 - `event.which == 3` -- botão direito.
 
-Atualmente, `event.which` está obsoleto, não devemos usá-la.
+Atualmente, `event.which` está obsoleta, não devemos usá-la.
 ```
 
 ## Modificadores: shift, alt, ctrl e meta
@@ -141,7 +141,7 @@ Já cobrimos a diferença entre elas no capítulo <info:coordinates>.
 
 Resumindo, as coordenadas relativas ao documento `pageX/Y` são contadas a partir do canto superior esquerdo do documento, e não mudam quando a página é rolada, enquanto `clientX/Y` são contadas a partir do canto superior esquerdo da janela atual. Quando a página é rolada, elas mudam.
 
-Por exemplo, se temos uma janela do tamanho 500x500, e o mouse está no canto superior esquerdo, então `clientX` e `clientY` são `0`, não importa como a página seja rolada.
+Por exemplo, se temos uma janela de tamanho 500x500, e o mouse está no canto superior esquerdo, então `clientX` e `clientY` são `0`, não importa como a página seja rolada.
 
 E se o mouse está no centro, então `clientX` e `clientY` são `250`, não importa em qual lugar do documento isso seja. Elas são parecidas com `position:fixed` nesse aspecto.
 
@@ -149,7 +149,7 @@ E se o mouse está no centro, então `clientX` e `clientY` são `250`, não impo
 Mova o mouse sobre o campo de entrada para ver `clientX/clientY` (o exemplo está num `iframe`, então as coordenadas são relativas a esse `iframe`):
 
 ```html autorun height=50
-<input onmousemove="this.value=event.clientX+':'+event.clientY" value="Mouse sobre mim">
+<input onmousemove="this.value=event.clientX+':'+event.clientY" value="Passe o mouse sobre mim">
 ```
 ````
 
@@ -202,7 +202,7 @@ Eventos de mouse têm as seguintes propriedades:
 
 - Botão: `button`.
 - Teclas modificadoras (`true` se pressionadas): `altKey`, `ctrlKey`, `shiftKey` e `metaKey` (Mac).
-  - Se você quiser tratar `key:Ctrl`, não esqueça dos usuários de Mac, eles geralmente usam `key:Cmd`, então é melhor verificar `if (e.metaKey || e.ctrlKey)`.
+  - Se você quiser tratar `key:Ctrl`, não se esqueça dos usuários de Mac, eles geralmente usam `key:Cmd`, então é melhor verificar `if (e.metaKey || e.ctrlKey)`.
 
 - Coordenadas relativas à janela: `clientX/clientY`.
 - Coordenadas relativas ao documento: `pageX/pageY`.
