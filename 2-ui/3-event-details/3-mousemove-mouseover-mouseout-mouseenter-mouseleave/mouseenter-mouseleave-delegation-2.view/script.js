@@ -33,7 +33,7 @@ table.onmouseout = function(event) {
 
   while (relatedTarget) {
     // sobe a cadeia de pais e verifica – se ainda estamos dentro de currentElem
-    // então essa é uma transição interna – ignoramos ela
+    // então essa é uma transição interna – ignoramos
     if (relatedTarget == currentElem) return;
 
     relatedTarget = relatedTarget.parentNode;

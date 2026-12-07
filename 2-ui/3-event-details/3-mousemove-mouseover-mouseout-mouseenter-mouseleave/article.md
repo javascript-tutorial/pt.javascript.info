@@ -4,7 +4,7 @@ Vamos entrar em mais detalhes sobre os eventos que acontecem quando o mouse se m
 
 ## Eventos mouseover/mouseout, relatedTarget
 
-O evento `mouseover` acontece quando um cursor de mouse entra sobre um elemento, e `mouseout` -- quando ele o deixa.
+O evento `mouseover` acontece quando o cursor do mouse passa sobre um elemento, e `mouseout` -- quando ele o deixa.
 
 ![](mouseover-mouseout.svg)
 
@@ -125,7 +125,7 @@ Se há algumas ações ao deixar o elemento pai, por exemplo uma animação que 
 
 Para evitar isso, podemos verificar `relatedTarget` no manipulador e, se o mouse ainda estiver dentro do elemento, então ignorar tal evento.
 
-Alternativamente, podemos usar outros eventos: `mouseenter` e `mouseleave`, que vamos cobrir agora, já que eles não têm esses problemas.
+Alternativamente, podemos usar outros eventos: `mouseenter` e `mouseleave`, que vamos tratar agora, já que eles não têm esses problemas.
 
 ## Eventos mouseenter e mouseleave
 
@@ -183,11 +183,11 @@ Aqui estão eles em ação. Conforme o mouse percorre os elementos desta tabela,
 [codetabs height=480 src="mouseenter-mouseleave-delegation"]
 ```
 
-No nosso caso, gostaríamos de tratar as transições entre células `<td>` da tabela: entrar numa célula e saí-la. Outras transições, como dentro da célula ou fora de qualquer célula, não nos interessam. Vamos filtrá-las.
+No nosso caso, gostaríamos de tratar as transições entre células `<td>` da tabela: entrar numa célula e sair dela. Outras transições, como dentro da célula ou fora de qualquer célula, não nos interessam. Vamos filtrá-las.
 
 Aqui está o que podemos fazer:
 
-- Lembrar o `<td>` atualmente destacado numa variável, vamos chamá-la de `currentElem`.
+- Guardar o `<td>` atualmente destacado numa variável, vamos chamá-la de `currentElem`.
 - No `mouseover` -- ignorar o evento se ainda estivermos dentro do `<td>` atual.
 - No `mouseout` -- ignorar se não deixamos o `<td>` atual.
 
