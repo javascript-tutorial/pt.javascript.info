@@ -19,7 +19,7 @@
       event.preventDefault(); // previne o início da seleção (ação do navegador)
 
       let shiftX = event.clientX - thumb.getBoundingClientRect().left;
-      // shiftY não é necessário, o controle deslizante só se move horizontalmente
+      // shiftY não é necessário, o marcador só se move horizontalmente
 
       document.addEventListener('mousemove', onMouseMove);
       document.addEventListener('mouseup', onMouseUp);
@@ -27,7 +27,7 @@
       function onMouseMove(event) {
         let newLeft = event.clientX - shiftX - slider.getBoundingClientRect().left;
 
-        // o cursor está fora do slider => mantém o controle dentro dos limites
+        // o cursor está fora do controle deslizante => mantém o marcador dentro dos limites
         if (newLeft < 0) {
           newLeft = 0;
         }

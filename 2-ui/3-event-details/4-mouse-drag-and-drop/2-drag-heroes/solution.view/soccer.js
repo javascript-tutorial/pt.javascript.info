@@ -25,7 +25,7 @@ document.addEventListener('mousedown', function(event) {
   }
 
   // no início do arrasto:
-  //   lembra o deslocamento inicial
+  //   guarda o deslocamento inicial
   //   move o elemento para position:fixed e filho direto do body
   function startDrag(element, clientX, clientY) {
     if(isDragging) {

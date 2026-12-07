@@ -6,13 +6,13 @@ No padrão HTML moderno há uma [seção sobre Drag and Drop](https://html.spec.
 
 Esses eventos nos permitem suportar tipos especiais de drag'n'drop, como tratar o arrastar de um arquivo do gerenciador de arquivos do sistema operacional e soltá-lo na janela do navegador. Então o JavaScript pode acessar o conteúdo de tais arquivos.
 
-Mas os eventos nativos de Drag também têm limitações. Por exemplo, não podemos prevenir o arrasto a partir de uma certa área. Também não podemos fazer o arrasto ser só "horizontal" ou "vertical". E há muitas outras tarefas de drag'n'drop que não podem ser feitas usando-os. Além disso, o suporte de dispositivos móveis para tais eventos é muito fraco.
+Mas os eventos nativos de Drag também têm limitações. Por exemplo, não podemos impedir o arrasto a partir de uma certa área. Também não podemos fazer o arrasto ser só "horizontal" ou "vertical". E há muitas outras tarefas de drag'n'drop que não podem ser feitas usando-os. Além disso, o suporte de dispositivos móveis para tais eventos é muito fraco.
 
 Então aqui vamos ver como implementar Drag'n'Drop usando eventos de mouse.
 
 ## Algoritmo de Drag'n'Drop
 
-O algoritmo básico de Drag'n'Drop parece assim:
+O algoritmo básico de Drag'n'Drop é assim:
 
 1. No `mousedown` - prepare o elemento para ser movido, se necessário (talvez criar um clone dele, adicionar uma classe a ele ou qualquer coisa assim).
 2. Então no `mousemove` mova-o mudando `left/top` com `position:absolute`.
@@ -110,7 +110,7 @@ Por exemplo, se começarmos a arrastar pela borda da bola, então o cursor dever
 
 Vamos atualizar nosso algoritmo:
 
-1. Quando um visitante pressiona o botão (`mousedown`) - lembre a distância do cursor até o canto superior esquerdo da bola nas variáveis `shiftX/shiftY`. Vamos manter essa distância durante o arrasto.
+1. Quando um visitante pressiona o botão (`mousedown`) - guarde a distância do cursor até o canto superior esquerdo da bola nas variáveis `shiftX/shiftY`. Vamos manter essa distância durante o arrasto.
 
     Para obter esses deslocamentos podemos subtrair as coordenadas:
 
@@ -190,7 +190,7 @@ Precisamos saber:
 - onde o elemento foi solto ao final do Drag'n'Drop -- para fazer a ação correspondente,
 - e, de preferência, saber sobre qual soltável estamos arrastando, para destacá-lo.
 
-A solução é meio interessante e só um pouco complicada, então vamos cobri-la aqui.
+A solução é um tanto interessante e só um pouco complicada, então vamos abordá-la aqui.
 
 Qual pode ser a primeira ideia? Provavelmente definir manipuladores de `mouseover/mouseup` nos possíveis soltáveis?
 
@@ -213,7 +213,7 @@ Por exemplo, abaixo há dois elementos `<div>`, um vermelho no topo do azul (cob
 <div style="background:red" onmouseover="alert('sobre o vermelho!')"></div>
 ```
 
-O mesmo com um elemento arrastável. A bola está sempre no topo sobre os outros elementos, então os eventos acontecem nela. Quaisquer manipuladores que definirmos nos elementos inferiores, eles não vão funcionar.
+O mesmo vale para um elemento arrastável. A bola está sempre no topo, sobre os outros elementos, então os eventos acontecem nela. Nenhum manipulador que definirmos nos elementos de baixo vai funcionar.
 
 É por isso que a ideia inicial de colocar manipuladores nos possíveis soltáveis não funciona na prática. Eles não serão executados.
 
@@ -289,7 +289,7 @@ Consideramos um algoritmo básico de Drag'n'Drop.
 Os componentes principais:
 
 1. Fluxo de eventos: `ball.mousedown` -> `document.mousemove` -> `ball.mouseup` (não se esqueça de cancelar o `ondragstart` nativo).
-2. No início do arrasto -- lembre o deslocamento inicial do cursor em relação ao elemento: `shiftX/shiftY` e mantenha-o durante o arrasto.
+2. No início do arrasto -- guarde o deslocamento inicial do cursor em relação ao elemento: `shiftX/shiftY` e mantenha-o durante o arrasto.
 3. Detecte elementos soltáveis sob o cursor usando `document.elementFromPoint`.
 
 Podemos construir muita coisa sobre essa base.
