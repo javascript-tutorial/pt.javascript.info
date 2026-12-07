@@ -2,7 +2,7 @@ importance: 5
 
 ---
 
-# Hotkeys estendidas
+# Atalhos de teclado estendidos
 
 Crie uma função `runOnKeys(func, code1, code2, ... code_n)` que executa `func` quando as teclas com os códigos `code1`, `code2`, ..., `code_n` são pressionadas simultaneamente.
 

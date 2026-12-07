@@ -11,7 +11,7 @@
       document.addEventListener('keydown', function(event) {
         pressed.add(event.code);
 
-        for (let code of codes) { // todas as teclas estão no set?
+        for (let code of codes) { // todas as teclas estão no conjunto?
           if (!pressed.has(code)) {
             return;
           }
@@ -21,9 +21,9 @@
 
         // durante o alert, se o visitante liberar as teclas,
         // o JavaScript não recebe o evento "keyup"
-        // e o set pressed vai continuar assumindo que a tecla está pressionada
-        // então, para evitar teclas "coladas", resetamos o status
-        // se o usuário quiser executar a hotkey novamente - deixe-o pressionar todas as teclas de novo
+        // e o conjunto pressed vai continuar assumindo que a tecla está pressionada
+        // então, para evitar teclas "presas", resetamos o status
+        // se o usuário quiser executar o atalho de teclado novamente - deixe-o pressionar todas as teclas de novo
         pressed.clear();
 
         func();

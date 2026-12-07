@@ -4,7 +4,7 @@ Antes de falarmos sobre teclado, note que em dispositivos modernos existem outra
 
 Então, se quisermos rastrear qualquer entrada em um campo `<input>`, os eventos de teclado não são suficientes. Existe outro evento chamado `input` para rastrear alterações de um campo `<input>`, por qualquer meio. E ele pode ser uma escolha melhor para essa tarefa. Vamos cobri-lo mais adiante no capítulo <info:events-change-input>.
 
-Eventos de teclado devem ser usados quando queremos tratar ações de teclado (teclado virtual também conta). Por exemplo, para reagir às teclas de seta `key:Up` e `key:Down` ou hotkeys (incluindo combinações de teclas).
+Eventos de teclado devem ser usados quando queremos tratar ações de teclado (teclado virtual também conta). Por exemplo, para reagir às teclas de seta `key:Up` e `key:Down` ou atalhos de teclado (incluindo combinações de teclas).
 
 
 ## Área de teste [#keyboard-test-stand]
@@ -71,9 +71,9 @@ E se uma tecla não gerar nenhum caractere? Por exemplo, `key:Shift` ou `key:F1`
 
 Note que `event.code` especifica exatamente qual tecla foi pressionada. Por exemplo, a maioria dos teclados tem duas teclas `key:Shift`: uma à esquerda e outra à direita. O `event.code` nos diz exatamente qual delas foi pressionada, e `event.key` é responsável pelo "significado" da tecla: o que ela é (um "Shift").
 
-Digamos que queremos tratar uma hotkey: `key:Ctrl+Z` (ou `key:Cmd+Z` no Mac). A maioria dos editores de texto associa a ação "Desfazer" a ela. Podemos definir um listener em `keydown` e verificar qual tecla foi pressionada.
+Digamos que queremos tratar um atalho de teclado: `key:Ctrl+Z` (ou `key:Cmd+Z` no Mac). A maioria dos editores de texto associa a ação "Desfazer" a ela. Podemos definir um manipulador em `keydown` e verificar qual tecla foi pressionada.
 
-Existe um dilema aqui: nesse listener, devemos verificar o valor de `event.key` ou de `event.code`?
+Existe um dilema aqui: nesse manipulador, devemos verificar o valor de `event.key` ou de `event.code`?
 
 Por um lado, o valor de `event.key` é um caractere, ele muda dependendo do idioma. Se o visitante tem vários idiomas no sistema operacional e troca entre eles, a mesma tecla gera caracteres diferentes. Então faz sentido verificar `event.code`, que é sempre o mesmo.
 
@@ -107,17 +107,17 @@ Então, `event.code` pode corresponder a um caractere errado para um layout ines
 
 Para rastrear com confiabilidade caracteres dependentes de layout, `event.key` pode ser a melhor forma.
 
-Por outro lado, `event.code` tem o benefício de permanecer sempre o mesmo, ligado à localização física da tecla. Então hotkeys que dependem dele funcionam bem mesmo em caso de troca de idioma.
+Por outro lado, `event.code` tem o benefício de permanecer sempre o mesmo, ligado à localização física da tecla. Então atalhos de teclado que dependem dele funcionam bem mesmo em caso de troca de idioma.
 
 Queremos tratar teclas dependentes de layout? Então `event.key` é o caminho.
 
-Ou queremos que uma hotkey funcione mesmo depois de uma troca de idioma? Então `event.code` pode ser melhor.
+Ou queremos que um atalho de teclado funcione mesmo depois de uma troca de idioma? Então `event.code` pode ser melhor.
 
-## Auto-repeat
+## Repetição automática
 
 Se uma tecla for mantida pressionada por tempo suficiente, ela começa a "auto-repetir": o `keydown` é acionado repetidamente, e então quando ela é liberada finalmente recebemos `keyup`. Então é meio normal ter muitos `keydown` e um único `keyup`.
 
-Para eventos acionados por auto-repeat, o objeto de evento tem a propriedade `event.repeat` definida como `true`.
+Para eventos acionados pela repetição automática, o objeto de evento tem a propriedade `event.repeat` definida como `true`.
 
 
 ## Ações padrão
@@ -187,7 +187,7 @@ Pressionar uma tecla sempre gera um evento de teclado, seja ela uma tecla de sí
 
 Eventos de teclado:
 
-- `keydown` -- ao pressionar a tecla (auto-repete se a tecla for mantida pressionada por muito tempo),
+- `keydown` -- ao pressionar a tecla (repete automaticamente se a tecla for mantida pressionada por muito tempo),
 - `keyup` -- ao liberar a tecla.
 
 Principais propriedades de evento de teclado:
@@ -195,6 +195,6 @@ Principais propriedades de evento de teclado:
 - `code` -- o "código da tecla" (`"KeyA"`, `"ArrowLeft"` e assim por diante), específico da localização física da tecla no teclado.
 - `key` -- o caractere (`"A"`, `"a"` e assim por diante), para teclas sem caractere, como `key:Esc`, geralmente tem o mesmo valor que `code`.
 
-No passado, eventos de teclado eram às vezes usados para rastrear a entrada do usuário em campos de formulário. Isso não é confiável, porque a entrada pode vir de diversas fontes. Temos os eventos `input` e `change` para tratar qualquer entrada (cobertos mais adiante no capítulo <info:events-change-input>). Eles são acionados depois de qualquer tipo de entrada, incluindo copiar e colar ou reconhecimento de voz.
+No passado, eventos de teclado eram às vezes usados para rastrear a entrada do usuário em campos de formulário. Isso não é confiável, porque a entrada pode vir de diversas fontes. Temos os eventos `input` e `change` para tratar qualquer entrada (abordados mais adiante no capítulo <info:events-change-input>). Eles são acionados depois de qualquer tipo de entrada, incluindo copiar e colar ou reconhecimento de voz.
 
-Devemos usar eventos de teclado quando realmente queremos o teclado. Por exemplo, para reagir a hotkeys ou teclas especiais.
+Devemos usar eventos de teclado quando realmente queremos o teclado. Por exemplo, para reagir a atalhos de teclado ou teclas especiais.
