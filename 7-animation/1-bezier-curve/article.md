@@ -1,207 +1,207 @@
-# Bezier curve
+# Curva Bezier
 
-Bezier curves are used in computer graphics to draw shapes, for CSS animation and in many other places.
+Curvas Bezier são usadas em computação gráfica para desenhar formas, para animação CSS e em muitos outros lugares.
 
-They are a very simple thing, worth to study once and then feel comfortable in the world of vector graphics and advanced animations.
+Elas são uma coisa bem simples, que vale a pena estudar uma vez e depois se sentir confortável no mundo dos gráficos vetoriais e das animações avançadas.
 
-```smart header="Some theory, please"
-This article provides a theoretical, but very needed insight into what Bezier curves are, while [the next one](info:css-animations#bezier-curve) shows how we can use them for CSS animations.
+```smart header="Um pouco de teoria, por favor"
+Este artigo traz uma visão teórica, mas bastante necessária, do que são as curvas Bezier, enquanto [o próximo](info:css-animations#bezier-curve) mostra como podemos usá-las em animações CSS.
 
-Please take your time to read and understand the concept, it'll serve you well.
+Reserve um tempo para ler e entender o conceito, vai valer a pena.
 ```
 
-## Control points
+## Pontos de controle
 
-A [bezier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) is defined by control points.
+Uma [curva Bezier](https://pt.wikipedia.org/wiki/Curva_de_B%C3%A9zier) é definida por pontos de controle.
 
-There may be 2, 3, 4 or more.
+Pode haver 2, 3, 4 ou mais.
 
-For instance, two points curve:
+Por exemplo, uma curva de dois pontos:
 
 ![](bezier2.svg)
 
-Three points curve:
+Curva de três pontos:
 
 ![](bezier3.svg)
 
-Four points curve:
+Curva de quatro pontos:
 
 ![](bezier4.svg)
 
-If you look closely at these curves, you can immediately notice:
+Se você observar essas curvas com atenção, pode notar imediatamente:
 
-1. **Points are not always on curve.** That's perfectly normal, later we'll see how the curve is built.
-2. **The curve order equals the number of points minus one**.
-For two points we have a linear curve (that's a straight line), for three points -- quadratic curve (parabolic), for four points -- cubic curve.
-3. **A curve is always inside the [convex hull](https://en.wikipedia.org/wiki/Convex_hull) of control points:**
+1. **Os pontos nem sempre estão sobre a curva.** Isso é perfeitamente normal, mais adiante veremos como a curva é construída.
+2. **A ordem da curva é igual ao número de pontos menos um**.
+Para dois pontos temos uma curva linear (uma linha reta), para três pontos -- uma curva quadrática (parabólica), para quatro pontos -- uma curva cúbica.
+3. **Uma curva está sempre dentro do [invólucro convexo](https://pt.wikipedia.org/wiki/Fecho_convexo) dos pontos de controle:**
 
     ![](bezier4-e.svg) ![](bezier3-e.svg)
 
-Because of that last property, in computer graphics it's possible to optimize intersection tests. If convex hulls do not intersect, then curves do not either. So checking for the convex hulls intersection first can give a very fast "no intersection" result. Checking the intersection of convex hulls is much easier, because they are rectangles, triangles and so on (see the picture above), much simpler figures than the curve.
+Por causa dessa última propriedade, em computação gráfica é possível otimizar testes de interseção. Se os invólucros convexos não se intersectam, então as curvas também não se intersectam. Então verificar a interseção dos invólucros convexos primeiro pode dar um resultado "sem interseção" bem rápido. Verificar a interseção dos invólucros convexos é muito mais fácil, porque eles são retângulos, triângulos e assim por diante (veja a imagem acima), figuras muito mais simples do que a curva.
 
-**The main value of Bezier curves for drawing -- by moving the points the curve is changing *in intuitively obvious way*.**
+**O principal valor das curvas Bezier para desenho -- ao mover os pontos a curva muda *de uma forma intuitivamente óbvia*.**
 
-Try to move control points using a mouse in the example below:
+Tente mover os pontos de controle usando o mouse no exemplo abaixo:
 
 [iframe src="demo.svg?nocpath=1&p=0,0,0.5,0,0.5,1,1,1" height=370]
 
-**As you can notice, the curve stretches along the tangential lines 1 -> 2 and 3 -> 4.**
+**Como você pode notar, a curva se estica ao longo das linhas tangentes 1 -> 2 e 3 -> 4.**
 
-After some practice it becomes obvious how to place points to get the needed curve. And by connecting several curves we can get practically anything.
+Depois de alguma prática fica óbvio como posicionar os pontos para obter a curva desejada. E conectando várias curvas podemos obter praticamente qualquer coisa.
 
-Here are some examples:
+Aqui estão alguns exemplos:
 
 ![](bezier-car.svg) ![](bezier-letter.svg) ![](bezier-vase.svg)
 
-## De Casteljau's algorithm
+## Algoritmo de De Casteljau
 
-There's a mathematical formula for Bezier curves, but let's cover it a bit later, because
-[De Casteljau's algorithm](https://en.wikipedia.org/wiki/De_Casteljau%27s_algorithm) is identical to the mathematical definition and visually shows how it is constructed.
+Existe uma fórmula matemática para curvas Bezier, mas vamos tratar disso um pouco mais tarde, porque
+o [algoritmo de De Casteljau](https://pt.wikipedia.org/wiki/Algoritmo_de_De_Casteljau) é idêntico à definição matemática e mostra visualmente como ela é construída.
 
-First let's see the 3-points example.
+Primeiro vamos ver o exemplo de 3 pontos.
 
-Here's the demo, and the explanation follow.
+Aqui está a demonstração, e a explicação vem a seguir.
 
-Control points (1,2 and 3) can be moved by the mouse. Press the "play" button to run it.
+Os pontos de controle (1, 2 e 3) podem ser movidos com o mouse. Pressione o botão "play" para executá-la.
 
 [iframe src="demo.svg?p=0,0,0.5,1,1,0&animate=1" height=370]
 
-**De Casteljau's algorithm of building the 3-point bezier curve:**
+**Algoritmo de De Casteljau para construir a curva bezier de 3 pontos:**
 
-1. Draw control points. In the demo above they are labeled: `1`, `2`, `3`.
-2. Build segments between control points 1 -> 2 -> 3. In the demo above they are <span style="color:#825E28">brown</span>.
-3. The parameter `t` moves from `0` to `1`. In the example above the step `0.05` is used: the loop goes over `0, 0.05, 0.1, 0.15, ... 0.95, 1`.
+1. Desenhe os pontos de controle. Na demonstração acima eles estão rotulados: `1`, `2`, `3`.
+2. Construa segmentos entre os pontos de controle 1 -> 2 -> 3. Na demonstração acima eles são <span style="color:#825E28">marrons</span>.
+3. O parâmetro `t` vai de `0` a `1`. No exemplo acima é usado o passo `0.05`: o laço percorre `0, 0.05, 0.1, 0.15, ... 0.95, 1`.
 
-    For each of these values of `t`:
+    Para cada um desses valores de `t`:
 
-    - On each <span style="color:#825E28">brown</span> segment we take a point located on the distance proportional to `t` from its beginning. As there are two segments, we have two points.
+    - Em cada segmento <span style="color:#825E28">marrom</span> tomamos um ponto localizado na distância proporcional a `t` a partir do seu início. Como há dois segmentos, temos dois pontos.
 
-        For instance, for `t=0` -- both points will be at the beginning of segments, and for `t=0.25` -- on the 25% of segment length from the beginning, for `t=0.5` -- 50%(the middle), for `t=1` -- in the end of segments.
+        Por exemplo, para `t=0` -- ambos os pontos estarão no início dos segmentos, e para `t=0.25` -- em 25% do tamanho do segmento a partir do início, para `t=0.5` -- 50% (o meio), para `t=1` -- no final dos segmentos.
 
-    - Connect the points. On the picture below the connecting segment is painted <span style="color:#167490">blue</span>.
+    - Conecte os pontos. Na imagem abaixo o segmento de conexão é pintado de <span style="color:#167490">azul</span>.
 
 
-| For `t=0.25`             | For `t=0.5`            |
+| Para `t=0.25`            | Para `t=0.5`           |
 | ------------------------ | ---------------------- |
 | ![](bezier3-draw1.svg)   | ![](bezier3-draw2.svg) |
 
-4. Now in the <span style="color:#167490">blue</span> segment take a point on the distance proportional to the same value of `t`. That is, for `t=0.25` (the left picture) we have a point at the end of the left quarter of the segment, and for `t=0.5` (the right picture) -- in the middle of the segment. On pictures above that point is <span style="color:red">red</span>.
+4. Agora, no segmento <span style="color:#167490">azul</span>, tome um ponto na distância proporcional ao mesmo valor de `t`. Ou seja, para `t=0.25` (imagem da esquerda) temos um ponto no final do primeiro quarto do segmento, e para `t=0.5` (imagem da direita) -- no meio do segmento. Nas imagens acima esse ponto é <span style="color:red">vermelho</span>.
 
-5. As `t` runs from `0` to `1`, every value of `t` adds a point to the curve. The set of such points forms the Bezier curve. It's red and parabolic on the pictures above.
+5. Conforme `t` vai de `0` a `1`, cada valor de `t` adiciona um ponto à curva. O conjunto desses pontos forma a curva Bezier. Ela é vermelha e parabólica nas imagens acima.
 
-That was a process for 3 points. But the same is for 4 points.
+Esse foi o processo para 3 pontos. Mas é o mesmo para 4 pontos.
 
-The demo for 4 points (points can be moved by a mouse):
+A demonstração para 4 pontos (os pontos podem ser movidos com o mouse):
 
 [iframe src="demo.svg?p=0,0,0.5,0,0.5,1,1,1&animate=1" height=370]
 
-The algorithm for 4 points:
+O algoritmo para 4 pontos:
 
-- Connect control points by segments: 1 -> 2, 2 -> 3, 3 -> 4. There will be 3 <span style="color:#825E28">brown</span> segments.
-- For each `t` in the interval from `0` to `1`:
-    - We take points on these segments on the distance proportional to `t` from the beginning. These points are connected, so that we have two <span style="color:#0A0">green segments</span>.
-    - On these segments we take points proportional to `t`. We get one <span style="color:#167490">blue segment</span>.
-    - On the blue segment we take a point proportional to `t`. On the example above it's <span style="color:red">red</span>.
-- These points together form the curve.
+- Conecte os pontos de controle por segmentos: 1 -> 2, 2 -> 3, 3 -> 4. Haverá 3 segmentos <span style="color:#825E28">marrons</span>.
+- Para cada `t` no intervalo de `0` a `1`:
+    - Tomamos pontos nesses segmentos na distância proporcional a `t` a partir do início. Esses pontos são conectados, de forma que temos dois <span style="color:#0A0">segmentos verdes</span>.
+    - Nesses segmentos tomamos pontos proporcionais a `t`. Obtemos um <span style="color:#167490">segmento azul</span>.
+    - No segmento azul tomamos um ponto proporcional a `t`. No exemplo acima ele é <span style="color:red">vermelho</span>.
+- Esses pontos juntos formam a curva.
 
-The algorithm is recursive and can be generalized for any number of control points.
+O algoritmo é recursivo e pode ser generalizado para qualquer número de pontos de controle.
 
-Given N of control points:
+Dados N pontos de controle:
 
-1. We connect them to get initially N-1 segments.
-2. Then for each `t` from `0` to `1`, we take a point on each segment on the distance proportional to `t` and connect them. There will be N-2 segments.
-3. Repeat step 2 until there is only one point.
+1. Nós os conectamos para obter inicialmente N-1 segmentos.
+2. Então, para cada `t` de `0` a `1`, tomamos um ponto em cada segmento na distância proporcional a `t` e os conectamos. Haverá N-2 segmentos.
+3. Repita o passo 2 até que haja apenas um ponto.
 
-These points make the curve.
+Esses pontos formam a curva.
 
 ```online
-**Run and pause examples to clearly see the segments and how the curve is built.**
+**Execute e pause os exemplos para ver claramente os segmentos e como a curva é construída.**
 ```
 
 
-A curve that looks like `y=1/t`:
+Uma curva que parece com `y=1/t`:
 
 [iframe src="demo.svg?p=0,0,0,0.75,0.25,1,1,1&animate=1" height=370]
 
-Zig-zag control points also work fine:
+Pontos de controle em zigue-zague também funcionam bem:
 
 [iframe src="demo.svg?p=0,0,1,0.5,0,0.5,1,1&animate=1" height=370]
 
-Making a loop is possible:
+É possível fazer um laço:
 
 [iframe src="demo.svg?p=0,0,1,0.5,0,1,0.5,0&animate=1" height=370]
 
-A non-smooth Bezier curve (yeah, that's possible too):
+Uma curva Bezier não suave (sim, isso também é possível):
 
 [iframe src="demo.svg?p=0,0,1,1,0,1,1,0&animate=1" height=370]
 
 ```online
-If there's something unclear in the algorithm description, please look at the live examples above to see how
-the curve is built.
+Se algo não estiver claro na descrição do algoritmo, olhe os exemplos ao vivo acima para ver como
+a curva é construída.
 ```
 
-As the algorithm is recursive, we can build Bezier curves of any order, that is: using 5, 6 or more control points. But in practice many points are less useful. Usually we take 2-3 points, and for complex lines glue several curves together. That's simpler to develop and calculate.
+Como o algoritmo é recursivo, podemos construir curvas Bezier de qualquer ordem, ou seja: usando 5, 6 ou mais pontos de controle. Mas na prática muitos pontos são pouco úteis. Normalmente tomamos 2-3 pontos, e para linhas complexas colamos várias curvas juntas. Isso é mais simples de desenvolver e calcular.
 
-```smart header="How to draw a curve *through* given points?"
-To specify a Bezier curve, control points are used. As we can see, they are not on the curve, except the first and the last ones.
+```smart header="Como desenhar uma curva *através* de pontos dados?"
+Para especificar uma curva Bezier, usam-se pontos de controle. Como podemos ver, eles não estão sobre a curva, exceto o primeiro e o último.
 
-Sometimes we have another task: to draw a curve *through several points*, so that all of them are on a single smooth curve. That task is called  [interpolation](https://en.wikipedia.org/wiki/Interpolation), and here we don't cover it.
+Às vezes temos outra tarefa: desenhar uma curva *através de vários pontos*, de forma que todos eles fiquem numa única curva suave. Essa tarefa é chamada de [interpolação](https://pt.wikipedia.org/wiki/Interpola%C3%A7%C3%A3o), e aqui não vamos tratar disso.
 
-There are mathematical formulas for such curves, for instance [Lagrange polynomial](https://en.wikipedia.org/wiki/Lagrange_polynomial). In computer graphics [spline interpolation](https://en.wikipedia.org/wiki/Spline_interpolation) is often used to build smooth curves that connect many points.
+Existem fórmulas matemáticas para esse tipo de curva, por exemplo os [polinômios de Lagrange](https://pt.wikipedia.org/wiki/Polin%C3%B4mios_de_Lagrange). Em computação gráfica, a [interpolação por spline](https://pt.wikipedia.org/wiki/Spline) é frequentemente usada para construir curvas suaves que conectam muitos pontos.
 ```
 
 
-## Maths
+## Matemática
 
-A Bezier curve can be described using a mathematical formula.
+Uma curva Bezier pode ser descrita usando uma fórmula matemática.
 
-As we saw -- there's actually no need to know it, most people just draw the curve by moving points with a mouse. But if you're into maths -- here it is.
+Como vimos -- na verdade não há necessidade de saber isso, a maioria das pessoas simplesmente desenha a curva movendo pontos com o mouse. Mas se você gosta de matemática -- aqui está ela.
 
-Given the coordinates of control points <code>P<sub>i</sub></code>: the first control point has coordinates <code>P<sub>1</sub> = (x<sub>1</sub>, y<sub>1</sub>)</code>, the second: <code>P<sub>2</sub> = (x<sub>2</sub>, y<sub>2</sub>)</code>, and so on, the curve coordinates are described by the equation that depends on the parameter `t` from the segment `[0,1]`.
+Dadas as coordenadas dos pontos de controle <code>P<sub>i</sub></code>: o primeiro ponto de controle tem coordenadas <code>P<sub>1</sub> = (x<sub>1</sub>, y<sub>1</sub>)</code>, o segundo: <code>P<sub>2</sub> = (x<sub>2</sub>, y<sub>2</sub>)</code>, e assim por diante, as coordenadas da curva são descritas pela equação que depende do parâmetro `t` do intervalo `[0,1]`.
 
-- The formula for a 2-points curve:
+- A fórmula para uma curva de 2 pontos:
 
     <code>P = (1-t)P<sub>1</sub> + tP<sub>2</sub></code>
-- For 3 control points:
+- Para 3 pontos de controle:
 
     <code>P = (1−t)<sup>2</sup>P<sub>1</sub> + 2(1−t)tP<sub>2</sub> + t<sup>2</sup>P<sub>3</sub></code>
-- For 4 control points:
+- Para 4 pontos de controle:
 
     <code>P = (1−t)<sup>3</sup>P<sub>1</sub> + 3(1−t)<sup>2</sup>tP<sub>2</sub>  +3(1−t)t<sup>2</sup>P<sub>3</sub> + t<sup>3</sup>P<sub>4</sub></code>
 
 
-These are vector equations. In other words, we can put `x` and `y` instead of `P` to get corresponding coordinates.
+Essas são equações vetoriais. Em outras palavras, podemos colocar `x` e `y` no lugar de `P` para obter as coordenadas correspondentes.
 
-For instance, the 3-point curve is formed by points `(x,y)` calculated as:
+Por exemplo, a curva de 3 pontos é formada pelos pontos `(x,y)` calculados como:
 
 - <code>x = (1−t)<sup>2</sup>x<sub>1</sub> + 2(1−t)tx<sub>2</sub> + t<sup>2</sup>x<sub>3</sub></code>
 - <code>y = (1−t)<sup>2</sup>y<sub>1</sub> + 2(1−t)ty<sub>2</sub> + t<sup>2</sup>y<sub>3</sub></code>
 
-Instead of <code>x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>, x<sub>3</sub>, y<sub>3</sub></code> we should put coordinates of 3 control points, and then as `t` moves from `0` to `1`, for each value of `t` we'll have `(x,y)` of the curve.
+No lugar de <code>x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>, x<sub>3</sub>, y<sub>3</sub></code> devemos colocar as coordenadas dos 3 pontos de controle, e então, conforme `t` vai de `0` a `1`, para cada valor de `t` teremos o `(x,y)` da curva.
 
-For instance, if control points are  `(0,0)`, `(0.5, 1)` and `(1, 0)`, the equations become:
+Por exemplo, se os pontos de controle são `(0,0)`, `(0.5, 1)` e `(1, 0)`, as equações ficam:
 
 - <code>x = (1−t)<sup>2</sup> * 0 + 2(1−t)t * 0.5 + t<sup>2</sup> * 1 = (1-t)t + t<sup>2</sup> = t</code>
 - <code>y = (1−t)<sup>2</sup> * 0 + 2(1−t)t * 1 + t<sup>2</sup> * 0 = 2(1-t)t = –2t<sup>2</sup> + 2t</code>
 
-Now as `t` runs from `0` to `1`, the set of values `(x,y)` for each `t` forms the curve for such control points.
+Agora, conforme `t` vai de `0` a `1`, o conjunto de valores `(x,y)` para cada `t` forma a curva para esses pontos de controle.
 
-## Summary
+## Resumo
 
-Bezier curves are defined by their control points.
+As curvas Bezier são definidas por seus pontos de controle.
 
-We saw two definitions of Bezier curves:
+Vimos duas definições de curvas Bezier:
 
-1. Using a drawing process: De Casteljau's algorithm.
-2. Using a mathematical formulas.
+1. Usando um processo de desenho: o algoritmo de De Casteljau.
+2. Usando fórmulas matemáticas.
 
-Good properties of Bezier curves:
+Boas propriedades das curvas Bezier:
 
-- We can draw smooth lines with a mouse by moving control points.
-- Complex shapes can be made of several Bezier curves.
+- Podemos desenhar linhas suaves com o mouse movendo pontos de controle.
+- Formas complexas podem ser feitas a partir de várias curvas Bezier.
 
-Usage:
+Uso:
 
-- In computer graphics, modeling, vector graphic editors. Fonts are described by Bezier curves.
-- In web development -- for graphics on Canvas and in the SVG format. By the way, "live" examples above are written in SVG. They are actually a single SVG document that is given different points as parameters. You can open it in a separate window and see the source: [demo.svg](demo.svg?p=0,0,1,0.5,0,0.5,1,1&animate=1).
-- In CSS animation to describe the path and speed of animation.
+- Em computação gráfica, modelagem, editores de gráficos vetoriais. Fontes são descritas por curvas Bezier.
+- Em desenvolvimento web -- para gráficos no Canvas e no formato SVG. A propósito, os exemplos "ao vivo" acima são escritos em SVG. Eles são, na verdade, um único documento SVG que recebe pontos diferentes como parâmetros. Você pode abri-lo numa janela separada e ver o código-fonte: [demo.svg](demo.svg?p=0,0,1,0.5,0,0.5,1,1&animate=1).
+- Em animação CSS para descrever o caminho e a velocidade da animação.
