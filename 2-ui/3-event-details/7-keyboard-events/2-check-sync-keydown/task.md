@@ -10,7 +10,7 @@ Por exemplo, o código abaixo mostra um `alert` quando `"Q"` e `"W"` são pressi
 
 ```js no-beautify
 runOnKeys(
-  () => alert("Hello!"),
+  () => alert("Olá!"),
   "KeyQ",
   "KeyW"
 );

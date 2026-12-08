@@ -71,7 +71,7 @@ E se uma tecla não gerar nenhum caractere? Por exemplo, `key:Shift` ou `key:F1`
 
 Note que `event.code` especifica exatamente qual tecla foi pressionada. Por exemplo, a maioria dos teclados tem duas teclas `key:Shift`: uma à esquerda e outra à direita. O `event.code` nos diz exatamente qual delas foi pressionada, e `event.key` é responsável pelo "significado" da tecla: o que ela é (um "Shift").
 
-Digamos que queremos tratar um atalho de teclado: `key:Ctrl+Z` (ou `key:Cmd+Z` no Mac). A maioria dos editores de texto associa a ação "Desfazer" a ela. Podemos definir um manipulador em `keydown` e verificar qual tecla foi pressionada.
+Digamos que queremos tratar um atalho de teclado: `key:Ctrl+Z` (ou `key:Cmd+Z` no Mac). A maioria dos editores de texto associa a ação "Desfazer" a ele. Podemos definir um manipulador em `keydown` e verificar qual tecla foi pressionada.
 
 Existe um dilema aqui: nesse manipulador, devemos verificar o valor de `event.key` ou de `event.code`?
 
