@@ -1,15 +1,15 @@
-The `new Date` constructor uses the local time zone. So the only important thing to remember is that months start from zero.
+O construtor `new Date` usa o fuso horário local. Então a única coisa importante para lembrar é que os meses começam em zero.
 
-So February has number 1.
+Então fevereiro tem o número 1.
 
-Here's an example with numbers as date components:
+Aqui está um exemplo com números como componentes da data:
 
 ```js run
 //new Date(year, month, date, hour, minute, second, millisecond)
 let d1 = new Date(2012, 1, 20, 3, 12);
 alert( d1 );
 ```
-We could also create a date from a string, like this:
+Também poderíamos criar uma data a partir de uma string, assim:
 
 ```js run
 //new Date(datastring)

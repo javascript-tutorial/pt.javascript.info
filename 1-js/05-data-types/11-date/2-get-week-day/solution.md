@@ -1,6 +1,6 @@
-The method `date.getDay()` returns the number of the weekday, starting from sunday.
+O método `date.getDay()` retorna o número do dia da semana, começando por domingo.
 
-Let's make an array of weekdays, so that we can get the proper day name by its number:
+Vamos montar um array dos dias da semana, para que possamos obter o nome correto do dia pelo seu número:
 
 ```js run demo
 function getWeekDay(date) {

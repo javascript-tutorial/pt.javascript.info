@@ -2,11 +2,11 @@ importance: 5
 
 ---
 
-# European weekday
+# Dia da semana europeu
 
-European countries have days of week starting with Monday (number 1), then Tuesday (number 2) and till Sunday (number 7). Write a function `getLocalDay(date)` that returns the "European" day of week for `date`.
+Os países europeus têm os dias da semana começando pela segunda-feira (número 1), depois terça-feira (número 2) até domingo (número 7). Escreva uma função `getLocalDay(date)` que retorna o dia da semana "europeu" para `date`.
 
 ```js no-beautify
 let date = new Date(2012, 0, 3);  // 3 Jan 2012
-alert( getLocalDay(date) );       // tuesday, should show 2
+alert( getLocalDay(date) );       // terça-feira, deve mostrar 2
 ```
