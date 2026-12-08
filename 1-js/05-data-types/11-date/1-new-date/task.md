@@ -2,8 +2,8 @@ importance: 5
 
 ---
 
-# Create a date
+# Criar uma data
 
-Create a `Date` object for the date: Feb 20, 2012, 3:12am. The time zone is local.
+Crie um objeto `Date` para a data: 20 de fev. de 2012, 3:12 da manhã. O fuso horário é o local.
 
-Show it using `alert`.
+Mostre-a usando `alert`.
