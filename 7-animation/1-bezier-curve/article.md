@@ -2,7 +2,7 @@
 
 Curvas Bezier são usadas em computação gráfica para desenhar formas, para animação CSS e em muitos outros lugares.
 
-Elas são uma coisa bem simples, que vale a pena estudar uma vez e depois se sentir confortável no mundo dos gráficos vetoriais e das animações avançadas.
+Elas são algo bem simples, que vale a pena estudar uma vez para depois se sentir à vontade no mundo dos gráficos vetoriais e das animações avançadas.
 
 ```smart header="Um pouco de teoria, por favor"
 Este artigo traz uma visão teórica, mas bastante necessária, do que são as curvas Bezier, enquanto [o próximo](info:css-animations#bezier-curve) mostra como podemos usá-las em animações CSS.
@@ -33,11 +33,11 @@ Se você observar essas curvas com atenção, pode notar imediatamente:
 1. **Os pontos nem sempre estão sobre a curva.** Isso é perfeitamente normal, mais adiante veremos como a curva é construída.
 2. **A ordem da curva é igual ao número de pontos menos um**.
 Para dois pontos temos uma curva linear (uma linha reta), para três pontos -- uma curva quadrática (parabólica), para quatro pontos -- uma curva cúbica.
-3. **Uma curva está sempre dentro do [invólucro convexo](https://pt.wikipedia.org/wiki/Fecho_convexo) dos pontos de controle:**
+3. **Uma curva está sempre dentro do [fecho convexo](https://pt.wikipedia.org/wiki/Fecho_convexo) dos pontos de controle:**
 
     ![](bezier4-e.svg) ![](bezier3-e.svg)
 
-Por causa dessa última propriedade, em computação gráfica é possível otimizar testes de interseção. Se os invólucros convexos não se intersectam, então as curvas também não se intersectam. Então verificar a interseção dos invólucros convexos primeiro pode dar um resultado "sem interseção" bem rápido. Verificar a interseção dos invólucros convexos é muito mais fácil, porque eles são retângulos, triângulos e assim por diante (veja a imagem acima), figuras muito mais simples do que a curva.
+Por causa dessa última propriedade, em computação gráfica é possível otimizar testes de interseção. Se os fechos convexos não se intersectam, as curvas também não. Por isso, verificar primeiro a interseção dos fechos convexos pode dar um resultado "sem interseção" bem rápido. Verificar a interseção dos fechos convexos é muito mais fácil, porque eles são retângulos, triângulos e assim por diante (veja a imagem acima), figuras muito mais simples do que a curva.
 
 **O principal valor das curvas Bezier para desenho -- ao mover os pontos a curva muda *de uma forma intuitivamente óbvia*.**
 
