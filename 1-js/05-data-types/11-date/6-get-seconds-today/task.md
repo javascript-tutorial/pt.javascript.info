@@ -2,14 +2,14 @@ importance: 5
 
 ---
 
-# How many seconds have passed today?
+# Quantos segundos já passaram hoje?
 
-Write a function `getSecondsToday()` that returns the number of seconds from the beginning of today.
+Escreva uma função `getSecondsToday()` que retorna o número de segundos desde o início de hoje.
 
-For instance, if now were `10:00 am`, and there was no daylight savings shift, then:
+Por exemplo, se agora fosse `10:00 da manhã`, e não houvesse mudança de horário de verão, então:
 
 ```js
 getSecondsToday() == 36000 // (3600 * 10)
 ```
 
-The function should work in any day. That is, it should not have a hard-coded value of "today".
+A função deve funcionar em qualquer dia. Ou seja, ela não deve ter um valor fixo para "hoje".

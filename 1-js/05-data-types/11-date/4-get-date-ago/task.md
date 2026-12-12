@@ -2,13 +2,13 @@ importance: 4
 
 ---
 
-# Which day of month was many days ago?
+# Que dia do mês foi há vários dias?
 
-Create a function `getDateAgo(date, days)` to return the day of month `days` ago from the `date`.
+Crie uma função `getDateAgo(date, days)` que retorna o dia do mês `days` dias antes de `date`.
 
-For instance, if today is 20th, then `getDateAgo(new Date(), 1)` should be 19th and `getDateAgo(new Date(), 2)` should be 18th.
+Por exemplo, se hoje é dia 20, então `getDateAgo(new Date(), 1)` deveria ser 19 e `getDateAgo(new Date(), 2)` deveria ser 18.
 
-Should work reliably for `days=365` or more:
+Deve funcionar de forma confiável para `days=365` ou mais:
 
 ```js
 let date = new Date(2015, 0, 2);
@@ -18,4 +18,4 @@ alert( getDateAgo(date, 2) ); // 31, (31 Dec 2014)
 alert( getDateAgo(date, 365) ); // 2, (2 Jan 2014)
 ```
 
-P.S. The function should not modify the given `date`.
+P.S. A função não deve modificar a `date` dada.
