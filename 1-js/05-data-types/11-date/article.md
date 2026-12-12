@@ -175,7 +175,7 @@ alert(date); // ...é 1º de fevereiro de 2013!
 
 Componentes de data fora do intervalo são distribuídos automaticamente.
 
-Digamos que precisamos aumentar a data "28 Fev 2016" em 2 dias. Pode ser "2 Mar" ou "1 Mar" em caso de ano bissexto. Não precisamos pensar nisso. Basta somar 2 dias. O objeto `Date` fará o resto:
+Digamos que precisamos aumentar a data "28 de fev. de 2016" em 2 dias. Pode ser "2 de mar." ou "1º de mar." em caso de ano bissexto. Não precisamos pensar nisso. Basta somar 2 dias. O objeto `Date` fará o resto:
 
 ```js run
 let date = new Date(2016, 1, 28);
@@ -241,13 +241,13 @@ Existe um método especial `Date.now()` que retorna o timestamp atual.
 
 Ele é semanticamente equivalente a `new Date().getTime()`, mas não cria um objeto `Date` intermediário. Então ele é mais rápido e não sobrecarrega o coletor de lixo.
 
-É usado principalmente por conveniência ou quando a performance é importante, como em jogos em JavaScript ou outras aplicações especializadas.
+É usado principalmente por conveniência ou quando o desempenho é importante, como em jogos em JavaScript ou outras aplicações especializadas.
 
 Então isso provavelmente é melhor:
 
 ```js run
 *!*
-let start = Date.now(); // contagem de milissegundos desde 1 Jan 1970
+let start = Date.now(); // contagem de milissegundos desde 1º de janeiro de 1970
 */!*
 
 // faz o trabalho
@@ -262,13 +262,13 @@ let end = Date.now(); // pronto
 alert( `O laço levou ${end - start} ms` ); // subtrai números, não datas
 ```
 
-## Benchmarking
+## Medindo o desempenho (benchmarking)
 
 Se quisermos um benchmark confiável de uma função que consome muita CPU, precisamos ter cuidado.
 
 Por exemplo, vamos medir duas funções que calculam a diferença entre duas datas: qual delas é mais rápida?
 
-Essas medições de performance são frequentemente chamadas de "benchmarks".
+Essas medições de desempenho são frequentemente chamadas de "benchmarks".
 
 ```js
 // temos date1 e date2, qual função retorna a diferença entre elas em ms mais rápido?
@@ -374,7 +374,7 @@ for (let i = 0; i < 10; i++) {
 ```
 
 ```warn header="Tenha cuidado ao fazer microbenchmarking"
-Motores JavaScript modernos realizam muitas otimizações. Eles podem ajustar os resultados de "testes artificiais" em comparação com "uso normal", especialmente quando fazemos o benchmark de algo muito pequeno, como o funcionamento de um operador, ou de uma função embutida. Então, se você realmente quer entender performance, estude como o motor JavaScript funciona. E então provavelmente você não vai precisar de microbenchmarks.
+Motores JavaScript modernos realizam muitas otimizações. Eles podem ajustar os resultados de "testes artificiais" em comparação com "uso normal", especialmente quando fazemos o benchmark de algo muito pequeno, como o funcionamento de um operador, ou de uma função embutida. Então, se você realmente quer entender desempenho, estude como o motor JavaScript funciona. E então provavelmente você não vai precisar de microbenchmarks de jeito nenhum.
 
 A ótima coleção de artigos sobre o V8 pode ser encontrada em <https://mrale.ph>.
 ```
@@ -392,7 +392,7 @@ O formato da string deve ser: `YYYY-MM-DDTHH:mm:ss.sssZ`, onde:
 
 Variantes mais curtas também são possíveis, como `YYYY-MM-DD` ou `YYYY-MM` ou até `YYYY`.
 
-A chamada `Date.parse(str)` analisa a string no formato dado e retorna o timestamp (número de milissegundos desde 1 Jan 1970 UTC+0). Se o formato for inválido, retorna `NaN`.
+A chamada `Date.parse(str)` analisa a string no formato dado e retorna o timestamp (número de milissegundos desde 1º de janeiro de 1970 UTC+0). Se o formato for inválido, retorna `NaN`.
 
 Por exemplo:
 
@@ -402,7 +402,7 @@ let ms = Date.parse('2012-01-26T13:51:50.417-07:00');
 alert(ms); // 1327611110417  (timestamp)
 ```
 
-Podemos criar instantaneamente um `new Date` a partir do timestamp:
+Podemos criar instantaneamente um objeto `new Date` a partir do timestamp:
 
 ```js run
 let date = new Date( Date.parse('2012-01-26T13:51:50.417-07:00') );
@@ -414,7 +414,7 @@ alert(date);
 
 - Data e hora em JavaScript são representadas pelo objeto [Date](mdn:js/Date). Não podemos criar "apenas data" ou "apenas hora": objetos `Date` sempre carregam ambos.
 - Os meses são contados a partir de zero (sim, janeiro é o mês zero).
-- Os dias da semana em `getDay()` também são contados a partir de zero (esse é domingo).
+- Os dias da semana em `getDay()` também são contados a partir de zero (que é o domingo).
 - `Date` se autocorrige quando componentes fora do intervalo são definidos. Bom para somar/subtrair dias/meses/horas.
 - Datas podem ser subtraídas, dando sua diferença em milissegundos. Isso acontece porque um `Date` se torna o timestamp quando convertido para número.
 - Use `Date.now()` para obter o timestamp atual rapidamente.
@@ -424,8 +424,8 @@ Note que, diferente de muitos outros sistemas, os timestamps em JavaScript são 
 Às vezes precisamos de medições de tempo mais precisas. O próprio JavaScript não tem uma forma de medir o tempo em microssegundos (1 milionésimo de segundo), mas a maioria dos ambientes fornece isso. Por exemplo, o navegador tem o [performance.now()](mdn:api/Performance/now) que fornece o número de milissegundos desde o início do carregamento da página com precisão de microssegundos (3 dígitos após o ponto):
 
 ```js run
-alert(`Carregamento começou há ${performance.now()}ms`);
-// Algo como: "Carregamento começou há 34731.26000000001ms"
+alert(`O carregamento começou há ${performance.now()}ms`);
+// Algo como: "O carregamento começou há 34731.26000000001ms"
 // .26 são microssegundos (260 microssegundos)
 // mais de 3 dígitos após o ponto decimal são erros de precisão, só os primeiros 3 estão corretos
 ```

@@ -1,6 +1,6 @@
 # Eventos de ponteiro
 
-Eventos de ponteiro são uma forma moderna de tratar entrada de uma variedade de dispositivos apontadores, como um mouse, uma pena/stylus, uma tela sensível ao toque, e assim por diante.
+Eventos de ponteiro são uma forma moderna de tratar entrada de uma variedade de dispositivos apontadores, como um mouse, uma caneta/stylus, uma tela sensível ao toque, e assim por diante.
 
 ## Um breve histórico
 
@@ -14,7 +14,7 @@ Vamos fazer uma pequena visão geral, para que você entenda o panorama geral e 
 
 - Então eventos de toque foram introduzidos, como `touchstart`, `touchend`, `touchmove`, que têm propriedades específicas de toque (não os cobrimos em detalhes aqui, porque os eventos de ponteiro são ainda melhores).
 
-    Ainda assim, não era suficiente, já que há muitos outros dispositivos, como penas, que têm suas próprias características. Além disso, escrever código que escuta tanto eventos de toque quanto de mouse era incômodo.
+    Ainda assim, não era suficiente, já que há muitos outros dispositivos, como canetas, que têm suas próprias características. Além disso, escrever código que escuta tanto eventos de toque quanto de mouse era incômodo.
 
 - Para resolver essas questões, o novo padrão Eventos de Ponteiro foi introduzido. Ele fornece um único conjunto de eventos para todos os tipos de dispositivos apontadores.
 
@@ -24,7 +24,7 @@ A menos que você desenvolva para navegadores antigos, como o Internet Explorer 
 
 Então seu código vai funcionar bem tanto com dispositivos de toque quanto de mouse.
 
-Com isso dito, há algumas peculiaridades importantes que é bom saber para usar os Eventos de Ponteiro corretamente e evitar surpresas. Vamos anotá-las neste artigo.
+Dito isso, há algumas peculiaridades importantes que é bom saber para usar os Eventos de Ponteiro corretamente e evitar surpresas. Vamos anotá-las neste artigo.
 
 ## Tipos de evento de ponteiro
 
@@ -69,7 +69,7 @@ Alguns dispositivos apontadores medem área de contato e pressão, por exemplo p
 - `height` - a altura da área onde o ponteiro toca o dispositivo. Onde não suportado, é sempre `1`.
 - `pressure` - a pressão da ponta do ponteiro, num intervalo de 0 a 1. Para dispositivos que não suportam pressão, deve ser `0.5` (pressionado) ou `0`.
 - `tangentialPressure` - a pressão tangencial normalizada.
-- `tiltX`, `tiltY`, `twist` - propriedades específicas de pena que descrevem como a pena está posicionada em relação à superfície.
+- `tiltX`, `tiltY`, `twist` - propriedades específicas de caneta que descrevem como a caneta está posicionada em relação à superfície.
 
 Essas propriedades não são suportadas pela maioria dos dispositivos, então são raramente usadas. Você pode encontrar os detalhes sobre elas na [especificação](https://w3c.github.io/pointerevents/#pointerevent-interface) se precisar.
 
@@ -86,7 +86,7 @@ Aqui está o que acontece quando um usuário toca numa tela sensível ao toque e
 2. Para o segundo dedo e mais dedos (assumindo que o primeiro ainda está tocando):
     - `pointerdown` com `isPrimary=false` e um `pointerId` diferente para cada dedo.
 
-Note bem: o `pointerId` não é atribuído ao dispositivo inteiro, mas para cada dedo que toca. Se usarmos 5 dedos para tocar a tela simultaneamente, temos 5 eventos `pointerdown`, cada um com suas respectivas coordenadas e um `pointerId` diferente.
+Note bem: o `pointerId` não é atribuído ao dispositivo inteiro, mas a cada dedo que toca. Se usarmos 5 dedos para tocar a tela simultaneamente, temos 5 eventos `pointerdown`, cada um com suas respectivas coordenadas e um `pointerId` diferente.
 
 Os eventos associados ao primeiro dedo sempre têm `isPrimary=true`.
 
@@ -107,7 +107,7 @@ O evento `pointercancel` é acionado quando há uma interação de ponteiro em a
 Tais causas são:
 - O hardware do dispositivo apontador foi desabilitado fisicamente.
 - A orientação do dispositivo mudou (o tablet foi rotacionado).
-- O navegador decidiu tratar a interação por conta própria, considerando-a um gesto de mouse ou uma ação de zoom-and-pan ou outra coisa.
+- O navegador decidiu tratar a interação por conta própria, considerando-a um gesto de mouse ou uma ação de zoom e deslocamento ou outra coisa.
 
 Vamos demonstrar o `pointercancel` num exemplo prático para ver como ele nos afeta.
 
@@ -163,7 +163,7 @@ A captura de ponteiro é uma funcionalidade especial dos eventos de ponteiro.
 A ideia é bem simples, mas pode parecer bem estranha a princípio, já que nada parecido existe para qualquer outro tipo de evento.
 
 O método principal é:
-- `elem.setPointerCapture(pointerId)` -- vincula eventos com o `pointerId` dado a `elem`. Depois da chamada, todos os eventos de ponteiro com o mesmo `pointerId` vão ter `elem` como o target (como se tivessem acontecido em `elem`), não importa onde no documento eles realmente aconteceram.
+- `elem.setPointerCapture(pointerId)` -- vincula eventos com o `pointerId` dado a `elem`. Depois da chamada, todos os eventos de ponteiro com o mesmo `pointerId` vão ter `elem` como alvo (como se tivessem acontecido em `elem`), não importa onde no documento eles realmente aconteceram.
 
 Em outras palavras, `elem.setPointerCapture(pointerId)` redireciona todos os eventos subsequentes com o `pointerId` dado para `elem`.
 
@@ -202,7 +202,7 @@ Na solução baseada em eventos de mouse, para rastrear todos os movimentos do p
 
 Essa não é a solução mais limpa, porém. Um dos problemas é que, quando um usuário move o ponteiro pelo documento, isso pode acionar manipuladores de evento (como `mouseover`) em outros elementos, invocar funcionalidades de UI totalmente não relacionadas, e não queremos isso.
 
-Esse é o lugar onde o `setPointerCapture` entra em ação.
+É aqui que o `setPointerCapture` entra em ação.
 
 - Podemos chamar `thumb.setPointerCapture(event.pointerId)` no manipulador de `pointerdown`,
 - Então os eventos de ponteiro futuros até `pointerup/cancel` serão redirecionados para `thumb`.
@@ -267,7 +267,7 @@ Há dois eventos associados à captura de ponteiro:
 
 ## Resumo
 
-Eventos de ponteiro permitem tratar eventos de mouse, toque e pena simultaneamente, com um único pedaço de código.
+Eventos de ponteiro permitem tratar eventos de mouse, toque e caneta simultaneamente, com um único pedaço de código.
 
 Eventos de ponteiro estendem eventos de mouse. Podemos substituir `mouse` por `pointer` nos nomes dos eventos e esperar que nosso código continue funcionando para o mouse, com melhor suporte para outros tipos de dispositivo.
 
