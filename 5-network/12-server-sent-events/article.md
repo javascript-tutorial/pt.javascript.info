@@ -46,7 +46,7 @@ Na prática, mensagens complexas geralmente são enviadas codificadas em JSON. Q
 Por exemplo:
 
 ```js
-data: {"user":"John","message":"First line*!*\n*/!* Second line"}
+data: {"user":"John","message":"Primeira linha*!*\n*/!* Segunda linha"}
 ```
 
 ...Então podemos assumir que um `data:` contém exatamente uma mensagem.
@@ -176,7 +176,7 @@ Por exemplo:
 event: join
 data: Bob
 
-data: Hello
+data: Olá
 
 event: leave
 data: Bob
@@ -186,15 +186,15 @@ Para tratar eventos personalizados, devemos usar `addEventListener`, não `onmes
 
 ```js
 eventSource.addEventListener('join', event => {
-  alert(`Joined ${event.data}`);
+  alert(`Entrou: ${event.data}`);
 });
 
 eventSource.addEventListener('message', event => {
-  alert(`Said: ${event.data}`);
+  alert(`Disse: ${event.data}`);
 });
 
 eventSource.addEventListener('leave', event => {
-  alert(`Left ${event.data}`);
+  alert(`Saiu: ${event.data}`);
 });
 ```
 
