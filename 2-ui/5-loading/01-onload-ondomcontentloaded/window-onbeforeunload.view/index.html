@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
 </head>
@@ -7,13 +7,13 @@
   <script>
     function setHandler() {
       window.onbeforeunload = function() {
-        return "There are unsaved changes. Leave now?";
+        return "Há mudanças não salvas. Sair agora?";
       };
     }
   </script>
 
-  <button onclick="setHandler()">Set window.onbeforeunload</button>
+  <button onclick="setHandler()">Definir window.onbeforeunload</button>
 
-  <a href="http://example.com">Leave for EXAMPLE.COM</a>
+  <a href="http://example.com">Sair para EXAMPLE.COM</a>
 </body>
 </html>
