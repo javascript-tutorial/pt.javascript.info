@@ -1,14 +1,14 @@
-# Shadow DOM and events
+# Shadow DOM e eventos
 
-The idea behind shadow tree is to encapsulate internal implementation details of a component.
+A ideia por trás da árvore shadow é encapsular os detalhes internos de implementação de um componente.
 
-Let's say, a click event happens inside a shadow DOM of `<user-card>` component. But scripts in the main document have no idea about the shadow DOM internals, especially if the component comes from a 3rd-party library.  
+Digamos que um evento de clique aconteça dentro do shadow DOM do componente `<user-card>`. Mas os scripts no documento principal não têm ideia dos detalhes internos do shadow DOM, especialmente se o componente vier de uma biblioteca de terceiros.  
 
-So, to keep the details encapsulated, the browser *retargets* the event.
+Então, para manter os detalhes encapsulados, o navegador *redireciona* o evento.
 
-**Events that happen in shadow DOM have the host element as the target, when caught outside of the component.**
+**Eventos que acontecem no shadow DOM têm o elemento host como alvo, quando capturados fora do componente.**
 
-Here's a simple example:
+Aqui está um exemplo simples:
 
 ```html run autorun="no-epub" untrusted height=60
 <user-card></user-card>
@@ -18,28 +18,28 @@ customElements.define('user-card', class extends HTMLElement {
   connectedCallback() {
     this.attachShadow({mode: 'open'});
     this.shadowRoot.innerHTML = `<p>
-      <button>Click me</button>
+      <button>Clique em mim</button>
     </p>`;
     this.shadowRoot.firstElementChild.onclick =
-      e => alert("Inner target: " + e.target.tagName);
+      e => alert("Alvo interno: " + e.target.tagName);
   }
 });
 
 document.onclick =
-  e => alert("Outer target: " + e.target.tagName);
+  e => alert("Alvo externo: " + e.target.tagName);
 </script>
 ```
 
-If you click on the button, the messages are:
+Se você clicar no botão, as mensagens são:
 
-1. Inner target: `BUTTON` -- internal event handler gets the correct target, the element inside shadow DOM.
-2. Outer target: `USER-CARD` -- document event handler gets shadow host as the target.
+1. Alvo interno: `BUTTON` -- o manipulador de evento interno obtém o alvo correto, o elemento dentro do shadow DOM.
+2. Alvo externo: `USER-CARD` -- o manipulador de evento do documento obtém o host shadow como alvo.
 
-Event retargeting is a great thing to have, because the outer document doesn't have to know  about component internals. From its point of view, the event happened on `<user-card>`.
+Ter o redirecionamento de evento é ótimo, porque o documento externo não precisa saber sobre os detalhes internos do componente. Do seu ponto de vista, o evento aconteceu em `<user-card>`.
 
-**Retargeting does not occur if the event occurs on a slotted element, that physically lives in the light DOM.**
+**O redirecionamento não ocorre se o evento acontece num elemento distribuído por slot, que vive fisicamente no light DOM.**
 
-For example, if a user clicks on `<span slot="username">` in the example below, the event target is exactly this `span` element, for both shadow and light handlers:
+Por exemplo, se um usuário clica em `<span slot="username">` no exemplo abaixo, o alvo do evento é exatamente esse elemento `span`, tanto para os manipuladores shadow quanto os light:
 
 ```html run autorun="no-epub" untrusted height=60
 <user-card id="userCard">
@@ -57,27 +57,27 @@ customElements.define('user-card', class extends HTMLElement {
     </div>`;
 
     this.shadowRoot.firstElementChild.onclick =
-      e => alert("Inner target: " + e.target.tagName);
+      e => alert("Alvo interno: " + e.target.tagName);
   }
 });
 
-userCard.onclick = e => alert(`Outer target: ${e.target.tagName}`);
+userCard.onclick = e => alert(`Alvo externo: ${e.target.tagName}`);
 </script>
 ```
 
-If a click happens on `"John Smith"`, for both inner and outer handlers the target is `<span slot="username">`. That's an element from the light DOM, so no retargeting.
+Se um clique acontece em `"John Smith"`, tanto para o manipulador interno quanto o externo o alvo é `<span slot="username">`. Esse é um elemento do light DOM, então não há redirecionamento.
 
-On the other hand, if the click occurs on an element originating from shadow DOM, e.g. on `<b>Name</b>`, then, as it bubbles out of the shadow DOM, its `event.target` is reset to `<user-card>`.
+Por outro lado, se o clique ocorre num elemento originado do shadow DOM, por exemplo em `<b>Name</b>`, então, conforme ele borbulha para fora do shadow DOM, seu `event.target` é redefinido para `<user-card>`.
 
-## Bubbling, event.composedPath()
+## Borbulhamento, event.composedPath()
 
-For purposes of event bubbling, flattened DOM is used.
+Para propósitos de borbulhamento de evento, o DOM achatado é usado.
 
-So, if we have a slotted element, and an event occurs somewhere inside it, then it bubbles up to the `<slot>` and upwards.
+Então, se temos um elemento distribuído por slot, e um evento ocorre em algum lugar dentro dele, ele borbulha até o `<slot>` e para cima.
 
-The full path to the original event target, with all the shadow elements, can be obtained using `event.composedPath()`. As we can see from the name of the method, that path is taken after the composition.
+O caminho completo até o alvo original do evento, com todos os elementos shadow, pode ser obtido usando `event.composedPath()`. Como podemos ver pelo nome do método, esse caminho é obtido depois da composição.
 
-In the example above, the flattened DOM is:
+No exemplo acima, o DOM achatado é:
 
 ```html
 <user-card id="userCard">
@@ -92,22 +92,22 @@ In the example above, the flattened DOM is:
 ```
 
 
-So, for a click on `<span slot="username">`, a call to `event.composedPath()` returns an array: [`span`, `slot`, `div`, `shadow-root`, `user-card`, `body`, `html`, `document`, `window`]. That's exactly the parent chain from the target element in the flattened DOM, after the composition.
+Então, para um clique em `<span slot="username">`, uma chamada a `event.composedPath()` retorna um array: [`span`, `slot`, `div`, `shadow-root`, `user-card`, `body`, `html`, `document`, `window`]. Essa é exatamente a cadeia de pais a partir do elemento alvo no DOM achatado, depois da composição.
 
-```warn header="Shadow tree details are only provided for `{mode:'open'}` trees"
-If the shadow tree was created with `{mode: 'closed'}`, then the composed path starts from the host: `user-card` and upwards.
+```warn header="Detalhes da árvore shadow só são fornecidos para árvores `{mode:'open'}`"
+Se a árvore shadow foi criada com `{mode: 'closed'}`, então o caminho composto começa a partir do host: `user-card` e para cima.
 
-That's the similar principle as for other methods that work with shadow DOM. Internals of closed trees are completely hidden.
+Esse é o mesmo princípio usado por outros métodos que trabalham com shadow DOM. Os detalhes internos de árvores fechadas são completamente escondidos.
 ```
 
 
 ## event.composed
 
-Most events successfully bubble through a shadow DOM boundary. There are few events that do not.
+A maioria dos eventos borbulha com sucesso através de uma fronteira de shadow DOM. Há poucos eventos que não fazem isso.
 
-This is governed by the `composed` event object property. If it's `true`, then the event does cross the boundary. Otherwise, it only can be caught from inside the shadow DOM.
+Isso é controlado pela propriedade `composed` do objeto de evento. Se for `true`, então o evento cruza a fronteira. Caso contrário, ele só pode ser capturado de dentro do shadow DOM.
 
-If you take a look at [UI Events specification](https://www.w3.org/TR/uievents), most events have `composed: true`:
+Se você der uma olhada na [especificação de UI Events](https://www.w3.org/TR/uievents), a maioria dos eventos tem `composed: true`:
 
 - `blur`, `focus`, `focusin`, `focusout`,
 - `click`, `dblclick`,
@@ -115,22 +115,22 @@ If you take a look at [UI Events specification](https://www.w3.org/TR/uievents),
 - `wheel`,
 - `beforeinput`, `input`, `keydown`, `keyup`.
 
-All touch events and pointer events also have `composed: true`.
+Todos os eventos de touch e eventos de pointer também têm `composed: true`.
 
-There are some events that have `composed: false` though:
+Porém, há alguns eventos que têm `composed: false`:
 
-- `mouseenter`, `mouseleave` (they do not bubble at all),
+- `mouseenter`, `mouseleave` (eles não borbulham de forma alguma),
 - `load`, `unload`, `abort`, `error`,
 - `select`,
 - `slotchange`.
 
-These events can be caught only on elements within the same DOM, where the event target resides.
+Esses eventos só podem ser capturados em elementos dentro do mesmo DOM, onde o alvo do evento reside.
 
-## Custom events
+## Eventos customizados
 
-When we dispatch custom events, we need to set both `bubbles` and `composed` properties to `true` for it to bubble up and out of the component.
+Quando disparamos eventos customizados, precisamos definir tanto a propriedade `bubbles` quanto `composed` como `true` para que ele borbulhe para cima e para fora do componente.
 
-For example, here we create `div#inner` in the shadow DOM of `div#outer` and trigger two events on it. Only the one with `composed: true` makes it outside to the document:
+Por exemplo, aqui criamos `div#inner` no shadow DOM de `div#outer` e disparamos dois eventos nele. Só o que tem `composed: true` consegue sair até o documento:
 
 ```html run untrusted height=0
 <div id="outer"></div>
@@ -167,26 +167,26 @@ inner.dispatchEvent(new CustomEvent('test', {
 </script>
 ```
 
-## Summary
+## Resumo
 
-Events only cross shadow DOM boundaries if their `composed` flag is set to `true`.
+Eventos só cruzam fronteiras de shadow DOM se sua flag `composed` estiver definida como `true`.
 
-Built-in events mostly have `composed: true`, as described in the relevant specifications:
+Eventos embutidos geralmente têm `composed: true`, como descrito nas especificações relevantes:
 
 - UI Events <https://www.w3.org/TR/uievents>.
 - Touch Events <https://w3c.github.io/touch-events>.
 - Pointer Events <https://www.w3.org/TR/pointerevents>.
-- ...And so on.
+- ...E assim por diante.
 
-Some built-in events that have `composed: false`:
+Alguns eventos embutidos que têm `composed: false`:
 
-- `mouseenter`, `mouseleave` (also do not bubble),
+- `mouseenter`, `mouseleave` (também não borbulham),
 - `load`, `unload`, `abort`, `error`,
 - `select`,
 - `slotchange`.
 
-These events can be caught only on elements within the same DOM.
+Esses eventos só podem ser capturados em elementos dentro do mesmo DOM.
 
-If we dispatch a `CustomEvent`, then we should explicitly set `composed: true`.
+Se disparamos um `CustomEvent`, então devemos definir explicitamente `composed: true`.
 
-Please note that in case of nested components, one shadow DOM may be nested into another. In that case composed events bubble through all shadow DOM boundaries. So, if an event is intended only for the immediate enclosing component, we can also dispatch it on the shadow host and set `composed: false`. Then it's out of the component shadow DOM, but won't bubble up to higher-level DOM.
+Observe que, no caso de componentes aninhados, um shadow DOM pode estar aninhado dentro de outro. Nesse caso, eventos compostos borbulham através de todas as fronteiras de shadow DOM. Então, se um evento é destinado apenas ao componente envolvente imediato, também podemos dispará-lo no host shadow e definir `composed: false`. Assim ele sai do shadow DOM do componente, mas não vai borbulhar até um DOM de nível mais alto.
