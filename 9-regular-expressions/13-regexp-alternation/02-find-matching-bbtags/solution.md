@@ -1,11 +1,11 @@
 
-Opening tag is `pattern:\[(b|url|quote)]`.
+A tag de abertura é `pattern:\[(b|url|quote)]`.
 
-Then to find everything till the closing tag -- let's use the pattern `pattern:.*?` with flag `pattern:s` to match any character including the newline and then add a backreference to the closing tag.
+Então, para encontrar tudo até a tag de fechamento -- vamos usar o padrão `pattern:.*?` com a flag `pattern:s` para corresponder a qualquer caractere, incluindo quebra de linha, e depois adicionar uma retrorreferência à tag de fechamento.
 
-The full pattern: `pattern:\[(b|url|quote)\].*?\[/\1]`.
+O padrão completo: `pattern:\[(b|url|quote)\].*?\[/\1]`.
 
-In action:
+Em ação:
 
 ```js run
 let regexp = /\[(b|url|quote)].*?\[\/\1]/gs;
@@ -20,4 +20,4 @@ let str = `
 alert( str.match(regexp) ); // [b]hello![/b],[quote][url]http://google.com[/url][/quote]
 ```
 
-Please note that besides escaping `pattern:[`, we had to escape a slash for the closing tag `pattern:[\/\1]`, because normally the slash closes the pattern.
+Note que, além de escapar `pattern:[`, tivemos que escapar uma barra para a tag de fechamento `pattern:[\/\1]`, porque normalmente a barra fecha o padrão.

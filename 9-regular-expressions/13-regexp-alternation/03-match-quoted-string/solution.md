@@ -1,13 +1,13 @@
-The solution: `pattern:/"(\\.|[^"\\])*"/g`.
+A solução: `pattern:/"(\\.|[^"\\])*"/g`.
 
-Step by step:
+Passo a passo:
 
-- First we look for an opening quote `pattern:"`
-- Then if we have a backslash `pattern:\\` (we have to double it in the pattern because it is a special character), then any character is fine after it (a dot).
-- Otherwise we take any character except a quote (that would mean the end of the string) and a backslash (to prevent lonely backslashes, the backslash is only used with some other symbol after it): `pattern:[^"\\]`
-- ...And so on till the closing quote.
+- Primeiro procuramos uma aspa de abertura `pattern:"`
+- Então, se tivermos uma barra invertida `pattern:\\` (temos que dobrá-la no padrão porque é um caractere especial), então qualquer caractere serve depois dela (um ponto).
+- Caso contrário, pegamos qualquer caractere exceto uma aspa (que significaria o fim da string) e uma barra invertida (para evitar barras invertidas solitárias, a barra invertida só é usada junto com algum outro símbolo depois dela): `pattern:[^"\\]`
+- ...E assim por diante até a aspa de fechamento.
 
-In action:
+Em ação:
 
 ```js run
 let regexp = /"(\\.|[^"\\])*"/g;

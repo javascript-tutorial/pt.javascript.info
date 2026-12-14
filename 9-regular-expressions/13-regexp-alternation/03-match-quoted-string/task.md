@@ -1,32 +1,32 @@
-# Find quoted strings
+# Encontre strings entre aspas
 
-Create a regexp to find strings in double quotes `subject:"..."`.
+Crie uma regexp para encontrar strings entre aspas duplas `subject:"..."`.
 
-The strings should support escaping, the same way as JavaScript strings do. For instance, quotes can be inserted as `subject:\"` a newline as `subject:\n`, and the backslash itself as `subject:\\`.
+As strings devem suportar escape, da mesma forma que as strings JavaScript fazem. Por exemplo, aspas podem ser inseridas como `subject:\"`, uma quebra de linha como `subject:\n`, e a própria barra invertida como `subject:\\`.
 
 ```js
 let str = "Just like \"here\".";
 ```
 
-Please note, in particular, that an escaped quote `subject:\"` does not end a string.
+Note, em particular, que uma aspa escapada `subject:\"` não encerra uma string.
 
-So we should search from one quote to the other ignoring escaped quotes on the way.
+Então devemos buscar de uma aspa até a outra, ignorando aspas escapadas pelo caminho.
 
-That's the essential part of the task, otherwise it would be trivial.
+Essa é a parte essencial da tarefa, caso contrário seria trivial.
 
-Examples of strings to match:
+Exemplos de strings a corresponder:
 ```js
 .. *!*"test me"*/!* ..  
-.. *!*"Say \"Hello\"!"*/!* ... (escaped quotes inside)
-.. *!*"\\"*/!* ..  (double backslash inside)
-.. *!*"\\ \""*/!* ..  (double backslash and an escaped quote inside)
+.. *!*"Say \"Hello\"!"*/!* ... (aspas escapadas dentro)
+.. *!*"\\"*/!* ..  (barra invertida dupla dentro)
+.. *!*"\\ \""*/!* ..  (barra invertida dupla e uma aspa escapada dentro)
 ```
 
-In JavaScript we need to double the backslashes to pass them right into the string, like this:
+Em JavaScript, precisamos dobrar as barras invertidas para passá-las corretamente para a string, assim:
 
 ```js run
 let str = ' .. "test me" .. "Say \\"Hello\\"!" .. "\\\\ \\"" .. ';
 
-// the in-memory string
+// a string na memória
 alert(str); //  .. "test me" .. "Say \"Hello\"!" .. "\\ \"" ..
 ```

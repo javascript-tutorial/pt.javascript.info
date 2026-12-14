@@ -1,7 +1,7 @@
 
-The first idea can be to list the languages with `|` in-between.
+A primeira ideia pode ser listar as linguagens com `|` entre elas.
 
-But that doesn't work right:
+Mas isso não funciona direito:
 
 ```js run
 let regexp = /Java|JavaScript|PHP|C|C\+\+/g;
@@ -11,18 +11,18 @@ let str = "Java, JavaScript, PHP, C, C++";
 alert( str.match(regexp) ); // Java,Java,PHP,C,C
 ```
 
-The regular expression engine looks for alternations one-by-one. That is: first it checks if we have  `match:Java`, otherwise -- looks for `match:JavaScript` and so on.
+O motor de expressão regular procura as alternações uma por uma. Ou seja: primeiro verifica se temos `match:Java`, caso contrário -- procura por `match:JavaScript` e assim por diante.
 
-As a result, `match:JavaScript` can never be found, just because `match:Java` is checked first.
+Como resultado, `match:JavaScript` nunca pode ser encontrada, simplesmente porque `match:Java` é verificada primeiro.
 
-The same with `match:C` and `match:C++`.
+O mesmo acontece com `match:C` e `match:C++`.
 
-There are two solutions for that problem:
+Há duas soluções para esse problema:
 
-1. Change the order to check the longer match first: `pattern:JavaScript|Java|C\+\+|C|PHP`.
-2. Merge variants with the same start: `pattern:Java(Script)?|C(\+\+)?|PHP`.
+1. Mudar a ordem para verificar a correspondência mais longa primeiro: `pattern:JavaScript|Java|C\+\+|C|PHP`.
+2. Mesclar variantes com o mesmo início: `pattern:Java(Script)?|C(\+\+)?|PHP`.
 
-In action:
+Em ação:
 
 ```js run
 let regexp = /Java(Script)?|C(\+\+)?|PHP/g;

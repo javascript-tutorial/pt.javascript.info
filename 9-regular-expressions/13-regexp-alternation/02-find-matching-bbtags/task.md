@@ -1,25 +1,25 @@
-# Find bbtag pairs
+# Encontre pares de bbtag
 
-A "bb-tag" looks like `[tag]...[/tag]`, where `tag` is one of: `b`, `url` or `quote`.
+Uma "bb-tag" se parece com `[tag]...[/tag]`, onde `tag` é uma de: `b`, `url` ou `quote`.
 
-For instance:
+Por exemplo:
 ```
 [b]text[/b]
 [url]http://google.com[/url]
 ```
 
-BB-tags can be nested. But a tag can't be nested into itself, for instance:
+BB-tags podem ser aninhadas. Mas uma tag não pode ser aninhada dentro dela mesma, por exemplo:
 
 ```
 Normal:
 [url] [b]http://google.com[/b] [/url]
 [quote] [b]text[/b] [/quote]
 
-Can't happen:
+Não pode acontecer:
 [b][b]text[/b][/b]
 ```
 
-Tags can contain line breaks, that's normal:
+Tags podem conter quebras de linha, isso é normal:
 
 ```
 [quote]
@@ -27,21 +27,21 @@ Tags can contain line breaks, that's normal:
 [/quote]
 ```
 
-Create a regexp to find all BB-tags with their contents.
+Crie uma regexp para encontrar todas as BB-tags com seu conteúdo.
 
-For instance:
+Por exemplo:
 
 ```js
-let regexp = /your regexp/flags;
+let regexp = /sua regexp/flags;
 
 let str = "..[url]http://google.com[/url]..";
 alert( str.match(regexp) ); // [url]http://google.com[/url]
 ```
 
-If tags are nested, then we need the outer tag (if we want we can continue the search in its content):
+Se as tags estiverem aninhadas, então precisamos da tag mais externa (se quisermos, podemos continuar a busca dentro do seu conteúdo):
 
 ```js
-let regexp = /your regexp/flags;
+let regexp = /sua regexp/flags;
 
 let str = "..[url][b]http://google.com[/b][/url]..";
 alert( str.match(regexp) ); // [url][b]http://google.com[/b][/url]

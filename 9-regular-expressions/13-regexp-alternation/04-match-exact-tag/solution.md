@@ -1,13 +1,13 @@
 
-The pattern start is obvious: `pattern:<style`.
+O início do padrão é óbvio: `pattern:<style`.
 
-...But then we can't simply write `pattern:<style.*?>`, because `match:<styler>` would match it.
+...Mas então não podemos simplesmente escrever `pattern:<style.*?>`, porque `match:<styler>` corresponderia a ele.
 
-We need either a space after `match:<style` and then optionally something else or the ending `match:>`.
+Precisamos de um espaço depois de `match:<style` e então, opcionalmente, mais alguma coisa, ou o `match:>` de fechamento.
 
-In the regexp language: `pattern:<style(>|\s.*?>)`.
+Na linguagem de regexp: `pattern:<style(>|\s.*?>)`.
 
-In action:
+Em ação:
 
 ```js run
 let regexp = /<style(>|\s.*?>)/g;
