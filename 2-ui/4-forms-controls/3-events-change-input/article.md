@@ -79,7 +79,7 @@ Por exemplo, o código abaixo previne todos os eventos `cut/copy/paste` e mostra
 </script>
 ```
 
-Note: dentro dos manipuladores de evento `cut` e `copy`, uma chamada a `event.clipboardData.getData(...)` retorna uma string vazia. Isso acontece porque, tecnicamente, os dados ainda não estão na área de transferência. Se usarmos `event.preventDefault()`, nada será copiado de forma alguma.
+Observe: dentro dos manipuladores de evento `cut` e `copy`, uma chamada a `event.clipboardData.getData(...)` retorna uma string vazia. Isso acontece porque, tecnicamente, os dados ainda não estão na área de transferência. Se usarmos `event.preventDefault()`, nada será copiado de forma alguma.
 
 Então o exemplo acima usa `document.getSelection()` para obter o texto selecionado. Você pode encontrar mais detalhes sobre a seleção de documento no artigo <info:selection-range>.
 
