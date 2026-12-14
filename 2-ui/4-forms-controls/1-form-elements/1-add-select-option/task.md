@@ -2,9 +2,9 @@ importance: 5
 
 ---
 
-# Add an option to select
+# Adicione uma opção ao select
 
-There's a `<select>`:
+Há um `<select>`:
 
 ```html
 <select id="genres">
@@ -13,10 +13,10 @@ There's a `<select>`:
 </select>
 ```
 
-Use JavaScript to:
+Use JavaScript para:
 
-1. Show the value and the text of the selected option.
-2. Add an option: `<option value="classic">Classic</option>`.
-3. Make it selected.
+1. Mostrar o valor e o texto da opção selecionada.
+2. Adicionar uma opção: `<option value="classic">Classic</option>`.
+3. Torná-la selecionada.
 
-Note, if you've done everything right, your alert should show `blues`.
+Observe, se você fez tudo certo, seu alert deve mostrar `blues`.

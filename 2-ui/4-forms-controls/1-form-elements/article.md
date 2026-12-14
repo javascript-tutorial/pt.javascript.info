@@ -1,23 +1,23 @@
-# Form properties and methods
+# Propriedades e métodos de formulário
 
-Forms and control elements, such as `<input>` have a lot of special properties and events.
+Formulários e elementos de controle, como `<input>`, têm muitas propriedades e eventos especiais.
 
-Working with forms will be much more convenient when we learn them.
+Trabalhar com formulários será muito mais conveniente quando os aprendermos.
 
-## Navigation: form and elements
+## Navegação: form e elements
 
-Document forms are members of the special collection `document.forms`.
+Os formulários do documento são membros da coleção especial `document.forms`.
 
-That's a so-called *"named collection"*: it's both named and ordered. We can use both the name or the number in the document to get the form.
+Essa é uma chamada *"coleção nomeada"*: ela é tanto nomeada quanto ordenada. Podemos usar tanto o nome quanto o número no documento para obter o formulário.
 
 ```js no-beautify
 document.forms.my; // the form with name="my"
 document.forms[0]; // the first form in the document
 ```
 
-When we have a form, then any element is available in the named collection `form.elements`.
+Quando temos um formulário, então qualquer elemento está disponível na coleção nomeada `form.elements`.
 
-For instance:
+Por exemplo:
 
 ```html run height=40
 <form name="my">
@@ -26,19 +26,19 @@ For instance:
 </form>
 
 <script>
-  // get the form
-  let form = document.forms.my; // <form name="my"> element
+  // obtém o formulário
+  let form = document.forms.my; // elemento <form name="my">
 
-  // get the element
-  let elem = form.elements.one; // <input name="one"> element
+  // obtém o elemento
+  let elem = form.elements.one; // elemento <input name="one">
 
   alert(elem.value); // 1
 </script>
 ```
 
-There may be multiple elements with the same name. This is typical with radio buttons and checkboxes.
+Pode haver múltiplos elementos com o mesmo nome. Isso é típico com radio buttons e checkboxes.
 
-In that case, `form.elements[name]` is a *collection*. For instance:
+Nesse caso, `form.elements[name]` é uma *coleção*. Por exemplo:
 
 ```html run height=40
 <form>
@@ -57,13 +57,13 @@ alert(ageElems[0]); // [object HTMLInputElement]
 </script>
 ```
 
-These navigation properties do not depend on the tag structure. All control elements, no matter how deep they are in the form, are available in `form.elements`.
+Essas propriedades de navegação não dependem da estrutura das tags. Todos os elementos de controle, não importa quão fundo estejam no formulário, estão disponíveis em `form.elements`.
 
 
-````smart header="Fieldsets as \"subforms\""
-A form may have one or many `<fieldset>` elements inside it. They also have `elements` property that lists form controls inside them.
+````smart header="Fieldsets como \"subformulários\""
+Um formulário pode ter um ou muitos elementos `<fieldset>` dentro dele. Eles também têm a propriedade `elements`, que lista os controles de formulário dentro deles.
 
-For instance:
+Por exemplo:
 
 ```html run height=80
 <body>
@@ -81,7 +81,7 @@ For instance:
     let fieldset = form.elements.userFields;
     alert(fieldset); // HTMLFieldSetElement
 
-    // we can get the input by name both from the form and from the fieldset
+    // podemos obter o input pelo nome tanto a partir do form quanto do fieldset
     alert(fieldset.elements.login == form.elements.login); // true
 */!*
   </script>
@@ -89,14 +89,14 @@ For instance:
 ```
 ````
 
-````warn header="Shorter notation: `form.name`"
-There's a shorter notation: we can access the element as `form[index/name]`.
+````warn header="Notação mais curta: `form.name`"
+Há uma notação mais curta: podemos acessar o elemento como `form[index/name]`.
 
-In other words, instead of `form.elements.login` we can write `form.login`.
+Em outras palavras, em vez de `form.elements.login` podemos escrever `form.login`.
 
-That also works, but there's a minor issue: if we access an element, and then change its `name`, then it is still available under the old name (as well as under the new one).
+Isso também funciona, mas há um pequeno problema: se acessamos um elemento, e depois mudamos seu `name`, ele ainda fica disponível sob o nome antigo (assim como sob o novo).
 
-That's easy to see in an example:
+É fácil ver isso num exemplo:
 
 ```html run height=40
 <form id="form">
@@ -104,30 +104,30 @@ That's easy to see in an example:
 </form>
 
 <script>
-  alert(form.elements.login == form.login); // true, the same <input>
+  alert(form.elements.login == form.login); // true, o mesmo <input>
 
-  form.login.name = "username"; // change the name of the input
+  form.login.name = "username"; // muda o nome do input
 
-  // form.elements updated the name:
+  // form.elements atualizou o nome:
   alert(form.elements.login); // undefined
   alert(form.elements.username); // input
 
 *!*
-  // form allows both names: the new one and the old one
+  // form permite ambos os nomes: o novo e o antigo
   alert(form.username == form.login); // true
 */!*
 </script>
 ```
 
-That's usually not a problem, however, because we rarely change names of form elements.
+Isso geralmente não é um problema, porém, porque raramente mudamos os nomes de elementos de formulário.
 
 ````
 
-## Backreference: element.form
+## Retrorreferência: element.form
 
-For any element, the form is available as `element.form`. So a form references all elements, and elements reference the form.
+Para qualquer elemento, o formulário está disponível como `element.form`. Então um formulário referencia todos os elementos, e os elementos referenciam o formulário.
 
-Here's the picture:
+Aqui está a imagem:
 
 ![](form-navigation.svg)
 
@@ -149,44 +149,44 @@ For instance:
 </script>
 ```
 
-## Form elements
+## Elementos de formulário
 
-Let's talk about form controls.
+Vamos falar sobre os controles de formulário.
 
-### input and textarea
+### input e textarea
 
-We can access their value as `input.value` (string) or `input.checked` (boolean) for checkboxes and radio buttons.
+Podemos acessar seu valor como `input.value` (string) ou `input.checked` (booleano) para checkboxes e radio buttons.
 
-Like this:
+Assim:
 
 ```js
 input.value = "New value";
 textarea.value = "New text";
 
-input.checked = true; // for a checkbox or radio button
+input.checked = true; // para um checkbox ou radio button
 ```
 
-```warn header="Use `textarea.value`, not `textarea.innerHTML`"
-Please note that even though `<textarea>...</textarea>` holds its value as nested HTML, we should never use `textarea.innerHTML` to access it.
+```warn header="Use `textarea.value`, não `textarea.innerHTML`"
+Observe que, embora `<textarea>...</textarea>` armazene seu valor como HTML aninhado, nunca devemos usar `textarea.innerHTML` para acessá-lo.
 
-It stores only the HTML that was initially on the page, not the current value.
+Ele armazena apenas o HTML que estava inicialmente na página, não o valor atual.
 ```
 
-### select and option
+### select e option
 
-A `<select>` element has 3 important properties:
+Um elemento `<select>` tem 3 propriedades importantes:
 
-1. `select.options` -- the collection of `<option>` subelements,
-2. `select.value` -- the *value* of the currently selected `<option>`,
-3. `select.selectedIndex` -- the *number* of the currently selected `<option>`.
+1. `select.options` -- a coleção de subelementos `<option>`,
+2. `select.value` -- o *valor* do `<option>` atualmente selecionado,
+3. `select.selectedIndex` -- o *número* do `<option>` atualmente selecionado.
 
-They provide three different ways of setting a value for a `<select>`:
+Eles oferecem três formas diferentes de definir um valor para um `<select>`:
 
-1. Find the corresponding `<option>` element (e.g. among `select.options`) and set its `option.selected` to `true`.
-2. If we know a new value: set `select.value` to the new value.
-3. If we know the new option number: set `select.selectedIndex` to that number.
+1. Encontre o elemento `<option>` correspondente (por exemplo, entre `select.options`) e defina seu `option.selected` como `true`.
+2. Se soubermos um novo valor: defina `select.value` para o novo valor.
+3. Se soubermos o novo número da opção: defina `select.selectedIndex` para esse número.
 
-Here is an example of all three methods:
+Aqui está um exemplo com os três métodos:
 
 ```html run
 <select id="select">
@@ -196,19 +196,19 @@ Here is an example of all three methods:
 </select>
 
 <script>
-  // all three lines do the same thing
+  // todas as três linhas fazem a mesma coisa
   select.options[2].selected = true; 
   select.selectedIndex = 2;
   select.value = 'banana';
-  // please note: options start from zero, so index 2 means the 3rd option.
+  // observe: as opções começam do zero, então o índice 2 significa a 3ª opção.
 </script>
 ```
 
-Unlike most other controls, `<select>` allows to select multiple options at once if it has `multiple` attribute. This attribute is rarely used, though.
+Diferente da maioria dos outros controles, `<select>` permite selecionar múltiplas opções de uma vez, se tiver o atributo `multiple`. Porém, esse atributo é raramente usado.
 
-For multiple selected values, use the first way of setting values: add/remove the `selected` property from `<option>` subelements.
+Para valores múltiplos selecionados, use a primeira forma de definir valores: adicione/remova a propriedade `selected` dos subelementos `<option>`.
 
-Here's an example of how to get selected values from a multi-select:
+Aqui está um exemplo de como obter os valores selecionados de uma seleção múltipla:
 
 ```html run
 <select id="select" *!*multiple*/!*>
@@ -218,7 +218,7 @@ Here's an example of how to get selected values from a multi-select:
 </select>
 
 <script>
-  // get all selected values from multi-select
+  // obtém todos os valores selecionados da seleção múltipla
   let selected = Array.from(select.options)
     .filter(option => option.selected)
     .map(option => option.value);
@@ -227,72 +227,72 @@ Here's an example of how to get selected values from a multi-select:
 </script>
 ```
 
-The full specification of the `<select>` element is available in the specification <https://html.spec.whatwg.org/multipage/forms.html#the-select-element>.
+A especificação completa do elemento `<select>` está disponível na especificação <https://html.spec.whatwg.org/multipage/forms.html#the-select-element>.
 
 ### new Option
 
-In the [specification](https://html.spec.whatwg.org/multipage/forms.html#the-option-element) there's a nice short syntax to create an `<option>` element:
+Na [especificação](https://html.spec.whatwg.org/multipage/forms.html#the-option-element) há uma sintaxe curta e agradável para criar um elemento `<option>`:
 
 ```js
 option = new Option(text, value, defaultSelected, selected);
 ```
 
-This syntax is optional. We can use `document.createElement('option')` and set attributes manually. Still, it may be shorter, so here are the parameters:
+Essa sintaxe é opcional. Podemos usar `document.createElement('option')` e definir os atributos manualmente. Ainda assim, pode ser mais curta, então aqui estão os parâmetros:
 
-- `text` -- the text inside the option,
-- `value` -- the option value,
-- `defaultSelected` -- if `true`, then `selected` HTML-attribute is created,
-- `selected` -- if `true`, then the option is selected.
+- `text` -- o texto dentro da opção,
+- `value` -- o valor da opção,
+- `defaultSelected` -- se `true`, então o atributo HTML `selected` é criado,
+- `selected` -- se `true`, então a opção é selecionada.
 
-The difference between `defaultSelected` and `selected` is that `defaultSelected` sets the HTML-attribute (that we can get using `option.getAttribute('selected')`), while `selected` sets whether the option is selected or not.
+A diferença entre `defaultSelected` e `selected` é que `defaultSelected` define o atributo HTML (que podemos obter usando `option.getAttribute('selected')`), enquanto `selected` define se a opção está selecionada ou não.
 
-In practice, one should usually set _both_ values to `true` or `false`. (Or, simply omit them; both default to `false`.)
+Na prática, geralmente devemos definir _ambos_ os valores como `true` ou `false`. (Ou, simplesmente omiti-los; ambos têm `false` como padrão.)
 
-For instance, here's a new "unselected" option:
+Por exemplo, aqui está uma nova opção "não selecionada":
 
 ```js
 let option = new Option("Text", "value");
-// creates <option value="value">Text</option>
+// cria <option value="value">Text</option>
 ```
 
-The same option, but selected:
+A mesma opção, mas selecionada:
 
 ```js
 let option = new Option("Text", "value", true, true);
 ```
 
-Option elements have properties:
+Elementos de opção têm propriedades:
 
 `option.selected`
-: Is the option selected.
+: Se a opção está selecionada.
 
 `option.index`
-: The number of the option among the others in its `<select>`.
+: O número da opção entre as outras no seu `<select>`.
 
 `option.text`
-: Text content of the option (seen by the visitor).
+: Conteúdo de texto da opção (visto pelo visitante).
 
-## References
+## Referências
 
-- Specification: <https://html.spec.whatwg.org/multipage/forms.html>.
+- Especificação: <https://html.spec.whatwg.org/multipage/forms.html>.
 
-## Summary
+## Resumo
 
-Form navigation:
+Navegação de formulário:
 
 `document.forms`
-: A form is available as `document.forms[name/index]`.
+: Um formulário está disponível como `document.forms[name/index]`.
 
 `form.elements`  
-: Form elements are available as `form.elements[name/index]`, or can use just `form[name/index]`. The `elements` property also works for `<fieldset>`.
+: Elementos de formulário estão disponíveis como `form.elements[name/index]`, ou podemos usar apenas `form[name/index]`. A propriedade `elements` também funciona para `<fieldset>`.
 
 `element.form`
-: Elements reference their form in the `form` property.
+: Elementos referenciam seu formulário na propriedade `form`.
 
-Value is available as `input.value`, `textarea.value`, `select.value`, etc. (For checkboxes and radio buttons, use `input.checked` to determine whether a value is selected.)
+O valor está disponível como `input.value`, `textarea.value`, `select.value`, etc. (Para checkboxes e radio buttons, use `input.checked` para determinar se um valor está selecionado.)
 
-For `<select>`, one can also get the value by the index `select.selectedIndex` or through the options collection `select.options`.
+Para `<select>`, também é possível obter o valor pelo índice `select.selectedIndex` ou através da coleção de opções `select.options`.
 
-These are the basics to start working with forms. We'll meet many examples further in the tutorial.
+Esses são os conceitos básicos para começar a trabalhar com formulários. Encontraremos muitos exemplos mais adiante no tutorial.
 
-In the next chapter we'll cover `focus` and `blur` events that may occur on any element, but are mostly handled on forms.
+No próximo capítulo vamos abordar os eventos `focus` e `blur`, que podem ocorrer em qualquer elemento, mas são tratados principalmente em formulários.
