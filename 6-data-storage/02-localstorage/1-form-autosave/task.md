@@ -1,10 +1,10 @@
 
-# Autosave a form field
+# Salvar automaticamente um campo de formulário
 
-Create a `textarea` field that "autosaves" its value on every change.
+Crie um campo `textarea` que "salva automaticamente" seu valor a cada mudança.
 
-So, if the user accidentally closes the page, and opens it again, he'll find his unfinished input at place.
+Assim, se o usuário fechar a página acidentalmente, e abri-la de novo, ele encontrará sua entrada inacabada no lugar.
 
-Like this:
+Como este:
 
 [iframe src="solution" height=120]
