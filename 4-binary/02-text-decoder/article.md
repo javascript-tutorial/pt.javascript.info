@@ -1,30 +1,30 @@
-# TextDecoder and TextEncoder
+# TextDecoder e TextEncoder
 
-What if the binary data is actually a string? For instance, we received a file with textual data.
+E se os dados binários forem na verdade uma string? Por exemplo, recebemos um arquivo com dados textuais.
 
-The built-in [TextDecoder](https://encoding.spec.whatwg.org/#interface-textdecoder) object allows one to read the value into an actual JavaScript string, given the buffer and the encoding.
+O objeto embutido [TextDecoder](https://encoding.spec.whatwg.org/#interface-textdecoder) permite ler o valor como uma string real do JavaScript, dados o buffer e a codifica\u00E7\u00E3o.
 
-We first need to create it:
+Primeiro precisamos cri\u00E1-lo:
 ```js
 let decoder = new TextDecoder([label], [options]);
 ```
 
-- **`label`** -- the encoding, `utf-8` by default, but `big5`, `windows-1251` and many other are also supported.
-- **`options`** -- optional object:
-  - **`fatal`** -- boolean, if `true` then throw an exception for invalid (non-decodable) characters, otherwise (default) replace them with character `\uFFFD`.
-  - **`ignoreBOM`** -- boolean, if `true` then ignore BOM (an optional byte-order Unicode mark), rarely needed.
+- **`label`** -- a codifica\u00E7\u00E3o, `utf-8` por padr\u00E3o, mas `big5`, `windows-1251` e muitas outras tamb\u00E9m s\u00E3o suportadas.
+- **`options`** -- objeto opcional:
+  - **`fatal`** -- booleano, se `true` ent\u00E3o lan\u00E7a uma exce\u00E7\u00E3o para caracteres inv\u00E1lidos (n\u00E3o decodific\u00E1veis), caso contr\u00E1rio (padr\u00E3o) os substitui pelo caractere `\uFFFD`.
+  - **`ignoreBOM`** -- booleano, se `true` ent\u00E3o ignora o BOM (uma marca Unicode opcional de ordem de bytes), raramente necess\u00E1rio.
 
-...And then decode:
+...E ent\u00E3o decodificar:
 
 ```js
 let str = decoder.decode([input], [options]);
 ```
 
-- **`input`** -- `BufferSource` to decode.
-- **`options`** -- optional object:
-  - **`stream`** -- true for decoding streams, when `decoder` is called repeatedly with incoming chunks of data. In that case a multi-byte character may occasionally split between chunks. This options tells `TextDecoder` to memorize "unfinished" characters and decode them when the next chunk comes.
+- **`input`** -- `BufferSource` a ser decodificado.
+- **`options`** -- objeto opcional:
+  - **`stream`** -- true para decodificar streams, quando `decoder` é chamado repetidamente com blocos de dados que vão chegando. Nesse caso, um caractere multibyte pode ocasionalmente ficar dividido entre blocos. Essa opção diz ao `TextDecoder` para guardar os caracteres "não finalizados" e decodificá-los quando o próximo bloco chegar.
 
-For instance:
+Por exemplo:
 
 ```js run
 let uint8Array = new Uint8Array([72, 101, 108, 108, 111]);
@@ -39,14 +39,14 @@ let uint8Array = new Uint8Array([228, 189, 160, 229, 165, 189]);
 alert( new TextDecoder().decode(uint8Array) ); // 你好
 ```
 
-We can decode a part of the buffer by creating a subarray view for it:
+Podemos decodificar uma parte do buffer criando uma view de subarray para ela:
 
 
 ```js run
 let uint8Array = new Uint8Array([0, 72, 101, 108, 108, 111, 0]);
 
-// the string is in the middle
-// create a new view over it, without copying anything
+// a string está no meio
+// cria uma nova view sobre ela, sem copiar nada
 let binaryString = uint8Array.subarray(1, -1);
 
 alert( new TextDecoder().decode(binaryString) ); // Hello
@@ -54,19 +54,19 @@ alert( new TextDecoder().decode(binaryString) ); // Hello
 
 ## TextEncoder
 
-[TextEncoder](https://encoding.spec.whatwg.org/#interface-textencoder) does the reverse thing -- converts a string into bytes.
+[TextEncoder](https://encoding.spec.whatwg.org/#interface-textencoder) faz o processo inverso -- converte uma string em bytes.
 
-The syntax is:
+A sintaxe é:
 
 ```js
 let encoder = new TextEncoder();
 ```
 
-The only encoding it supports is "utf-8".
+A única codificação que ele suporta é "utf-8".
 
-It has two methods:
-- **`encode(str)`** -- returns `Uint8Array` from a string.
-- **`encodeInto(str, destination)`** -- encodes `str` into `destination` that must be `Uint8Array`.
+Ele tem dois métodos:
+- **`encode(str)`** -- retorna `Uint8Array` a partir de uma string.
+- **`encodeInto(str, destination)`** -- codifica `str` em `destination`, que deve ser `Uint8Array`.
 
 ```js run
 let encoder = new TextEncoder();
