@@ -1,75 +1,75 @@
-# Popups and window methods
+# Popups e métodos de janela
 
-A popup window is one of the oldest methods to show additional document to user.
+Uma janela popup é um dos métodos mais antigos para mostrar um documento adicional ao usuário.
 
-Basically, you just run:
+Basicamente, você só precisa rodar:
 ```js
 window.open('https://javascript.info/')
 ```
 
-...And it will open a new window with given URL. Most modern browsers are configured to open url in new tabs instead of separate windows.
+...E isso abrirá uma nova janela com a URL dada. A maioria dos navegadores modernos está configurada para abrir a URL em novas abas em vez de janelas separadas.
 
-Popups exist from really ancient times. The initial idea was to show another content without closing the main window. As of now, there are other ways to do that: we can load content dynamically with [fetch](info:fetch) and show it in a dynamically generated `<div>`. So, popups is not something we use everyday.
+Popups existem desde tempos bem antigos. A ideia inicial era mostrar outro conteúdo sem fechar a janela principal. Atualmente, há outras formas de fazer isso: podemos carregar conteúdo dinamicamente com [fetch](info:fetch) e mostrá-lo numa `<div>` gerada dinamicamente. Então, popups não são algo que usamos todo dia.
 
-Also, popups are tricky on mobile devices, that don't show multiple windows simultaneously.
+Além disso, popups são complicados em dispositivos móveis, que não mostram múltiplas janelas simultaneamente.
 
-Still, there are tasks where popups are still used, e.g. for OAuth authorization (login with Google/Facebook/...), because:
+Ainda assim, há tarefas em que popups ainda são usados, por exemplo para autorização OAuth (login com Google/Facebook/...), porque:
 
-1. A popup is a separate window which has its own independent JavaScript environment. So opening a popup from a third-party, non-trusted site is safe.
-2. It's very easy to open a popup.
-3. A popup can navigate (change URL) and send messages to the opener window.
+1. Um popup é uma janela separada, que tem seu próprio ambiente JavaScript independente. Então abrir um popup de um site terceiro, não confiável, é seguro.
+2. É muito fácil abrir um popup.
+3. Um popup pode navegar (mudar a URL) e enviar mensagens para a janela que o abriu.
 
-## Popup blocking
+## Bloqueio de popup
 
-In the past, evil sites abused popups a lot. A bad page could open tons of popup windows with ads. So now most browsers try to block popups and protect the user.
+No passado, sites maliciosos abusaram muito dos popups. Uma página ruim podia abrir toneladas de janelas popup com anúncios. Então agora a maioria dos navegadores tenta bloquear popups e proteger o usuário.
 
-**Most browsers block popups if they are called outside of user-triggered event handlers like `onclick`.**
+**A maioria dos navegadores bloqueia popups se eles são chamados fora de manipuladores de evento disparados pelo usuário, como `onclick`.**
 
-For example:
+Por exemplo:
 ```js
-// popup blocked
+// popup bloqueado
 window.open('https://javascript.info');
 
-// popup allowed
+// popup permitido
 button.onclick = () => {
   window.open('https://javascript.info');
 };
 ```
 
-This way users are somewhat protected from unwanted popups, but the functionality is not disabled totally.
+Dessa forma, os usuários ficam de certa forma protegidos de popups indesejados, mas a funcionalidade não é desabilitada totalmente.
 
 ## window.open
 
-The syntax to open a popup is: `window.open(url, name, params)`:
+A sintaxe para abrir um popup é: `window.open(url, name, params)`:
 
 url
-: An URL to load into the new window.
+: Uma URL para carregar na nova janela.
 
 name
-: A name of the new window. Each window has a `window.name`, and here we can specify which window to use for the popup. If there's already a window with such name -- the given URL opens in it, otherwise a new window is opened.
+: Um nome para a nova janela. Cada janela tem um `window.name`, e aqui podemos especificar qual janela usar para o popup. Se já existe uma janela com tal nome -- a URL dada abre nela, caso contrário uma nova janela é aberta.
 
 params
-: The configuration string for the new window. It contains settings, delimited by a comma. There must be no spaces in params, for instance: `width=200,height=100`.
+: A string de configuração para a nova janela. Ela contém configurações, delimitadas por vírgula. Não deve haver espaços em params, por exemplo: `width=200,height=100`.
 
-Settings for `params`:
+Configurações para `params`:
 
-- Position:
-  - `left/top` (numeric) -- coordinates of the window top-left corner on the screen. There is a limitation: a new window cannot be positioned offscreen.
-  - `width/height` (numeric) -- width and height of a new window. There is a limit on minimal width/height, so it's impossible to create an invisible window.
-- Window features:
-  - `menubar` (yes/no) -- shows or hides the browser menu on the new window.
-  - `toolbar` (yes/no) -- shows or hides the browser navigation bar (back, forward, reload etc) on the new window.
-  - `location` (yes/no) -- shows or hides the URL field in the new window. FF and IE don't allow to hide it by default.
-  - `status` (yes/no) -- shows or hides the status bar. Again, most browsers force it to show.
-  - `resizable` (yes/no) -- allows to disable the resize for the new window. Not recommended.
-  - `scrollbars` (yes/no) -- allows to disable the scrollbars for the new window. Not recommended.
+- Posição:
+  - `left/top` (numérico) -- coordenadas do canto superior esquerdo da janela na tela. Há uma limitação: uma nova janela não pode ser posicionada fora da tela.
+  - `width/height` (numérico) -- largura e altura de uma nova janela. Há um limite para a largura/altura mínima, então é impossível criar uma janela invisível.
+- Recursos da janela:
+  - `menubar` (yes/no) -- mostra ou esconde o menu do navegador na nova janela.
+  - `toolbar` (yes/no) -- mostra ou esconde a barra de navegação do navegador (voltar, avançar, recarregar etc.) na nova janela.
+  - `location` (yes/no) -- mostra ou esconde o campo de URL na nova janela. FF e IE não permitem escondê-lo por padrão.
+  - `status` (yes/no) -- mostra ou esconde a barra de status. De novo, a maioria dos navegadores força a exibição.
+  - `resizable` (yes/no) -- permite desabilitar o redimensionamento da nova janela. Não recomendado.
+  - `scrollbars` (yes/no) -- permite desabilitar as barras de rolagem da nova janela. Não recomendado.
 
 
-There is also a number of less supported browser-specific features, which are usually not used. Check <a href="https://developer.mozilla.org/en/DOM/window.open">window.open in MDN</a> for examples.
+Também há vários recursos específicos de navegador com menos suporte, que geralmente não são usados. Confira <a href="https://developer.mozilla.org/en/DOM/window.open">window.open no MDN</a> para exemplos.
 
-## Example: a minimalistic window
+## Exemplo: uma janela minimalista
 
-Let's open a window with minimal set of features, just to see which of them browser allows to disable:
+Vamos abrir uma janela com um conjunto mínimo de recursos, só para ver quais deles o navegador permite desabilitar:
 
 ```js run
 let params = `scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,
@@ -78,9 +78,9 @@ width=0,height=0,left=-1000,top=-1000`;
 open('/', 'test', params);
 ```
 
-Here most "window features" are disabled and window is positioned offscreen. Run it and see what really happens. Most browsers "fix" odd things like zero `width/height` and offscreen `left/top`. For instance, Chrome open such a window with full width/height, so that it occupies the full screen.
+Aqui, a maioria dos "recursos da janela" é desabilitada e a janela é posicionada fora da tela. Rode isso e veja o que realmente acontece. A maioria dos navegadores "corrige" coisas estranhas como `width/height` zero e `left/top` fora da tela. Por exemplo, o Chrome abre essa janela com a largura/altura total, de forma que ela ocupa a tela inteira.
 
-Let's add normal positioning options and reasonable `width`, `height`, `left`, `top` coordinates:
+Vamos adicionar opções normais de posicionamento e coordenadas razoáveis de `width`, `height`, `left`, `top`:
 
 ```js run
 let params = `scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,
@@ -89,20 +89,20 @@ width=600,height=300,left=100,top=100`;
 open('/', 'test', params);
 ```
 
-Most browsers show the example above as required.
+A maioria dos navegadores mostra o exemplo acima como esperado.
 
-Rules for omitted settings:
+Regras para configurações omitidas:
 
-- If there is no 3rd argument in the `open` call, or it is empty, then the default window parameters are used.
-- If there is a string of params, but some `yes/no` features are omitted, then the omitted features assumed to have `no` value. So if you specify params, make sure you explicitly set all required features to yes.
-- If there is no `left/top` in params, then the browser tries to open a new window near the last opened window.
-- If there is no `width/height`, then the new window will be the same size as the last opened.
+- Se não houver um 3º argumento na chamada de `open`, ou ele estiver vazio, então os parâmetros padrão da janela são usados.
+- Se houver uma string de params, mas alguns recursos `yes/no` forem omitidos, os recursos omitidos são considerados com o valor `no`. Então, se você especificar params, certifique-se de definir explicitamente todos os recursos necessários como yes.
+- Se não houver `left/top` em params, então o navegador tenta abrir uma nova janela perto da última janela aberta.
+- Se não houver `width/height`, então a nova janela terá o mesmo tamanho que a última aberta.
 
-## Accessing popup from window
+## Acessando um popup a partir da janela
 
-The `open` call returns a reference to the new window. It can be used to manipulate its properties, change location and even more.
+A chamada de `open` retorna uma referência para a nova janela. Ela pode ser usada para manipular suas propriedades, mudar a localização e muito mais.
 
-In this example, we generate popup content from JavaScript:
+Neste exemplo, geramos o conteúdo do popup a partir do JavaScript:
 
 ```js
 let newWin = window.open("about:blank", "hello", "width=200,height=200");
@@ -110,13 +110,13 @@ let newWin = window.open("about:blank", "hello", "width=200,height=200");
 newWin.document.write("Hello, world!");
 ```
 
-And here we modify the contents after loading:
+E aqui modificamos o conteúdo depois do carregamento:
 
 ```js run
 let newWindow = open('/', 'example', 'width=300,height=300')
 newWindow.focus();
 
-alert(newWindow.location.href); // (*) about:blank, loading hasn't started yet
+alert(newWindow.location.href); // (*) about:blank, o carregamento ainda não começou
 
 newWindow.onload = function() {
   let html = `<div style="font-size:30px">Welcome!</div>`;
@@ -126,19 +126,19 @@ newWindow.onload = function() {
 };
 ```
 
-Please note: immediately after `window.open`, the new window isn't loaded yet. That's demonstrated by `alert` in line `(*)`. So we wait for `onload` to modify it. We could also use `DOMContentLoaded` handler for `newWin.document`.
+Observe: imediatamente depois de `window.open`, a nova janela ainda não está carregada. Isso é demonstrado pelo `alert` na linha `(*)`. Então esperamos pelo `onload` para modificá-la. Também poderíamos usar o manipulador `DOMContentLoaded` para `newWin.document`.
 
-```warn header="Same origin policy"
-Windows may freely access content of each other only if they come from the same origin (the same protocol://domain:port).
+```warn header="Política de mesma origem"
+Janelas podem acessar livremente o conteúdo umas das outras apenas se vierem da mesma origem (o mesmo protocol://domínio:porta).
 
-Otherwise, e.g. if the main window is from `site.com`, and the popup from `gmail.com`, that's impossible for user safety reasons. For the details, see chapter <info:cross-window-communication>.
+Caso contrário, por exemplo se a janela principal é de `site.com`, e o popup de `gmail.com`, isso é impossível por razões de segurança do usuário. Para detalhes, veja o capítulo <info:cross-window-communication>.
 ```
 
-## Accessing window from popup
+## Acessando a janela a partir do popup
 
-A popup may access the "opener" window as well using `window.opener` reference. It is `null` for all windows except popups.
+Um popup também pode acessar a janela "opener" usando a referência `window.opener`. Ela é `null` para todas as janelas, exceto popups.
 
-If you run the code below, it replaces the opener (current) window content with "Test":
+Se você rodar o código abaixo, ele substitui o conteúdo da janela opener (atual) por "Test":
 
 ```js run
 let newWin = window.open("about:blank", "hello", "width=200,height=200");
@@ -148,19 +148,19 @@ newWin.document.write(
 );
 ```
 
-So the connection between the windows is bidirectional: the main window and the popup have a reference to each other.
+Então a conexão entre as janelas é bidirecional: a janela principal e o popup têm uma referência uma à outra.
 
-## Closing a popup
+## Fechando um popup
 
-To close a window: `win.close()`.
+Para fechar uma janela: `win.close()`.
 
-To check if a window is closed: `win.closed`.
+Para verificar se uma janela está fechada: `win.closed`.
 
-Technically, the `close()` method is available for any `window`, but `window.close()` is ignored by most browsers if `window` is not created with `window.open()`. So it'll only work on a popup.
+Tecnicamente, o método `close()` está disponível para qualquer `window`, mas `window.close()` é ignorado pela maioria dos navegadores se `window` não foi criado com `window.open()`. Então só vai funcionar num popup.
 
-The `closed` property is `true` if the window is closed. That's useful to check if the popup (or the main window) is still open or not. A user can close it anytime, and our code should take that possibility into account.
+A propriedade `closed` é `true` se a janela está fechada. Isso é útil para verificar se o popup (ou a janela principal) ainda está aberto ou não. Um usuário pode fechá-lo a qualquer momento, e nosso código deve levar essa possibilidade em conta.
 
-This code loads and then closes the window:
+Esse código carrega e depois fecha a janela:
 
 ```js run
 let newWindow = open('/', 'example', 'width=300,height=300');
@@ -172,87 +172,87 @@ newWindow.onload = function() {
 ```
 
 
-## Moving and resizing
+## Movendo e redimensionando
 
-There are methods to move/resize a window:
+Há métodos para mover/redimensionar uma janela:
 
 `win.moveBy(x,y)`
-: Move the window relative to current position `x` pixels to the right and `y` pixels down. Negative values are allowed (to move left/up).
+: Move a janela relativamente à posição atual, `x` pixels para a direita e `y` pixels para baixo. Valores negativos são permitidos (para mover para a esquerda/cima).
 
 `win.moveTo(x,y)`
-: Move the window to coordinates `(x,y)` on the screen.
+: Move a janela para as coordenadas `(x,y)` na tela.
 
 `win.resizeBy(width,height)`
-: Resize the window by given `width/height` relative to the current size. Negative values are allowed.
+: Redimensiona a janela pela `width/height` dada, relativa ao tamanho atual. Valores negativos são permitidos.
 
 `win.resizeTo(width,height)`
-: Resize the window to the given size.
+: Redimensiona a janela para o tamanho dado.
 
-There's also `window.onresize` event.
+Também há o evento `window.onresize`.
 
-```warn header="Only popups"
-To prevent abuse, the browser usually blocks these methods. They only work reliably on popups that we opened, that have no additional tabs.
+```warn header="Somente popups"
+Para prevenir abuso, o navegador geralmente bloqueia esses métodos. Eles só funcionam de forma confiável em popups que abrimos, que não têm abas adicionais.
 ```
 
-```warn header="No minification/maximization"
-JavaScript has no way to minify or maximize a window. These OS-level functions are hidden from Frontend-developers.
+```warn header="Sem minimização/maximização"
+JavaScript não tem como minimizar ou maximizar uma janela. Essas funções de nível de sistema operacional são escondidas dos desenvolvedores Frontend.
 
-Move/resize methods do not work for maximized/minimized windows.
+Os métodos de mover/redimensionar não funcionam para janelas maximizadas/minimizadas.
 ```
 
-## Scrolling a window
+## Rolando uma janela
 
-We already talked about scrolling a window in the chapter <info:size-and-scroll-window>.
+Já falamos sobre rolar uma janela no capítulo <info:size-and-scroll-window>.
 
 `win.scrollBy(x,y)`
-: Scroll the window `x` pixels right and `y` down relative the current scroll. Negative values are allowed.
+: Rola a janela `x` pixels para a direita e `y` para baixo, relativo à rolagem atual. Valores negativos são permitidos.
 
 `win.scrollTo(x,y)`
-: Scroll the window to the given coordinates `(x,y)`.
+: Rola a janela para as coordenadas dadas `(x,y)`.
 
 `elem.scrollIntoView(top = true)`
-: Scroll the window to make `elem` show up at the top (the default) or at the bottom for `elem.scrollIntoView(false)`.
+: Rola a janela para fazer `elem` aparecer no topo (o padrão) ou na parte de baixo para `elem.scrollIntoView(false)`.
 
-There's also `window.onscroll` event.
+Também há o evento `window.onscroll`.
 
-## Focus/blur on a window
+## Foco/desfoque numa janela
 
-Theoretically, there are `window.focus()` and `window.blur()` methods to focus/unfocus on a window. And there are also `focus/blur` events that allow to catch the moment when the visitor focuses on a window and switches elsewhere.
+Teoricamente, há os métodos `window.focus()` e `window.blur()` para focar/desfocar uma janela. E também há os eventos `focus/blur` que permitem capturar o momento em que o visitante foca numa janela e muda para outro lugar.
 
-Although, in practice they are severely limited, because in the past evil pages abused them.
+Porém, na prática eles são severamente limitados, porque no passado páginas maliciosas abusaram deles.
 
-For instance, look at this code:
+Por exemplo, veja este código:
 
 ```js run
 window.onblur = () => window.focus();
 ```
 
-When a user attempts to switch out of the window (`window.onblur`), it brings the window back into focus. The intention is to "lock" the user within the `window`.
+Quando um usuário tenta sair da janela (`window.onblur`), isso traz a janela de volta ao foco. A intenção é "trancar" o usuário dentro da `window`.
 
-So browsers had to introduce many limitations to forbid the code like that and protect the user from ads and evils pages. They depend on the browser.
+Então os navegadores tiveram que introduzir muitas limitações para proibir código assim e proteger o usuário de anúncios e páginas maliciosas. Elas dependem do navegador.
 
-For instance, a mobile browser usually ignores `window.focus()` completely. Also focusing doesn't work when a popup opens in a separate tab rather than a new window.
+Por exemplo, um navegador móvel geralmente ignora `window.focus()` completamente. Também o foco não funciona quando um popup abre numa aba separada em vez de uma nova janela.
 
-Still, there are some use cases when such calls do work and can be useful.
+Ainda assim, há alguns casos de uso em que essas chamadas funcionam e podem ser úteis.
 
-For instance:
+Por exemplo:
 
-- When we open a popup, it might be a good idea to run `newWindow.focus()` on it. Just in case, for some OS/browser combinations it ensures that the user is in the new window now.
-- If we want to track when a visitor actually uses our web-app, we can track `window.onfocus/onblur`. That allows us to suspend/resume in-page activities, animations etc. But please note that the `blur` event means that the visitor switched out from the window, but they still may observe it. The window is in the background, but still may be visible.
+- Quando abrimos um popup, pode ser uma boa ideia rodar `newWindow.focus()` nele. Só por garantia, para algumas combinações de SO/navegador isso garante que o usuário está na nova janela agora.
+- Se quisermos rastrear quando um visitante realmente usa nossa web-app, podemos rastrear `window.onfocus/onblur`. Isso nos permite suspender/retomar atividades na página, animações etc. Mas observe que o evento `blur` significa que o visitante saiu da janela, mas ainda pode observá-la. A janela está em segundo plano, mas ainda pode estar visível.
 
-## Summary
+## Resumo
 
-Popup windows are used rarely, as there are alternatives: loading and displaying information in-page, or in iframe.
+Janelas popup são usadas raramente, já que há alternativas: carregar e exibir informação na própria página, ou num iframe.
 
-If we're going to open a popup, a good practice is to inform the user about it. An "opening window" icon near a link or button would allow the visitor to survive the focus shift and keep both windows in mind.
+Se formos abrir um popup, uma boa prática é informar o usuário sobre isso. Um ícone de "abrindo janela" perto de um link ou botão permitiria ao visitante sobreviver à mudança de foco e manter ambas as janelas em mente.
 
-- A popup can be opened by the `open(url, name, params)` call. It returns the reference to the newly opened window.
-- Browsers block `open` calls from the code outside of user actions. Usually a notification appears, so that a user may allow them.
-- Browsers open a new tab by default, but if sizes are provided, then it'll be a popup window.
-- The popup may access the opener window using the `window.opener` property.
-- The main window and the popup can freely read and modify each other if they have the same origin. Otherwise, they can change location of each other and [exchange messages](info:cross-window-communication).
+- Um popup pode ser aberto pela chamada `open(url, name, params)`. Ela retorna a referência para a janela recém-aberta.
+- Navegadores bloqueiam chamadas de `open` vindas de código fora de ações do usuário. Geralmente uma notificação aparece, para que o usuário possa permiti-las.
+- Navegadores abrem uma nova aba por padrão, mas se tamanhos forem fornecidos, então será uma janela popup.
+- O popup pode acessar a janela opener usando a propriedade `window.opener`.
+- A janela principal e o popup podem ler e modificar um ao outro livremente se tiverem a mesma origem. Caso contrário, podem mudar a localização um do outro e [trocar mensagens](info:cross-window-communication).
 
-To close the popup: use `close()` call. Also the user may close them (just like any other windows). The `window.closed` is `true` after that.
+Para fechar o popup: use a chamada `close()`. O usuário também pode fechá-los (assim como qualquer outra janela). O `window.closed` é `true` depois disso.
 
-- Methods `focus()` and `blur()` allow to focus/unfocus a window. But they don't work all the time.
-- Events `focus` and `blur` allow to track switching in and out of the window. But please note that a  window may still be visible even in the background state, after `blur`.
+- Os métodos `focus()` e `blur()` permitem focar/desfocar uma janela. Mas não funcionam o tempo todo.
+- Os eventos `focus` e `blur` permitem rastrear a mudança de entrada e saída da janela. Mas observe que uma janela ainda pode estar visível mesmo no estado de segundo plano, depois de `blur`.
