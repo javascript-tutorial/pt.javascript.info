@@ -1,76 +1,76 @@
-# From the orbital height
+# Da altura orbital
 
-This section describes a set of modern standards for "web components".
+Esta seção descreve um conjunto de padrões modernos para "web components".
 
-As of now, these standards are under development. Some features are well-supported and integrated into the modern HTML/DOM standard, while others are yet in draft stage. You can try examples in any browser, Google Chrome is probably the most up to date with these features. Guess, that's because Google fellows are behind many of the related specifications.
+No momento, esses padrões estão em desenvolvimento. Alguns recursos já são bem suportados e integrados ao padrão moderno de HTML/DOM, enquanto outros ainda estão em fase de rascunho. Você pode testar os exemplos em qualquer navegador; o Google Chrome é provavelmente o mais atualizado com esses recursos. Imagino que seja porque os colegas do Google estão por trás de muitas das especificações relacionadas.
 
-## What's common between...
+## O que há em comum entre...
 
-The whole component idea is nothing new. It's used in many frameworks and elsewhere.
+Toda a ideia de componente não é nada nova. É usada em muitos frameworks e em outros lugares.
 
-Before we move to implementation details, take a look at this great achievement of humanity:
+Antes de passarmos aos detalhes de implementação, dê uma olhada nesta grande conquista da humanidade:
 
 ![](satellite.jpg)
 
-That's the International Space Station (ISS).
+Essa é a Estação Espacial Internacional (ISS).
 
-And this is how it's made inside (approximately):
+E é assim que ela é feita por dentro (aproximadamente):
 
 ![](satellite-expanded.jpg)
 
-The International Space Station:
-- Consists of many components.
-- Each component, in its turn, has many smaller details inside.
-- The components are very complex, much more complicated than most websites.
-- Components are developed internationally, by teams from different countries, speaking different languages.
+A Estação Espacial Internacional:
+- Consiste em muitos componentes.
+- Cada componente, por sua vez, tem muitos detalhes menores dentro dele.
+- Os componentes são muito complexos, muito mais complicados que a maioria dos sites.
+- Os componentes são desenvolvidos internacionalmente, por equipes de diferentes países, falando idiomas diferentes.
 
-...And this thing flies, keeps humans alive in space!
+...E essa coisa voa, mantém humanos vivos no espaço!
 
-How are such complex devices created?
+Como são criados dispositivos tão complexos?
 
-Which principles could we borrow to make our development same-level reliable and scalable? Or, at least, close to it?
+Quais princípios poderíamos tomar emprestados para tornar nosso desenvolvimento igualmente confiável e escalável? Ou, pelo menos, próximo disso?
 
-## Component architecture
+## Arquitetura de componentes
 
-The well known rule for developing complex software is: don't make complex software.
+A regra bem conhecida para desenvolver software complexo é: não faça software complexo.
 
-If something becomes complex -- split it into simpler parts and connect in the most obvious way.
+Se algo se torna complexo -- divida-o em partes mais simples e conecte-as da forma mais óbvia.
 
-**A good architect is the one who can make the complex simple.**
+**Um bom arquiteto é aquele que consegue tornar o complexo simples.**
 
-We can split user interface into visual components: each of them has own place on the page, can "do" a well-described task, and is separate from the others.
+Podemos dividir a interface de usuário em componentes visuais: cada um deles tem seu próprio lugar na página, pode "fazer" uma tarefa bem descrita, e é separado dos outros.
 
-Let's take a look at a website, for example Twitter.
+Vamos dar uma olhada num site, por exemplo o Twitter.
 
-It naturally splits into components:
+Ele naturalmente se divide em componentes:
 
 ![](web-components-twitter.svg)
 
-1. Top navigation.
-2. User info.
-3. Follow suggestions.
-4. Submit form.
-5. (and also 6, 7) -- messages.
+1. Navegação do topo.
+2. Informações do usuário.
+3. Sugestões de seguir.
+4. Formulário de envio.
+5. (e também 6, 7) -- mensagens.
 
-Components may have subcomponents, e.g. messages may be parts of a higher-level "message list" component. A clickable user picture itself may be a component, and so on.
+Componentes podem ter subcomponentes, por exemplo, mensagens podem ser partes de um componente de nível mais alto, "lista de mensagens". A própria foto clicável do usuário pode ser um componente, e assim por diante.
 
-How do we decide, what is a component? That comes from intuition, experience and common sense. Usually it's a separate visual entity that we can describe in terms of what it does and how it interacts with the page. In the case above, the page has blocks, each of them plays its own role, it's logical to make these components.
+Como decidimos o que é um componente? Isso vem da intuição, experiência e bom senso. Geralmente é uma entidade visual separada que podemos descrever em termos do que ela faz e como interage com a página. No caso acima, a página tem blocos, cada um desempenhando seu próprio papel, é lógico transformar esses blocos em componentes.
 
-A component has:
-- Its own JavaScript class.
-- DOM structure, managed solely by its class, outside code doesn't access it ("encapsulation" principle).
-- CSS styles, applied to the component.
-- API: events, class methods etc, to interact with other components.
+Um componente tem:
+- Sua própria classe JavaScript.
+- Estrutura DOM, gerenciada exclusivamente por sua classe, código externo não a acessa (princípio de "encapsulamento").
+- Estilos CSS, aplicados ao componente.
+- API: eventos, métodos de classe etc., para interagir com outros componentes.
 
-Once again, the whole "component" thing is nothing special.
+Mais uma vez, toda essa coisa de "componente" não é nada especial.
 
-There exist many frameworks and development methodologies to build them, each with its own bells and whistles. Usually, special CSS classes and conventions are used to provide "component feel" -- CSS scoping and DOM encapsulation.
+Existem muitos frameworks e metodologias de desenvolvimento para construí-los, cada um com seus próprios recursos extras. Geralmente, classes CSS especiais e convenções são usadas para fornecer essa "sensação de componente" -- escopo de CSS e encapsulamento de DOM.
 
-"Web components" provide built-in browser capabilities for that, so we don't have to emulate them any more.
+Os "web components" fornecem capacidades embutidas do navegador para isso, então não precisamos mais emulá-las.
 
-- [Custom elements](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements) -- to define custom HTML elements.
-- [Shadow DOM](https://dom.spec.whatwg.org/#shadow-trees) -- to create an internal DOM for the component, hidden from the others.
-- [CSS Scoping](https://drafts.csswg.org/css-scoping/) -- to declare styles that only apply inside the Shadow DOM of the component.
-- [Event retargeting](https://dom.spec.whatwg.org/#retarget) and other minor stuff to make custom components better fit the development.
+- [Custom elements](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements) -- para definir elementos HTML personalizados.
+- [Shadow DOM](https://dom.spec.whatwg.org/#shadow-trees) -- para criar um DOM interno para o componente, escondido dos demais.
+- [CSS Scoping](https://drafts.csswg.org/css-scoping/) -- para declarar estilos que só se aplicam dentro do Shadow DOM do componente.
+- [Event retargeting](https://dom.spec.whatwg.org/#retarget) e outras coisas menores para fazer componentes personalizados se encaixarem melhor no desenvolvimento.
 
-In the next chapter we'll go into details of "Custom Elements" -- the fundamental and well-supported feature of web components, good on its own.
+No próximo capítulo entraremos nos detalhes de "Custom Elements" -- o recurso fundamental e bem suportado dos web components, bom por si só.
