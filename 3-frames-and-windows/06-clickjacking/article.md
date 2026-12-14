@@ -1,79 +1,79 @@
-# The clickjacking attack
+# O ataque de clickjacking
 
-The "clickjacking" attack allows an evil page to click on a "victim site" *on behalf of the visitor*.
+O ataque de "clickjacking" permite que uma página maliciosa clique num "site vítima" *em nome do visitante*.
 
-Many sites were hacked this way, including Twitter, Facebook, Paypal and other sites. They have all been fixed, of course.
+Muitos sites foram hackeados dessa forma, incluindo Twitter, Facebook, Paypal e outros sites. Todos eles já foram corrigidos, claro.
 
-## The idea
+## A ideia
 
-The idea is very simple.
+A ideia é bem simples.
 
-Here's how clickjacking was done with Facebook:
+Veja como o clickjacking era feito com o Facebook:
 
-1. A visitor is lured to the evil page. It doesn't matter how.
-2. The page has a harmless-looking link on it (like "get rich now" or "click here, very funny").
-3. Over that link the evil page positions a transparent `<iframe>` with `src` from facebook.com, in such a way that the "Like" button is right above that link. Usually that's done with `z-index`.
-4. In attempting to click the link, the visitor in fact clicks the button.
+1. Um visitante é atraído para a página maliciosa. Não importa como.
+2. A página tem um link de aparência inofensiva nela (algo como "fique rico agora" ou "clique aqui, muito engraçado").
+3. Sobre esse link, a página maliciosa posiciona um `<iframe>` transparente com `src` do facebook.com, de tal forma que o botão "Curtir" fica bem acima desse link. Normalmente isso é feito com `z-index`.
+4. Ao tentar clicar no link, o visitante na verdade clica no botão.
 
-## The demo
+## A demo
 
-Here's how the evil page looks. To make things clear, the `<iframe>` is half-transparent (in real evil pages it's fully transparent):
+Veja como a página maliciosa se parece. Para deixar as coisas claras, o `<iframe>` é meio transparente (em páginas maliciosas reais ele é totalmente transparente):
 
 ```html run height=120 no-beautify
 <style>
-iframe { /* iframe from the victim site */
+iframe { /* iframe do site vítima */
   width: 400px;
   height: 100px;
   position: absolute;
   top:0; left:-20px;
 *!*
-  opacity: 0.5; /* in real opacity:0 */
+  opacity: 0.5; /* na realidade, opacity:0 */
 */!*
   z-index: 1;
 }
 </style>
 
-<div>Click to get rich now:</div>
+<div>Clique para ficar rico agora:</div>
 
-<!-- The url from the victim site -->
+<!-- A url do site vítima -->
 *!*
 <iframe src="/clickjacking/facebook.html"></iframe>
 
-<button>Click here!</button>
+<button>Clique aqui!</button>
 */!*
 
-<div>...And you're cool (I'm a cool hacker actually)!</div>
+<div>...E você é legal (eu sou um hacker legal, na verdade)!</div>
 ```
 
-The full demo of the attack:
+A demo completa do ataque:
 
 [codetabs src="clickjacking-visible" height=160]
 
-Here we have a half-transparent `<iframe src="facebook.html">`, and in the example we can see it hovering over the button. A click on the button actually clicks on the iframe, but that's not visible to the user, because the iframe is transparent.
+Aqui temos um `<iframe src="facebook.html">` meio transparente, e no exemplo podemos vê-lo pairando sobre o botão. Um clique no botão na verdade clica no iframe, mas isso não é visível para o usuário, porque o iframe é transparente.
 
-As a result, if the visitor is authorized on Facebook ("remember me" is usually turned on), then it adds a "Like". On Twitter that would be a "Follow" button.
+Como resultado, se o visitante estiver autorizado no Facebook (o "lembrar de mim" geralmente está ativado), então isso adiciona um "Curtir". No Twitter, seria um botão "Seguir".
 
-Here's the same example, but closer to reality, with `opacity:0` for `<iframe>`:
+Aqui está o mesmo exemplo, mas mais próximo da realidade, com `opacity:0` para o `<iframe>`:
 
 [codetabs src="clickjacking" height=160]
 
-All we need to attack -- is to position the `<iframe>` on the evil page in such a way that the button is right over the link. So that when a user clicks the link, they actually click the button. That's usually doable with CSS.
+Tudo que precisamos para atacar -- é posicionar o `<iframe>` na página maliciosa de tal forma que o botão fique bem sobre o link. Assim, quando o usuário clica no link, na verdade clica no botão. Isso geralmente é possível com CSS.
 
-```smart header="Clickjacking is for clicks, not for keyboard"
-The attack only affects mouse actions (or similar, like taps on mobile).
+```smart header="Clickjacking é para cliques, não para teclado"
+O ataque só afeta ações do mouse (ou similares, como toques no celular).
 
-Keyboard input is much difficult to redirect. Technically, if we have a text field to hack, then we can position an iframe in such a way that text fields overlap each other. So when a visitor tries to focus on the input they see on the page, they actually focus on the input inside the iframe.
+A entrada do teclado é muito mais difícil de redirecionar. Tecnicamente, se temos um campo de texto para hackear, podemos posicionar um iframe de tal forma que os campos de texto se sobreponham. Então, quando um visitante tenta focar no input que vê na página, na verdade foca no input dentro do iframe.
 
-But then there's a problem. Everything that the visitor types will be hidden, because the iframe is not visible.
+Mas aí há um problema. Tudo que o visitante digitar ficará escondido, porque o iframe não é visível.
 
-People will usually stop typing when they can't see their new characters printing on the screen.
+As pessoas geralmente param de digitar quando não conseguem ver seus novos caracteres aparecendo na tela.
 ```
 
-## Old-school defences (weak)
+## Defesas antigas (fracas)
 
-The oldest defence is a bit of JavaScript which forbids opening the page in a frame (so-called "framebusting").
+A defesa mais antiga é um pouco de JavaScript que proíbe abrir a página num frame (o chamado "framebusting").
 
-That looks like this:
+Fica assim:
 
 ```js
 if (top != window) {
@@ -81,15 +81,15 @@ if (top != window) {
 }
 ```
 
-That is: if the window finds out that it's not on top, then it automatically makes itself the top.
+Ou seja: se a janela descobre que não está no topo, então ela automaticamente se torna o topo.
 
-This not a reliable defence, because there are many ways to hack around it. Let's cover a few.
+Essa não é uma defesa confiável, porque há muitas formas de burlá-la. Vamos abordar algumas.
 
-### Blocking top-navigation
+### Bloqueando a navegação do topo
 
-We can block the transition caused by changing `top.location` in  [beforeunload](info:onload-ondomcontentloaded#window.onbeforeunload) event handler.
+Podemos bloquear a transição causada pela mudança de `top.location` no manipulador do evento [beforeunload](info:onload-ondomcontentloaded#window.onbeforeunload).
 
-The top page (enclosing one, belonging to the hacker) sets a preventing handler to it, like this:
+A página do topo (a que envolve, pertencente ao hacker) define um manipulador que a impede, assim:
 
 ```js
 window.onbeforeunload = function() {
@@ -97,50 +97,50 @@ window.onbeforeunload = function() {
 };
 ```
 
-When the `iframe` tries to change `top.location`, the visitor gets a message asking them whether they want to leave.
+Quando o `iframe` tenta mudar `top.location`, o visitante recebe uma mensagem perguntando se ele quer sair.
 
-In most cases the visitor would answer negatively because they don't know about the iframe - all they can see is the top page, there's no reason to leave. So `top.location` won't change!
+Na maioria dos casos, o visitante responderia negativamente porque não sabe sobre o iframe -- tudo que ele pode ver é a página do topo, não há razão para sair. Então `top.location` não vai mudar!
 
-In action:
+Em ação:
 
 [codetabs src="top-location"]
 
-### Sandbox attribute
+### Atributo sandbox
 
-One of the things restricted by the `sandbox` attribute is navigation. A sandboxed iframe may not change `top.location`.
+Uma das coisas restringidas pelo atributo `sandbox` é a navegação. Um iframe em sandbox não pode mudar `top.location`.
 
-So we can add the iframe with `sandbox="allow-scripts allow-forms"`. That would relax the restrictions, permitting scripts and forms. But we omit `allow-top-navigation` so that changing `top.location` is forbidden.
+Então podemos adicionar o iframe com `sandbox="allow-scripts allow-forms"`. Isso relaxaria as restrições, permitindo scripts e formulários. Mas omitimos `allow-top-navigation`, para que mudar `top.location` seja proibido.
 
-Here's the code:
+Aqui está o código:
 
 ```html
 <iframe *!*sandbox="allow-scripts allow-forms"*/!* src="facebook.html"></iframe>
 ```
 
-There are other ways to work around that simple protection too.
+Também há outras formas de burlar essa proteção simples.
 
 ## X-Frame-Options
 
-The server-side header `X-Frame-Options` can permit or forbid displaying the page inside a frame.
+O cabeçalho do lado do servidor `X-Frame-Options` pode permitir ou proibir a exibição da página dentro de um frame.
 
-It must be sent exactly as HTTP-header: the browser will ignore it if found in HTML `<meta>` tag. So, `<meta http-equiv="X-Frame-Options"...>` won't do anything.
+Ele deve ser enviado exatamente como um cabeçalho HTTP: o navegador vai ignorá-lo se for encontrado numa tag HTML `<meta>`. Então, `<meta http-equiv="X-Frame-Options"...>` não vai fazer nada.
 
-The header may have 3 values:
+O cabeçalho pode ter 3 valores:
 
 
 `DENY`
-: Never ever show the page inside a frame.
+: Nunca, jamais mostrar a página dentro de um frame.
 
 `SAMEORIGIN`
-: Allow inside a frame if the parent document comes from the same origin.
+: Permitir dentro de um frame se o documento pai vier da mesma origem.
 
 `ALLOW-FROM domain`
-: Allow inside a frame if the parent document is from the given domain.
+: Permitir dentro de um frame se o documento pai for do domínio informado.
 
-For instance, Twitter uses `X-Frame-Options: SAMEORIGIN`.
+Por exemplo, o Twitter usa `X-Frame-Options: SAMEORIGIN`.
 
 ````online
-Here's the result:
+Aqui está o resultado:
 
 ```html
 <iframe src="https://twitter.com"></iframe>
@@ -149,16 +149,16 @@ Here's the result:
 <!-- ebook: prerender/ chrome headless dies and timeouts on this iframe -->
 <iframe src="https://twitter.com"></iframe>
 
-Depending on your browser, the `iframe` above is either empty or alerting you that the browser won't permit that page to be navigating in this way.
+Dependendo do seu navegador, o `iframe` acima fica vazio ou avisa que o navegador não vai permitir que a página navegue dessa forma.
 ````
 
-## Showing with disabled functionality
+## Mostrando com funcionalidade desabilitada
 
-The `X-Frame-Options` header has a side effect. Other sites won't be able to show our page in a frame, even if they have good reasons to do so.
+O cabeçalho `X-Frame-Options` tem um efeito colateral. Outros sites não conseguirão mostrar nossa página num frame, mesmo que tenham boas razões para isso.
 
-So there are other solutions... For instance, we can "cover" the page with a `<div>` with styles `height: 100%; width: 100%;`, so that it will intercept all clicks. That `<div>` is to be removed if `window == top` or if we figure out that we don't need the protection.
+Então há outras soluções... Por exemplo, podemos "cobrir" a página com uma `<div>` com os estilos `height: 100%; width: 100%;`, para que ela intercepte todos os cliques. Essa `<div>` deve ser removida se `window == top` ou se descobrirmos que não precisamos da proteção.
 
-Something like this:
+Algo assim:
 
 ```html
 <style>
@@ -173,49 +173,49 @@ Something like this:
 </style>
 
 <div id="protector">
-  <a href="/" target="_blank">Go to the site</a>
+  <a href="/" target="_blank">Ir para o site</a>
 </div>
 
 <script>
-  // there will be an error if top window is from the different origin
-  // but that's ok here
+  // vai haver um erro se a janela do topo for de outra origem
+  // mas tudo bem aqui
   if (top.document.domain == document.domain) {
     protector.remove();
   }
 </script>
 ```
 
-The demo:
+A demo:
 
 [codetabs src="protector"]
 
-## Samesite cookie attribute
+## Atributo samesite do cookie
 
-The `samesite` cookie attribute can also prevent clickjacking attacks.
+O atributo `samesite` do cookie também pode prevenir ataques de clickjacking.
 
-A cookie with such attribute is only sent to a website if it's opened directly, not via a frame, or otherwise. More information in the chapter <info:cookie#samesite>.
+Um cookie com esse atributo só é enviado a um site se ele for aberto diretamente, não via um frame, nem de outra forma. Mais informações no capítulo <info:cookie#samesite>.
 
-If the site, such as Facebook, had `samesite` attribute on its authentication cookie, like this:
+Se o site, como o Facebook, tivesse o atributo `samesite` em seu cookie de autenticação, assim:
 
 ```
 Set-Cookie: authorization=secret; samesite
 ```
 
-...Then such cookie wouldn't be sent when Facebook is open in iframe from another site. So the attack would fail.
+...Então esse cookie não seria enviado quando o Facebook fosse aberto num iframe de outro site. Então o ataque falharia.
 
-The `samesite` cookie attribute will not have an effect when cookies are not used. This may allow other websites to easily show our public, unauthenticated pages in iframes.
+O atributo `samesite` do cookie não terá efeito quando cookies não forem usados. Isso pode permitir que outros sites mostrem facilmente nossas páginas públicas e não autenticadas em iframes.
 
-However, this may also allow clickjacking attacks to work in a few limited cases. An anonymous polling website that prevents duplicate voting by checking IP addresses, for example, would still be vulnerable to clickjacking because it does not authenticate users using cookies.
+No entanto, isso também pode permitir que ataques de clickjacking funcionem em alguns casos limitados. Um site de enquetes anônimo que previne votos duplicados verificando endereços IP, por exemplo, ainda seria vulnerável ao clickjacking porque não autentica usuários usando cookies.
 
-## Summary
+## Resumo
 
-Clickjacking is a way to "trick" users into clicking on a victim site without even knowing what's happening. That's dangerous if there are important click-activated actions.
+Clickjacking é uma forma de "enganar" usuários para que cliquem num site vítima sem nem saber o que está acontecendo. Isso é perigoso se houver ações importantes ativadas por clique.
 
-A hacker can post a link to their evil page in a message, or lure visitors to their page by some other means. There are many variations.
+Um hacker pode postar um link para sua página maliciosa numa mensagem, ou atrair visitantes para sua página por algum outro meio. Há muitas variações.
 
-From one perspective -- the attack is "not deep": all a hacker is doing is intercepting a single click. But from another perspective, if the hacker knows that after the click another control will appear, then they may use cunning messages to coerce the user into clicking on them as well.
+De uma perspectiva -- o ataque "não é profundo": tudo que o hacker está fazendo é interceptar um único clique. Mas de outra perspectiva, se o hacker sabe que depois do clique outro controle vai aparecer, ele pode usar mensagens astutas para induzir o usuário a clicar neles também.
 
-The attack is quite dangerous, because when we engineer the UI we usually don't anticipate that a hacker may click on behalf of the visitor. So vulnerabilities can be found in totally unexpected places.
+O ataque é bastante perigoso, porque quando projetamos a UI geralmente não antecipamos que um hacker pode clicar em nome do visitante. Então vulnerabilidades podem ser encontradas em lugares totalmente inesperados.
 
-- It is recommended to use `X-Frame-Options: SAMEORIGIN` on pages (or whole websites) which are not intended to be viewed inside frames.
-- Use a covering `<div>` if we want to allow our pages to be shown in iframes, but still stay safe.
+- É recomendado usar `X-Frame-Options: SAMEORIGIN` em páginas (ou sites inteiros) que não devem ser visualizadas dentro de frames.
+- Use uma `<div>` de cobertura se quisermos permitir que nossas páginas sejam mostradas em iframes, mas ainda assim nos mantermos seguros.

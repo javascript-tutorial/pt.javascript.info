@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
@@ -21,7 +21,7 @@
 
       window.onbeforeunload = function() {
         window.onbeforeunload = null;
-        return "Want to leave without learning all the secrets (he-he)?";
+        return "Quer sair sem aprender todos os segredos (hehe)?";
       };
 
       document.body.insertAdjacentHTML('beforeend', '<iframe src="iframe.html">');
@@ -31,11 +31,11 @@
 
 <body>
 
-  <p>After a click on the button the visitor gets a "strange" question about whether they want to leave.</p>
+  <p>Depois de um clique no botão, o visitante recebe uma pergunta "estranha" sobre se ele quer sair.</p>
 
-  <p>Probably they would respond "No", and the iframe protection is hacked.</p>
+  <p>Provavelmente ele responderia "Não", e a proteção do iframe é hackeada.</p>
 
-  <button onclick="attack()">Add a "protected" iframe</button>
+  <button onclick="attack()">Adicionar um iframe "protegido"</button>
 
 </body>
 </html>
