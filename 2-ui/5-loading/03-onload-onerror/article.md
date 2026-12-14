@@ -1,17 +1,17 @@
-# Resource loading: onload and onerror
+# Carregamento de recursos: onload e onerror
 
-The browser allows us to track the loading of external resources -- scripts, iframes, pictures and so on.
+O navegador nos permite rastrear o carregamento de recursos externos -- scripts, iframes, imagens e assim por diante.
 
-There are two events for it:
+Há dois eventos para isso:
 
-- `onload` -- successful load,
-- `onerror` -- an error occurred.
+- `onload` -- carregamento bem-sucedido,
+- `onerror` -- ocorreu um erro.
 
-## Loading a script
+## Carregando um script
 
-Let's say we need to load a third-party script and call a function that resides there.
+Digamos que precisamos carregar um script de terceiros e chamar uma função que reside nele.
 
-We can load it dynamically, like this:
+Podemos carregá-lo dinamicamente, assim:
 
 ```js
 let script = document.createElement('script');
@@ -20,106 +20,106 @@ script.src = "my.js";
 document.head.append(script);
 ```
 
-...But how to run the function that is declared inside that script? We need to wait until the script loads, and only then we can call it.
+...Mas como executar a função declarada dentro desse script? Precisamos esperar até que o script carregue, e só então podemos chamá-la.
 
 ```smart
-For our own scripts we could use [JavaScript modules](info:modules) here, but they are not widely adopted by third-party libraries.
+Para nossos próprios scripts, poderíamos usar [módulos JavaScript](info:modules) aqui, mas eles não são amplamente adotados por bibliotecas de terceiros.
 ```
 
 ### script.onload
 
-The main helper is the `load` event. It triggers after the script was loaded and executed.
+O principal auxiliar é o evento `load`. Ele dispara depois que o script foi carregado e executado.
 
-For instance:
+Por exemplo:
 
 ```js run untrusted
 let script = document.createElement('script');
 
-// can load any script, from any domain
+// pode carregar qualquer script, de qualquer domínio
 script.src = "https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.3.0/lodash.js"
 document.head.append(script);
 
 *!*
 script.onload = function() {
-  // the script creates a variable "_"
-  alert( _.VERSION ); // shows library version
+  // o script cria uma variável "_"
+  alert( _.VERSION ); // mostra a versão da biblioteca
 };
 */!*
 ```
 
-So in `onload` we can use script variables, run functions etc.
+Então, em `onload` podemos usar variáveis do script, executar funções, etc.
 
-...And what if the loading failed? For instance, there's no such script (error 404) or the server is down (unavailable).
+...E se o carregamento falhar? Por exemplo, tal script não existe (erro 404) ou o servidor está fora do ar (indisponível).
 
 ### script.onerror
 
-Errors that occur during the loading of the script can be tracked in an `error` event.
+Erros que ocorrem durante o carregamento do script podem ser rastreados num evento `error`.
 
-For instance, let's request a script that doesn't exist:
+Por exemplo, vamos requisitar um script que não existe:
 
 ```js run
 let script = document.createElement('script');
-script.src = "https://example.com/404.js"; // no such script
+script.src = "https://example.com/404.js"; // não existe tal script
 document.head.append(script);
 
 *!*
 script.onerror = function() {
-  alert("Error loading " + this.src); // Error loading https://example.com/404.js
+  alert("Erro ao carregar " + this.src); // Erro ao carregar https://example.com/404.js
 };
 */!*
 ```
 
-Please note that we can't get HTTP error details here. We don't know if it was an error 404 or 500 or something else. Just that the loading failed.
+Note que não podemos obter detalhes do erro HTTP aqui. Não sabemos se foi um erro 404 ou 500 ou outra coisa. Só que o carregamento falhou.
 
 ```warn
-Events `onload`/`onerror` track only the loading itself.
+Os eventos `onload`/`onerror` rastreiam apenas o carregamento em si.
 
-Errors that may occur during script processing and execution are out of scope for these events. That is: if a script loaded successfully, then `onload` triggers, even if it has programming errors in it. To track script errors, one can use `window.onerror` global handler.
+Erros que podem ocorrer durante o processamento e a execução do script estão fora do escopo desses eventos. Ou seja: se um script foi carregado com sucesso, então `onload` dispara, mesmo que tenha erros de programação nele. Para rastrear erros do script, pode-se usar o manipulador global `window.onerror`.
 ```
 
-## Other resources
+## Outros recursos
 
-The `load` and `error` events also work for other resources, basically for any resource that has an external `src`.
+Os eventos `load` e `error` também funcionam para outros recursos, basicamente para qualquer recurso que tenha um `src` externo.
 
-For example:
+Por exemplo:
 
 ```js run
 let img = document.createElement('img');
 img.src = "https://js.cx/clipart/train.gif"; // (*)
 
 img.onload = function() {
-  alert(`Image loaded, size ${img.width}x${img.height}`);
+  alert(`Imagem carregada, tamanho ${img.width}x${img.height}`);
 };
 
 img.onerror = function() {
-  alert("Error occurred while loading image");
+  alert("Ocorreu um erro ao carregar a imagem");
 };
 ```
 
-There are some notes though:
+Há algumas observações, porém:
 
-- Most resources start loading when they are added to the document. But `<img>` is an exception. It starts loading when it gets a src `(*)`.
-- For `<iframe>`, the `iframe.onload` event triggers when the iframe loading finished, both for successful load and in case of an error.
+- A maioria dos recursos começa a carregar quando são adicionados ao documento. Mas `<img>` é uma exceção. Ela começa a carregar quando recebe um src `(*)`.
+- Para `<iframe>`, o evento `iframe.onload` dispara quando o carregamento do iframe termina, tanto para carregamento bem-sucedido quanto em caso de erro.
 
-That's for historical reasons.
+Isso é por razões históricas.
 
-## Crossorigin policy
+## Política de cross-origin
 
-There's a rule: scripts from one site can't access contents of the other site. So, e.g. a script at `https://facebook.com` can't read the user's mailbox at `https://gmail.com`.
+Há uma regra: scripts de um site não podem acessar o conteúdo de outro site. Então, por exemplo, um script em `https://facebook.com` não pode ler a caixa de entrada do usuário em `https://gmail.com`.
 
-Or, to be more precise, one origin (domain/port/protocol triplet) can't access the content from another one. So even if we have a subdomain, or just another port, these are different origins with no access to each other.
+Ou, para ser mais preciso, uma origem (a tripla domínio/porta/protocolo) não pode acessar o conteúdo de outra. Então mesmo que tenhamos um subdomínio, ou só outra porta, essas são origens diferentes sem acesso entre si.
 
-This rule also affects resources from other domains.
+Essa regra também afeta recursos de outros domínios.
 
-If we're using a script from another domain, and there's an error in it, we can't get error details.
+Se estamos usando um script de outro domínio, e há um erro nele, não conseguimos obter os detalhes do erro.
 
-For example, let's take a script `error.js` that consists of a single (bad) function call:
+Por exemplo, vamos pegar um script `error.js` que consiste numa única chamada de função (ruim):
 ```js
 // 📁 error.js
 noSuchFunction();
 ```
 
-Now load it from the same site where it's located:
+Agora vamos carregá-lo a partir do mesmo site onde ele está localizado:
 
 ```html run height=0
 <script>
@@ -130,14 +130,14 @@ window.onerror = function(message, url, line, col, errorObj) {
 <script src="/article/onload-onerror/crossorigin/error.js"></script>
 ```
 
-We can see a good error report, like this:
+Podemos ver um bom relatório de erro, assim:
 
 ```
 Uncaught ReferenceError: noSuchFunction is not defined
 https://javascript.info/article/onload-onerror/crossorigin/error.js, 1:1
 ```
 
-Now let's load the same script from another domain:
+Agora vamos carregar o mesmo script a partir de outro domínio:
 
 ```html run height=0
 <script>
@@ -148,40 +148,40 @@ window.onerror = function(message, url, line, col, errorObj) {
 <script src="https://cors.javascript.info/article/onload-onerror/crossorigin/error.js"></script>
 ```
 
-The report is different, like this:
+O relatório é diferente, assim:
 
 ```
 Script error.
 , 0:0
 ```
 
-Details may vary depending on the browser, but the idea is the same: any information about the internals of a script, including error stack traces, is hidden. Exactly because it's from another domain.
+Os detalhes podem variar dependendo do navegador, mas a ideia é a mesma: qualquer informação sobre os detalhes internos de um script, incluindo stack traces de erro, fica escondida. Exatamente porque é de outro domínio.
 
-Why do we need error details?
+Por que precisamos dos detalhes do erro?
 
-There are many services (and we can build our own) that listen for global errors using `window.onerror`, save errors and provide an interface to access and analyze them. That's great, as we can see real errors, triggered by our users. But if a script comes from another origin, then there's not much information about errors in it, as we've just seen.
+Há muitos serviços (e podemos construir o nosso próprio) que escutam erros globais usando `window.onerror`, salvam os erros e fornecem uma interface para acessá-los e analisá-los. Isso é ótimo, pois podemos ver erros reais, disparados pelos nossos usuários. Mas se um script vem de outra origem, então não há muita informação sobre erros nele, como acabamos de ver.
 
-Similar cross-origin policy (CORS) is enforced for other types of resources as well.
+Uma política de cross-origin (CORS) similar é aplicada a outros tipos de recursos também.
 
-**To allow cross-origin access, the `<script>` tag needs to have the `crossorigin` attribute, plus the remote server must provide special headers.**
+**Para permitir o acesso cross-origin, a tag `<script>` precisa ter o atributo `crossorigin`, além de o servidor remoto fornecer cabeçalhos especiais.**
 
-There are three levels of cross-origin access:
+Há três níveis de acesso cross-origin:
 
-1. **No `crossorigin` attribute** -- access prohibited.
-2. **`crossorigin="anonymous"`** -- access allowed if the server responds with the header `Access-Control-Allow-Origin` with `*` or our origin. Browser does not send authorization information and cookies to remote server.
-3. **`crossorigin="use-credentials"`** -- access allowed if the server sends back the header `Access-Control-Allow-Origin` with our origin and `Access-Control-Allow-Credentials: true`. Browser sends authorization information and cookies to remote server.
+1. **Sem atributo `crossorigin`** -- acesso proibido.
+2. **`crossorigin="anonymous"`** -- acesso permitido se o servidor responder com o cabeçalho `Access-Control-Allow-Origin` com `*` ou nossa origem. O navegador não envia informações de autorização e cookies ao servidor remoto.
+3. **`crossorigin="use-credentials"`** -- acesso permitido se o servidor enviar de volta o cabeçalho `Access-Control-Allow-Origin` com nossa origem e `Access-Control-Allow-Credentials: true`. O navegador envia informações de autorização e cookies ao servidor remoto.
 
 ```smart
-You can read more about cross-origin access in the chapter <info:fetch-crossorigin>. It describes the `fetch` method for network requests, but the policy is exactly the same.
+Você pode ler mais sobre acesso cross-origin no capítulo <info:fetch-crossorigin>. Ele descreve o método `fetch` para requisições de rede, mas a política é exatamente a mesma.
 
-Such thing as "cookies" is out of our current scope, but you can read about them in the chapter <info:cookie>.
+Algo como "cookies" está fora do nosso escopo atual, mas você pode ler sobre eles no capítulo <info:cookie>.
 ```
 
-In our case, we didn't have any crossorigin attribute. So the cross-origin access was prohibited. Let's add it.
+No nosso caso, não tínhamos nenhum atributo crossorigin. Então o acesso cross-origin foi proibido. Vamos adicioná-lo.
 
-We can choose between `"anonymous"` (no cookies sent, one server-side header needed) and `"use-credentials"` (sends cookies too, two server-side headers needed).
+Podemos escolher entre `"anonymous"` (nenhum cookie enviado, um cabeçalho do lado do servidor necessário) e `"use-credentials"` (também envia cookies, dois cabeçalhos do lado do servidor necessários).
 
-If we don't care about cookies, then `"anonymous"` is the way to go:
+Se não nos importamos com cookies, então `"anonymous"` é o caminho a seguir:
 
 ```html run height=0
 <script>
@@ -192,15 +192,15 @@ window.onerror = function(message, url, line, col, errorObj) {
 <script *!*crossorigin="anonymous"*/!* src="https://cors.javascript.info/article/onload-onerror/crossorigin/error.js"></script>
 ```
 
-Now, assuming that the server provides an `Access-Control-Allow-Origin` header, everything's fine. We have the full error report.
+Agora, supondo que o servidor forneça um cabeçalho `Access-Control-Allow-Origin`, tudo fica bem. Temos o relatório de erro completo.
 
-## Summary
+## Resumo
 
-Images `<img>`, external styles, scripts and other resources provide `load` and `error` events to track their loading:
+Imagens `<img>`, estilos externos, scripts e outros recursos fornecem os eventos `load` e `error` para rastrear seu carregamento:
 
-- `load` triggers on a successful load,
-- `error` triggers on a failed load.
+- `load` dispara num carregamento bem-sucedido,
+- `error` dispara num carregamento que falhou.
 
-The only exception is `<iframe>`: for historical reasons it always triggers `load`, for any load completion, even if the page is not found.
+A única exceção é `<iframe>`: por razões históricas ele sempre dispara `load`, para qualquer conclusão de carregamento, mesmo que a página não seja encontrada.
 
-The `readystatechange` event also works for resources, but is rarely used, because `load/error` events are simpler.
+O evento `readystatechange` também funciona para recursos, mas é raramente usado, porque os eventos `load/error` são mais simples.
