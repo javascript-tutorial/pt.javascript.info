@@ -1,12 +1,12 @@
-# Find non-negative integers
+# Encontre números inteiros não negativos
 
-There's a string of integer numbers.
+Há uma string de números inteiros.
 
-Create a regexp that looks for only non-negative ones (zero is allowed).
+Crie uma regexp que procure apenas pelos não negativos (zero é permitido).
 
-An example of use:
+Um exemplo de uso:
 ```js
-let regexp = /your regexp/g;
+let regexp = /sua regexp/g;
 
 let str = "0 12 -5 123 -18";
 
