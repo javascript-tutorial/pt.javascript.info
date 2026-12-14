@@ -1,28 +1,28 @@
 # Shadow DOM
 
-Shadow DOM serves for encapsulation. It allows a component to have its very own "shadow" DOM tree, that can't be accidentally accessed from the main document, may have local style rules, and more.
+Shadow DOM serve para encapsulamento. Ele permite que um componente tenha sua própria árvore DOM "shadow", que não pode ser acessada acidentalmente a partir do documento principal, pode ter regras de estilo locais, e mais.
 
-## Built-in shadow DOM
+## Shadow DOM embutido
 
-Did you ever think how complex browser controls are created and styled?
+Você já pensou em como controles complexos do navegador são criados e estilizados?
 
-Such as `<input type="range">`:
+Como `<input type="range">`:
 
 <p>
 <input type="range">
 </p>
 
-The browser uses DOM/CSS internally to draw them. That DOM structure is normally hidden from us, but we can see it in developer tools. E.g. in Chrome, we need to enable in Dev Tools "Show user agent shadow DOM" option.
+O navegador usa DOM/CSS internamente para desenhá-los. Essa estrutura DOM normalmente fica escondida de nós, mas podemos vê-la nas ferramentas de desenvolvedor. Por exemplo, no Chrome, precisamos habilitar nas Dev Tools a opção "Show user agent shadow DOM".
 
-Then `<input type="range">` looks like this:
+Então `<input type="range">` fica assim:
 
 ![](shadow-dom-range.png)
 
-What you see under `#shadow-root` is called "shadow DOM".
+O que você vê sob `#shadow-root` é chamado de "shadow DOM".
 
-We can't get built-in shadow DOM elements by regular JavaScript calls or selectors. These are not regular children, but a powerful encapsulation technique.
+Não podemos obter elementos de shadow DOM embutidos por chamadas ou seletores JavaScript comuns. Eles não são filhos comuns, mas sim uma técnica poderosa de encapsulamento.
 
-In the example above, we can see a useful attribute `pseudo`. It's non-standard, exists for historical reasons. We can use it style subelements with CSS, like this:
+No exemplo acima, podemos ver um atributo útil, `pseudo`. Ele não é padrão, existe por razões históricas. Podemos usá-lo para estilizar subelementos com CSS, assim:
 
 ```html run autorun
 <style>
@@ -35,22 +35,22 @@ input::-webkit-slider-runnable-track {
 <input type="range">
 ```
 
-Once again, `pseudo` is a non-standard attribute. Chronologically, browsers first started to experiment with internal DOM structures to implement controls, and then, after time, shadow DOM was standardized to allow us, developers, to do the similar thing.
+Mais uma vez, `pseudo` é um atributo não padronizado. Cronologicamente, os navegadores primeiro começaram a experimentar com estruturas DOM internas para implementar controles, e então, com o tempo, o shadow DOM foi padronizado para nos permitir, a nós desenvolvedores, fazer algo parecido.
 
-Further on, we'll use the modern shadow DOM standard, covered by [DOM spec](https://dom.spec.whatwg.org/#shadow-trees) and other related specifications.
+Daqui para frente, usaremos o padrão moderno de shadow DOM, coberto pela [especificação do DOM](https://dom.spec.whatwg.org/#shadow-trees) e outras especificações relacionadas.
 
-## Shadow tree
+## Árvore shadow
 
-A DOM element can have two types of DOM subtrees:
+Um elemento DOM pode ter dois tipos de subárvores DOM:
 
-1. Light tree -- a regular DOM subtree, made of HTML children. All subtrees that we've seen in previous chapters were "light".
-2. Shadow tree -- a hidden DOM subtree, not reflected in HTML, hidden from prying eyes.
+1. Árvore light -- uma subárvore DOM comum, feita de filhos HTML. Todas as subárvores que vimos nos capítulos anteriores eram "light".
+2. Árvore shadow -- uma subárvore DOM escondida, não refletida no HTML, escondida de olhares curiosos.
 
-If an element has both, then the browser renders only the shadow tree. But we can setup a kind of composition between shadow and light trees as well. We'll see the details later in the chapter <info:slots-composition>.
+Se um elemento tem ambas, então o navegador renderiza apenas a árvore shadow. Mas também podemos configurar uma espécie de composição entre as árvores shadow e light. Veremos os detalhes mais adiante no capítulo <info:slots-composition>.
 
-Shadow tree can be used in Custom Elements to hide component internals and apply component-local styles.
+A árvore shadow pode ser usada em Custom Elements para esconder os detalhes internos do componente e aplicar estilos locais ao componente.
 
-For example, this `<show-hello>` element hides its internal DOM in shadow tree:
+Por exemplo, este elemento `<show-hello>` esconde seu DOM interno na árvore shadow:
 
 ```html run autorun height=60
 <script>
@@ -67,46 +67,46 @@ customElements.define('show-hello', class extends HTMLElement {
 <show-hello name="John"></show-hello>
 ```
 
-That's how the resulting DOM looks in Chrome dev tools, all the content is under "#shadow-root":
+É assim que o DOM resultante fica nas dev tools do Chrome, todo o conteúdo está sob "#shadow-root":
 
 ![](shadow-dom-say-hello.png)
 
-First, the call to `elem.attachShadow({mode: …})` creates a shadow tree.
+Primeiro, a chamada a `elem.attachShadow({mode: …})` cria uma árvore shadow.
 
-There are two limitations:
-1. We can create only one shadow root per element.
-2. The `elem` must be either a custom element, or one of: "article", "aside", "blockquote", "body", "div", "footer", "h1..h6", "header", "main" "nav", "p", "section", or "span". Other elements, like `<img>`, can't host shadow tree.
+Há duas limitações:
+1. Só podemos criar uma raiz shadow por elemento.
+2. O `elem` deve ser ou um elemento customizado, ou um de: "article", "aside", "blockquote", "body", "div", "footer", "h1..h6", "header", "main" "nav", "p", "section", ou "span". Outros elementos, como `<img>`, não podem hospedar uma árvore shadow.
 
-The `mode` option sets the encapsulation level. It must have any of two values:
-- `"open"` -- the shadow root is available as `elem.shadowRoot`.
+A opção `mode` define o nível de encapsulamento. Ela deve ter um de dois valores:
+- `"open"` -- a raiz shadow fica disponível como `elem.shadowRoot`.
 
-    Any code is able to access the shadow tree of `elem`.   
-- `"closed"` -- `elem.shadowRoot` is always `null`.
+    Qualquer código é capaz de acessar a árvore shadow de `elem`.   
+- `"closed"` -- `elem.shadowRoot` é sempre `null`.
 
-    We can only access the shadow DOM by the reference returned by `attachShadow` (and probably hidden inside a class). Browser-native shadow trees, such as  `<input type="range">`, are closed. There's no way to access them.
+    Só podemos acessar o shadow DOM pela referência retornada por `attachShadow` (e provavelmente escondida dentro de uma classe). Árvores shadow nativas do navegador, como `<input type="range">`, são fechadas. Não há como acessá-las.
 
-The [shadow root](https://dom.spec.whatwg.org/#shadowroot), returned by `attachShadow`, is like an element: we can use `innerHTML` or DOM methods, such as `append`, to populate it.
+A [raiz shadow](https://dom.spec.whatwg.org/#shadowroot), retornada por `attachShadow`, é como um elemento: podemos usar `innerHTML` ou métodos do DOM, como `append`, para populá-la.
 
-The element with a shadow root is called a "shadow tree host", and is available as the shadow root `host` property:
+O elemento com uma raiz shadow é chamado de "host da árvore shadow", e fica disponível como a propriedade `host` da raiz shadow:
 
 ```js
-// assuming {mode: "open"}, otherwise elem.shadowRoot is null
+// supondo {mode: "open"}, caso contrário elem.shadowRoot é null
 alert(elem.shadowRoot.host === elem); // true
 ```
 
-## Encapsulation
+## Encapsulamento
 
-Shadow DOM is strongly delimited from the main document:
+O Shadow DOM é fortemente delimitado em relação ao documento principal:
 
-1. Shadow DOM elements are not visible to `querySelector` from the light DOM. In particular,  Shadow DOM elements may have ids that conflict with those in the light DOM. They must be unique only within the shadow tree.
-2. Shadow DOM has own stylesheets. Style rules from the outer DOM don't get applied.
+1. Elementos do Shadow DOM não são visíveis para `querySelector` a partir do light DOM. Em particular, elementos do Shadow DOM podem ter ids que entram em conflito com os do light DOM. Eles só precisam ser únicos dentro da árvore shadow.
+2. O Shadow DOM tem suas próprias folhas de estilo. Regras de estilo do DOM externo não são aplicadas.
 
-For example:
+Por exemplo:
 
 ```html run untrusted height=40
 <style>
 *!*
-  /* document style won't apply to the shadow tree inside #elem (1) */
+  /* o estilo do documento não vai se aplicar à árvore shadow dentro de #elem (1) */
 */!*
   p { color: red; }
 </style>
@@ -116,7 +116,7 @@ For example:
 <script>
   elem.attachShadow({mode: 'open'});
 *!*
-    // shadow tree has its own style (2)
+    // a árvore shadow tem seu próprio estilo (2)
 */!*
   elem.shadowRoot.innerHTML = `
     <style> p { font-weight: bold; } </style>
@@ -124,34 +124,34 @@ For example:
   `;
 
 *!*
-  // <p> is only visible from queries inside the shadow tree (3)
+  // <p> só é visível a partir de consultas dentro da árvore shadow (3)
 */!*
   alert(document.querySelectorAll('p').length); // 0
   alert(elem.shadowRoot.querySelectorAll('p').length); // 1
 </script>  
 ```
 
-1. The style from the document does not affect the shadow tree.
-2. ...But the style from the inside works.
-3. To get elements in shadow tree, we must query from inside the tree.
+1. O estilo do documento não afeta a árvore shadow.
+2. ...Mas o estilo de dentro funciona.
+3. Para obter elementos na árvore shadow, precisamos consultar de dentro da árvore.
 
-## References
+## Referências
 
 - DOM: <https://dom.spec.whatwg.org/#shadow-trees>
-- Compatibility: <https://caniuse.com/#feat=shadowdomv1>
-- Shadow DOM is mentioned in many other specifications, e.g. [DOM Parsing](https://w3c.github.io/DOM-Parsing/#the-innerhtml-mixin) specifies that shadow root has `innerHTML`.
+- Compatibilidade: <https://caniuse.com/#feat=shadowdomv1>
+- Shadow DOM é mencionado em muitas outras especificações, por exemplo [DOM Parsing](https://w3c.github.io/DOM-Parsing/#the-innerhtml-mixin) especifica que a raiz shadow tem `innerHTML`.
 
 
-## Summary
+## Resumo
 
-Shadow DOM is a way to create a component-local DOM.
+Shadow DOM é uma forma de criar um DOM local ao componente.
 
-1. `shadowRoot = elem.attachShadow({mode: open|closed})` -- creates shadow DOM for `elem`. If `mode="open"`, then it's accessible as `elem.shadowRoot` property.
-2. We can populate `shadowRoot` using `innerHTML` or other DOM methods.
+1. `shadowRoot = elem.attachShadow({mode: open|closed})` -- cria o shadow DOM para `elem`. Se `mode="open"`, então fica acessível como a propriedade `elem.shadowRoot`.
+2. Podemos popular `shadowRoot` usando `innerHTML` ou outros métodos do DOM.
 
-Shadow DOM elements:
-- Have their own ids space,
-- Invisible to JavaScript selectors from the main document, such as `querySelector`,
-- Use styles only from the shadow tree, not from the main document.
+Elementos do Shadow DOM:
+- Têm seu próprio espaço de ids,
+- São invisíveis para seletores JavaScript a partir do documento principal, como `querySelector`,
+- Usam estilos apenas da árvore shadow, não do documento principal.
 
-Shadow DOM, if exists, is rendered by the browser instead of so-called "light DOM" (regular children). In the chapter <info:slots-composition> we'll see how to compose them.
+O Shadow DOM, se existir, é renderizado pelo navegador em vez do chamado "light DOM" (filhos comuns). No capítulo <info:slots-composition> veremos como compô-los.
