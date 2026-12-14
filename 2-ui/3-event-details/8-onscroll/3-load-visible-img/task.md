@@ -2,29 +2,29 @@ importance: 4
 
 ---
 
-# Load visible images
+# Carregar imagens visíveis
 
-Let's say we have a slow-speed client and want to save their mobile traffic.
+Digamos que temos um cliente com conexão lenta e queremos economizar seu tráfego móvel.
 
-For that purpose we decide not to show images immediately, but rather replace them with placeholders, like this:
+Para isso, decidimos não mostrar as imagens imediatamente, mas sim substituí-las por placeholders, assim:
 
 ```html
 <img *!*src="placeholder.svg"*/!* width="128" height="128" *!*data-src="real.jpg"*/!*>
 ```
 
-So, initially all images are `placeholder.svg`. When the page scrolls to the position where the user can see the image -- we change `src` to the one in `data-src`, and so the image loads.
+Então, inicialmente todas as imagens são `placeholder.svg`. Quando a página rola até a posição onde o usuário pode ver a imagem -- trocamos `src` pelo valor em `data-src`, e assim a imagem carrega.
 
-Here's an example in `iframe`:
+Aqui está um exemplo em `iframe`:
 
 [iframe src="solution"]
 
-Scroll it to see images load "on-demand".
+Role para ver as imagens carregarem "sob demanda".
 
-Requirements:
-- When the page loads, those images that are on-screen should load immediately, prior to any scrolling.
-- Some images may be regular, without `data-src`. The code should not touch them.
-- Once an image is loaded, it should not reload any more when scrolled in/out.
+Requisitos:
+- Quando a página carrega, as imagens que já estão na tela devem carregar imediatamente, antes de qualquer rolagem.
+- Algumas imagens podem ser comuns, sem `data-src`. O código não deve mexer nelas.
+- Uma vez que uma imagem é carregada, ela não deve recarregar mais ao rolar para dentro/fora da tela.
 
-P.S. If you can, make a more advanced solution that would "preload" images that are one page below/after the current position.
+P.S. Se puder, faça uma solução mais avançada que "pré-carregue" imagens que estão até uma página abaixo/depois da posição atual.
 
-P.P.S. Only vertical scroll is to be handled, no horizontal scrolling.
+P.P.S. Apenas a rolagem vertical deve ser tratada, sem rolagem horizontal.

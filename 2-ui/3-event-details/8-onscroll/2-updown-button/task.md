@@ -2,15 +2,15 @@ importance: 5
 
 ---
 
-# Up/down button
+# Botão para cima/baixo
 
-Create a "to the top" button to help with page scrolling.
+Crie um botão "para o topo" para ajudar na rolagem da página.
 
-It should work like this:
-- While the page is not scrolled down at least for the window height -- it's invisible.
-- When the page is scrolled down more than the window height -- there appears an "upwards" arrow in the left-top corner. If the page is scrolled back, it disappears.
-- When the arrow is clicked, the page scrolls to the top.
+Ele deve funcionar assim:
+- Enquanto a página não for rolada para baixo pelo menos a altura da janela -- ele fica invisível.
+- Quando a página é rolada para baixo mais do que a altura da janela -- aparece uma seta "para cima" no canto superior esquerdo. Se a página é rolada de volta, ela desaparece.
+- Quando a seta é clicada, a página rola até o topo.
 
-Like this (top-left corner, scroll to see):
+Como este (canto superior esquerdo, role para ver):
 
 [iframe border="1" height="200" link src="solution"]

@@ -1,13 +1,13 @@
-The `onscroll` handler should check which images are visible and show them.
+O manipulador de `onscroll` deve verificar quais imagens estão visíveis e mostrá-las.
 
-We also want to run it when the page loads, to detect immediately visible images and load them.
+Também queremos executá-lo quando a página carrega, para detectar as imagens imediatamente visíveis e carregá-las.
 
-The code should execute when the document is loaded, so that it has access to its content.
+O código deve executar quando o documento for carregado, para que tenha acesso ao seu conteúdo.
 
-Or put it at the `<body>` bottom:
+Ou coloque-o no fim do `<body>`:
 
 ```js
-// ...the page content is above...
+// ...o conteúdo da página está acima...
 
 function isVisible(elem) {
 
@@ -15,17 +15,17 @@ function isVisible(elem) {
 
   let windowHeight = document.documentElement.clientHeight;
 
-  // top elem edge is visible?
+  // a borda superior do elemento está visível?
   let topVisible = coords.top > 0 && coords.top < windowHeight;
 
-  // bottom elem edge is visible?
+  // a borda inferior do elemento está visível?
   let bottomVisible = coords.bottom < windowHeight && coords.bottom > 0;
 
   return topVisible || bottomVisible;
 }
 ```
 
-The `showVisible()` function uses the visibility check, implemented by `isVisible()`, to load visible images:
+A função `showVisible()` usa a verificação de visibilidade, implementada por `isVisible()`, para carregar as imagens visíveis:
 
 ```js
 function showVisible() {
@@ -46,4 +46,4 @@ window.onscroll = showVisible;
 */!*
 ```
 
-P.S. The solution also has a variant of `isVisible` that "preloads" images that are within 1 page above/below the current document scroll.
+P.S. A solução também tem uma variante de `isVisible` que "pré-carrega" imagens que estão a até 1 página acima/abaixo da rolagem atual do documento.
