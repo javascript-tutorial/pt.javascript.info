@@ -1,33 +1,33 @@
-# Backreferences in pattern: \N and \k<name>
+# Retrorreferências no padrão: \N e \k<name>
 
-We can use the contents of capturing groups `pattern:(...)` not only in the result or in the replacement string, but also in the pattern itself.
+Podemos usar o conteúdo de grupos de captura `pattern:(...)` não só no resultado ou na string de substituição, mas também no próprio padrão.
 
-## Backreference by number: \N
+## Retrorreferência por número: \N
 
-A group can be referenced in the pattern using `pattern:\N`, where `N` is the group number.
+Um grupo pode ser referenciado no padrão usando `pattern:\N`, onde `N` é o número do grupo.
 
-To make clear why that's helpful, let's consider a task.
+Para deixar claro por que isso é útil, vamos considerar uma tarefa.
 
-We need to find quoted strings: either single-quoted `subject:'...'` or a double-quoted `subject:"..."` -- both variants should match.
+Precisamos encontrar strings entre aspas: com aspas simples `subject:'...'` ou com aspas duplas `subject:"..."` -- ambas as variantes devem corresponder.
 
-How to find them?
+Como encontrá-las?
 
-We can put both kinds of quotes in the square brackets: `pattern:['"](.*?)['"]`, but it would find strings with mixed quotes, like `match:"...'` and `match:'..."`. That would lead to incorrect matches when one quote appears inside other ones, like in the string `subject:"She's the one!"`:
+Podemos colocar os dois tipos de aspas entre colchetes: `pattern:['"](.*?)['"]`, mas isso encontraria strings com aspas misturadas, como `match:"...'` e `match:'..."`. Isso levaria a correspondências incorretas quando uma aspa aparece dentro de outras, como na string `subject:"She's the one!"`:
 
 ```js run
 let str = `He said: "She's the one!".`;
 
 let regexp = /['"](.*?)['"]/g;
 
-// The result is not what we'd like to have
+// O resultado não é o que gostaríamos de ter
 alert( str.match(regexp) ); // "She'
 ```
 
-As we can see, the pattern found an opening quote `match:"`, then the text is consumed till the other quote `match:'`, that closes the match.
+Como podemos ver, o padrão encontrou uma aspa de abertura `match:"`, depois o texto é consumido até a outra aspa `match:'`, que fecha a correspondência.
 
-To make sure that the pattern looks for the closing quote exactly the same as the opening one, we can wrap it into a capturing group and backreference it: `pattern:(['"])(.*?)\1`.
+Para garantir que o padrão procure a aspa de fechamento exatamente igual à de abertura, podemos envolvê-la num grupo de captura e fazer uma retrorreferência a ela: `pattern:(['"])(.*?)\1`.
 
-Here's the correct code:
+Aqui está o código correto:
 
 ```js run
 let str = `He said: "She's the one!".`;
@@ -39,27 +39,27 @@ let regexp = /(['"])(.*?)\1/g;
 alert( str.match(regexp) ); // "She's the one!"
 ```
 
-Now it works! The regular expression engine finds the first quote `pattern:(['"])` and memorizes its content. That's the first capturing group.
+Agora funciona! O motor de expressão regular encontra a primeira aspa `pattern:(['"])` e memoriza seu conteúdo. Esse é o primeiro grupo de captura.
 
-Further in the pattern `pattern:\1` means "find the same text as in the first group", exactly the same quote in our case.
+Mais adiante no padrão, `pattern:\1` significa "encontre o mesmo texto que está no primeiro grupo", exatamente a mesma aspa no nosso caso.
 
-Similar to that, `pattern:\2` would mean the contents of the second group, `pattern:\3` - the 3rd group, and so on.
+De forma similar, `pattern:\2` significaria o conteúdo do segundo grupo, `pattern:\3` - o 3º grupo, e assim por diante.
 
 ```smart
-If we use `?:` in the group, then we can't reference it. Groups that are excluded from capturing `(?:...)` are not memorized by the engine.
+Se usarmos `?:` no grupo, então não podemos referenciá-lo. Grupos que são excluídos da captura `(?:...)` não são memorizados pelo motor.
 ```
 
-```warn header="Don't mess up: in the pattern `pattern:\1`, in the replacement: `pattern:$1`"
-In the replacement string we use a dollar sign: `pattern:$1`, while in the pattern - a backslash `pattern:\1`.
+```warn header="Não confunda: no padrão `pattern:\1`, na substituição: `pattern:$1`"
+Na string de substituição usamos um cifrão: `pattern:$1`, enquanto no padrão - uma barra invertida `pattern:\1`.
 ```
 
-## Backreference by name: `\k<name>`
+## Retrorreferência por nome: `\k<name>`
 
-If a regexp has many parentheses, it's convenient to give them names.
+Se uma regexp tem muitos parênteses, é conveniente dar nomes a eles.
 
-To reference a named group we can use `pattern:\k<name>`.
+Para referenciar um grupo nomeado, podemos usar `pattern:\k<name>`.
 
-In the example below the group with quotes is named `pattern:?<quote>`, so the backreference is `pattern:\k<quote>`:
+No exemplo abaixo, o grupo com aspas é nomeado `pattern:?<quote>`, então a retrorreferência é `pattern:\k<quote>`:
 
 ```js run
 let str = `He said: "She's the one!".`;
