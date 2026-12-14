@@ -2,14 +2,14 @@ importance: 5
 
 ---
 
-# Edit TD on click
+# Editar TD ao clicar
 
-Make table cells editable on click.
+Torne as células de uma tabela editáveis ao clicar.
 
-- On click -- the cell should become "editable" (textarea appears inside), we can change HTML. There should be no resize, all geometry should remain the same.
-- Buttons OK and CANCEL appear below the cell to finish/cancel the editing.
-- Only one cell may be editable at a moment. While a `<td>` is in "edit mode", clicks on other cells are ignored.
-- The table may have many cells. Use event delegation.
+- Ao clicar -- a célula deve se tornar "editável" (uma textarea aparece dentro dela), podemos mudar o HTML. Não deve haver redimensionamento, toda a geometria deve permanecer igual.
+- Os botões OK e CANCEL aparecem abaixo da célula para finalizar/cancelar a edição.
+- Apenas uma célula pode estar editável em um dado momento. Enquanto um `<td>` está em "modo de edição", cliques em outras células são ignorados.
+- A tabela pode ter muitas células. Use delegação de eventos.
 
 The demo:
 

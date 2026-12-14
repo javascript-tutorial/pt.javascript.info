@@ -1,6 +1,6 @@
 
-We can use `mouse.onclick` to handle the click and make the mouse "moveable" with `position:fixed`, then `mouse.onkeydown` to handle arrow keys.
+Podemos usar `mouse.onclick` para tratar o clique e tornar o mouse "móvel" com `position:fixed`, e depois `mouse.onkeydown` para tratar as setas.
 
-The only pitfall is that `keydown` only triggers on elements with focus. So we need to add `tabindex` to the element.  As we're forbidden to change HTML, we can use `mouse.tabIndex` property for that.
+A única armadilha é que `keydown` só dispara em elementos com foco. Então precisamos adicionar `tabindex` ao elemento. Como estamos proibidos de mudar o HTML, podemos usar a propriedade `mouse.tabIndex` para isso.
 
-P.S. We also can replace `mouse.onclick` with `mouse.onfocus`.
+P.S. Também podemos substituir `mouse.onclick` por `mouse.onfocus`.

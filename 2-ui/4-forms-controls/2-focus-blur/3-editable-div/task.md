@@ -2,12 +2,12 @@ importance: 5
 
 ---
 
-# Editable div
+# Div editável
 
-Create a `<div>` that turns into `<textarea>` when clicked.
+Crie uma `<div>` que se transforma em `<textarea>` quando clicada.
 
-The textarea allows to edit the HTML in the `<div>`.
+A textarea permite editar o HTML da `<div>`.
 
-When the user presses `key:Enter` or it loses focus, the `<textarea>` turns back into `<div>`, and its content becomes HTML in `<div>`.
+Quando o usuário pressiona `key:Enter` ou ela perde o foco, a `<textarea>` volta a ser uma `<div>`, e seu conteúdo se torna o HTML da `<div>`.
 
 [demo src="solution"]

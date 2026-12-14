@@ -4,13 +4,13 @@
   padding: 0;
   display: block;
   
-  /* remove resizing handle in Firefox */
+  /* remove a alça de redimensionamento no Firefox */
   resize: none;
-  
-  /* remove outline on focus in Chrome */
+
+  /* remove o contorno ao focar no Chrome */
   outline: none;
-  
-  /* remove scrollbar in IE */
+
+  /* remove a barra de rolagem no IE */
   overflow: auto;
 }
 

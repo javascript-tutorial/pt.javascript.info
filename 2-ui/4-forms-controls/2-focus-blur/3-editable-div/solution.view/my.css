@@ -14,12 +14,12 @@
 }
 
 .edit {
-  /* replace padding with border (still 3px not to shift the contents) */
+  /* substitui o padding por border (ainda 3px, para não deslocar o conteúdo) */
   border: 3px solid blue;
   padding: 0px;
 }
 
 .edit:focus {
-  /* remove focus border in Safari */
+  /* remove a borda de foco no Safari */
   outline: none;
 }
