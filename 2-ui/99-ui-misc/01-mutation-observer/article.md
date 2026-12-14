@@ -1,82 +1,82 @@
 
 # Mutation observer
 
-`MutationObserver` is a built-in object that observes a DOM element and fires a callback when it detects a change.
+`MutationObserver` é um objeto embutido que observa um elemento DOM e dispara um callback quando detecta uma mudança.
 
-We'll first take a look at the syntax, and then explore a real-world use case, to see where such thing may be useful.
+Primeiro vamos dar uma olhada na sintaxe, e depois explorar um caso de uso real, para ver onde algo assim pode ser útil.
 
-## Syntax
+## Sintaxe
 
-`MutationObserver` is easy to use.
+`MutationObserver` é fácil de usar.
 
-First, we create an observer with a callback-function:
+Primeiro, criamos um observer com uma função callback:
 
 ```js
 let observer = new MutationObserver(callback);
 ```
 
-And then attach it to a DOM node:
+E então o anexamos a um nó do DOM:
 
 ```js
 observer.observe(node, config);
 ```
 
-`config` is an object with boolean options "what kind of changes to react on":
-- `childList` -- changes in the direct children of `node`,
-- `subtree` -- in all descendants of `node`,
-- `attributes` -- attributes of `node`,
-- `attributeFilter` -- an array of attribute names, to observe only selected ones.
-- `characterData` -- whether to observe `node.data` (text content),
+`config` é um objeto com opções booleanas de "a que tipo de mudanças reagir":
+- `childList` -- mudanças nos filhos diretos de `node`,
+- `subtree` -- em todos os descendentes de `node`,
+- `attributes` -- atributos de `node`,
+- `attributeFilter` -- um array de nomes de atributos, para observar apenas os selecionados.
+- `characterData` -- se deve observar `node.data` (conteúdo de texto),
 
-Few other options:
-- `attributeOldValue` -- if `true`, pass both the old and the new value of attribute to callback (see below), otherwise only the new one (needs `attributes` option),
-- `characterDataOldValue` -- if `true`, pass both the old and the new value of `node.data` to callback (see below), otherwise only the new one (needs `characterData` option).
+Algumas outras opções:
+- `attributeOldValue` -- se `true`, passa tanto o valor antigo quanto o novo do atributo ao callback (veja abaixo), caso contrário só o novo (precisa da opção `attributes`),
+- `characterDataOldValue` -- se `true`, passa tanto o valor antigo quanto o novo de `node.data` ao callback (veja abaixo), caso contrário só o novo (precisa da opção `characterData`).
 
-Then after any changes, the `callback` is executed: changes are passed in the first argument as a list of [MutationRecord](https://dom.spec.whatwg.org/#mutationrecord) objects, and the observer itself as the second argument.
+Então, depois de qualquer mudança, o `callback` é executado: as mudanças são passadas no primeiro argumento como uma lista de objetos [MutationRecord](https://dom.spec.whatwg.org/#mutationrecord), e o próprio observer como o segundo argumento.
 
-[MutationRecord](https://dom.spec.whatwg.org/#mutationrecord) objects have properties:
+Os objetos [MutationRecord](https://dom.spec.whatwg.org/#mutationrecord) têm propriedades:
 
-- `type` -- mutation type, one of
-    - `"attributes"`: attribute modified
-    - `"characterData"`: data modified, used for text nodes,
-    - `"childList"`: child elements added/removed,
-- `target` -- where the change occurred: an element for `"attributes"`, or text node for `"characterData"`, or an element for a `"childList"` mutation,
-- `addedNodes/removedNodes`  -- nodes that were added/removed,
-- `previousSibling/nextSibling` -- the previous and next sibling to added/removed nodes,
-- `attributeName/attributeNamespace` -- the name/namespace (for XML) of the changed attribute,
-- `oldValue` -- the previous value, only for attribute or text changes, if the corresponding option is set `attributeOldValue`/`characterDataOldValue`.
+- `type` -- tipo da mutação, um de
+    - `"attributes"`: atributo modificado
+    - `"characterData"`: dado modificado, usado para nós de texto,
+    - `"childList"`: elementos filhos adicionados/removidos,
+- `target` -- onde a mudança ocorreu: um elemento para `"attributes"`, ou um nó de texto para `"characterData"`, ou um elemento para uma mutação `"childList"`,
+- `addedNodes/removedNodes`  -- nós que foram adicionados/removidos,
+- `previousSibling/nextSibling` -- o irmão anterior e o seguinte aos nós adicionados/removidos,
+- `attributeName/attributeNamespace` -- o nome/namespace (para XML) do atributo alterado,
+- `oldValue` -- o valor anterior, apenas para mudanças de atributo ou texto, se a opção correspondente `attributeOldValue`/`characterDataOldValue` estiver definida.
 
-For example, here's a `<div>` with a `contentEditable` attribute. That attribute allows us to focus on it and edit.
+Por exemplo, aqui está uma `<div>` com um atributo `contentEditable`. Esse atributo nos permite focar nela e editar.
 
 ```html run
-<div contentEditable id="elem">Click and <b>edit</b>, please</div>
+<div contentEditable id="elem">Clique e <b>edite</b>, por favor</div>
 
 <script>
 let observer = new MutationObserver(mutationRecords => {
-  console.log(mutationRecords); // console.log(the changes)
+  console.log(mutationRecords); // console.log(as mudanças)
 });
 
-// observe everything except attributes
+// observa tudo, exceto atributos
 observer.observe(elem, {
-  childList: true, // observe direct children
-  subtree: true, // and lower descendants too
-  characterDataOldValue: true // pass old data to callback
+  childList: true, // observa filhos diretos
+  subtree: true, // e descendentes mais abaixo também
+  characterDataOldValue: true // passa dados antigos ao callback
 });
 </script>
 ```
 
-If we run this code in the browser, then focus on the given `<div>` and change the text inside `<b>edit</b>`, `console.log` will show one mutation:
+Se rodarmos esse código no navegador, depois focarmos na `<div>` dada e mudarmos o texto dentro de `<b>edite</b>`, `console.log` mostrará uma mutação:
 
 ```js
 mutationRecords = [{
   type: "characterData",
-  oldValue: "edit",
+  oldValue: "edite",
   target: <text node>,
-  // other properties empty
+  // outras propriedades vazias
 }];
 ```
 
-If we make more complex editing operations, e.g. remove the `<b>edit</b>`, the mutation event may contain multiple mutation records:
+Se fizermos operações de edição mais complexas, por exemplo remover o `<b>edite</b>`, o evento de mutação pode conter vários registros de mutação:
 
 ```js
 mutationRecords = [{
@@ -85,75 +85,75 @@ mutationRecords = [{
   removedNodes: [<b>],
   nextSibling: <text node>,
   previousSibling: <text node>
-  // other properties empty
+  // outras propriedades vazias
 }, {
   type: "characterData"
   target: <text node>
-  // ...mutation details depend on how the browser handles such removal
-  // it may coalesce two adjacent text nodes "edit " and ", please" into one node
-  // or it may leave them separate text nodes
+  // ...os detalhes da mutação dependem de como o navegador lida com essa remoção
+  // ele pode mesclar dois nós de texto adjacentes "edite " e ", por favor" num único nó
+  // ou pode deixá-los como nós de texto separados
 }];
 ```
 
-So, `MutationObserver` allows to react on any changes within DOM subtree.
+Então, `MutationObserver` permite reagir a quaisquer mudanças dentro da subárvore do DOM.
 
-## Usage for integration
+## Uso para integração
 
-When such thing may be useful?
+Quando algo assim pode ser útil?
 
-Imagine the situation when you need to add a third-party script that contains useful functionality, but also does something unwanted, e.g. shows ads `<div class="ads">Unwanted ads</div>`.
+Imagine a situação em que você precisa adicionar um script de terceiros que contém uma funcionalidade útil, mas também faz algo indesejado, por exemplo mostra anúncios `<div class="ads">Anúncios indesejados</div>`.
 
-Naturally, the third-party script provides no mechanisms to remove it.
+Naturalmente, o script de terceiros não fornece mecanismos para removê-lo.
 
-Using `MutationObserver`, we can detect when the unwanted element appears in our DOM and remove it.
+Usando `MutationObserver`, podemos detectar quando o elemento indesejado aparece no nosso DOM e removê-lo.
 
-There are other situations when a third-party script adds something into our document, and we'd like to detect, when it happens, to adapt our page, dynamically resize something etc.
+Há outras situações em que um script de terceiros adiciona algo ao nosso documento, e gostaríamos de detectar quando isso acontece, para adaptar nossa página, redimensionar algo dinamicamente, etc.
 
-`MutationObserver` allows to implement this.
+`MutationObserver` permite implementar isso.
 
-## Usage for architecture
+## Uso para arquitetura
 
-There are also situations when `MutationObserver` is good from architectural standpoint.
+Também há situações em que `MutationObserver` é bom do ponto de vista arquitetural.
 
-Let's say we're making a website about programming. Naturally, articles and other materials may contain source code snippets.
+Digamos que estamos fazendo um site sobre programação. Naturalmente, artigos e outros materiais podem conter trechos de código-fonte.
 
-Such snippet in an HTML markup looks like this:
+Um trecho assim numa marcação HTML se parece com isto:
 
 ```html
 ...
 <pre class="language-javascript"><code>
-  // here's the code
+  // aqui está o código
   let hello = "world";
 </code></pre>
 ...
 ```
 
-For better readability and at the same time, to beautify it, we'll be using a JavaScript syntax highlighting library on our site, like [Prism.js](https://prismjs.com/). To get syntax highlighting for above snippet in Prism, `Prism.highlightElement(pre)` is called, which examines the contents of such `pre` elements and adds special tags and styles for colored syntax highlighting into those elements, similar to what you see in examples here, on this page.
+Para melhor legibilidade e, ao mesmo tempo, para embelezá-lo, vamos usar uma biblioteca de destaque de sintaxe JavaScript no nosso site, como o [Prism.js](https://prismjs.com/). Para obter o destaque de sintaxe do trecho acima no Prism, `Prism.highlightElement(pre)` é chamado, que examina o conteúdo desses elementos `pre` e adiciona tags e estilos especiais para o destaque de sintaxe colorido nesses elementos, de forma similar ao que você vê nos exemplos aqui, nesta página.
 
-When exactly should we run that highlighting method? Well, we can do it on `DOMContentLoaded` event, or put the script at the bottom of the page. The moment our DOM is ready, we can search for elements `pre[class*="language"]` and call `Prism.highlightElement` on them:
+Quando exatamente devemos rodar esse método de destaque? Bem, podemos fazer isso no evento `DOMContentLoaded`, ou colocar o script no fim da página. No momento em que nosso DOM está pronto, podemos procurar pelos elementos `pre[class*="language"]` e chamar `Prism.highlightElement` neles:
 
 ```js
-// highlight all code snippets on the page
+// destaca todos os trechos de código na página
 document.querySelectorAll('pre[class*="language"]').forEach(elem => Prism.highlightElement(elem));
 ```
 
-Everything's simple so far, right? We find code snippets in HTML and highlight them.
+Tudo simples até aqui, certo? Encontramos trechos de código no HTML e os destacamos.
 
-Now let's go on. Let's say we're going to dynamically fetch materials from a server. We'll study methods for that [later in the tutorial](info:fetch). For now it only matters that we fetch an HTML article from a webserver and display it on demand:
+Agora vamos continuar. Digamos que vamos buscar materiais dinamicamente de um servidor. Estudaremos métodos para isso [mais adiante no tutorial](info:fetch). Por enquanto, só importa que buscamos um artigo HTML de um servidor web e o exibimos sob demanda:
 
 ```js
-let article = /* fetch new content from server */
+let article = /* busca novo conteúdo do servidor */
 articleElem.innerHTML = article;
 ```
 
-The new `article` HTML may contain code snippets. We need to call `Prism.highlightElement` on them, otherwise they won't get highlighted.
+O novo HTML de `article` pode conter trechos de código. Precisamos chamar `Prism.highlightElement` neles, caso contrário eles não serão destacados.
 
-**Where and when to call `Prism.highlightElement` for a dynamically loaded article?**
+**Onde e quando chamar `Prism.highlightElement` para um artigo carregado dinamicamente?**
 
-We could append that call to the code that loads an article, like this:
+Poderíamos anexar essa chamada ao código que carrega um artigo, assim:
 
 ```js
-let article = /* fetch new content from server */
+let article = /* busca novo conteúdo do servidor */
 articleElem.innerHTML = article;
 
 *!*
@@ -162,38 +162,38 @@ snippets.forEach(elem => Prism.highlightElement(elem));
 */!*
 ```
 
-...But, imagine if we have many places in the code where we load our content - articles, quizzes, forum posts, etc. Do we need to put the highlighting call everywhere, to highlight the code in content after loading? That's not very convenient.
+...Mas imagine se temos muitos lugares no código onde carregamos nosso conteúdo -- artigos, quizzes, posts de fórum, etc. Precisamos colocar a chamada de destaque em todo lugar, para destacar o código no conteúdo depois de carregá-lo? Isso não é muito conveniente.
 
-And what if the content is loaded by a third-party module? For example, we have a forum written by someone else, that loads content dynamically, and we'd like to add syntax highlighting to it. No one likes patching third-party scripts.
+E se o conteúdo for carregado por um módulo de terceiros? Por exemplo, temos um fórum escrito por outra pessoa, que carrega conteúdo dinamicamente, e gostaríamos de adicionar destaque de sintaxe a ele. Ninguém gosta de remendar scripts de terceiros.
 
-Luckily, there's another option.
+Felizmente, há outra opção.
 
-We can use `MutationObserver` to automatically detect when code snippets are inserted into the page and highlight them.
+Podemos usar `MutationObserver` para detectar automaticamente quando trechos de código são inseridos na página e destacá-los.
 
-So we'll handle the highlighting functionality in one place, relieving us from the need to integrate it.
+Assim, trataremos a funcionalidade de destaque num único lugar, nos livrando da necessidade de integrá-la em todo lugar.
 
-### Dynamic highlight demo
+### Demo de destaque dinâmico
 
-Here's the working example.
+Aqui está o exemplo funcionando.
 
-If you run this code, it starts observing the element below and highlighting any code snippets that appear there:
+Se você rodar esse código, ele começa a observar o elemento abaixo e a destacar qualquer trecho de código que apareça ali:
 
 ```js run
 let observer = new MutationObserver(mutations => {
 
   for(let mutation of mutations) {
-    // examine new nodes, is there anything to highlight?
+    // examina os novos nós, há algo para destacar?
 
     for(let node of mutation.addedNodes) {
-      // we track only elements, skip other nodes (e.g. text nodes)
+      // rastreamos apenas elementos, ignoramos outros nós (ex: nós de texto)
       if (!(node instanceof HTMLElement)) continue;
 
-      // check the inserted element for being a code snippet
+      // verifica se o elemento inserido é um trecho de código
       if (node.matches('pre[class*="language-"]')) {
         Prism.highlightElement(node);
       }
 
-      // or maybe there's a code snippet somewhere in its subtree?
+      // ou talvez haja um trecho de código em algum lugar na sua subárvore?
       for(let elem of node.querySelectorAll('pre[class*="language-"]')) {
         Prism.highlightElement(elem);
       }
@@ -207,67 +207,67 @@ let demoElem = document.getElementById('highlight-demo');
 observer.observe(demoElem, {childList: true, subtree: true});
 ```
 
-Here, below, there's an HTML-element and JavaScript that dynamically fills it using `innerHTML`.
+Aqui embaixo, há um elemento HTML e JavaScript que o preenche dinamicamente usando `innerHTML`.
 
-Please run the previous code (above, observes that element), and then the code below. You'll see how `MutationObserver` detects and highlights the snippet.
+Por favor, rode o código anterior (acima, que observa esse elemento), e depois o código abaixo. Você verá como `MutationObserver` detecta e destaca o trecho.
 
-<p id="highlight-demo" style="border: 1px solid #ddd">A demo-element with <code>id="highlight-demo"</code>, run the code above to observe it.</p>
+<p id="highlight-demo" style="border: 1px solid #ddd">Um elemento de demo com <code>id="highlight-demo"</code>, rode o código acima para observá-lo.</p>
 
-The following code populates its `innerHTML`, that causes the `MutationObserver` to react and highlight its contents:
+O código a seguir preenche seu `innerHTML`, o que faz com que `MutationObserver` reaja e destaque seu conteúdo:
 
 ```js run
 let demoElem = document.getElementById('highlight-demo');
 
-// dynamically insert content with code snippets
-demoElem.innerHTML = `A code snippet is below:
+// insere conteúdo com trechos de código dinamicamente
+demoElem.innerHTML = `Um trecho de código está abaixo:
   <pre class="language-javascript"><code> let hello = "world!"; </code></pre>
-  <div>Another one:</div>
+  <div>Outro:</div>
   <div>
     <pre class="language-css"><code>.class { margin: 5px; } </code></pre>
   </div>
 `;
 ```
 
-Now we have `MutationObserver` that can track all highlighting in observed elements or the whole `document`. We can add/remove code snippets in HTML without thinking about it.
+Agora temos `MutationObserver` que pode rastrear todo o destaque nos elementos observados ou no `document` inteiro. Podemos adicionar/remover trechos de código no HTML sem pensar nisso.
 
-## Additional methods
+## Métodos adicionais
 
-There's a method to stop observing the node:
+Há um método para parar de observar o nó:
 
-- `observer.disconnect()` -- stops the observation.
+- `observer.disconnect()` -- para a observação.
 
-When we stop the observing, it might be possible that some changes were not yet processed by the observer. In such cases, we use
+Quando paramos a observação, é possível que algumas mudanças ainda não tenham sido processadas pelo observer. Nesses casos, usamos
 
-- `observer.takeRecords()` -- gets a list of unprocessed mutation records - those that happened, but the callback has not handled them.
+- `observer.takeRecords()` -- obtém uma lista de registros de mutação não processados -- aqueles que aconteceram, mas o callback ainda não tratou.
 
-These methods can be used together, like this:
+Esses métodos podem ser usados juntos, assim:
 
 ```js
-// get a list of unprocessed mutations
-// should be called before disconnecting,
-// if you care about possibly unhandled recent mutations
+// obtém uma lista de mutações não processadas
+// deve ser chamado antes de desconectar,
+// se você se importa com mutações recentes possivelmente não tratadas
 let mutationRecords = observer.takeRecords();
 
-// stop tracking changes
+// para de rastrear mudanças
 observer.disconnect();
 ...
 ```
 
 
-```smart header="Records returned by `observer.takeRecords()` are removed from the processing queue"
-The callback won't be called for records, returned by `observer.takeRecords()`.
+```smart header="Registros retornados por `observer.takeRecords()` são removidos da fila de processamento"
+O callback não será chamado para registros retornados por `observer.takeRecords()`.
 ```
 
-```smart header="Garbage collection interaction"
-Observers use weak references to nodes internally. That is, if a node is removed from the DOM, and becomes unreachable, then it can be garbage collected.
+```smart header="Interação com a coleta de lixo"
+Internamente, os observers usam referências fracas para os nós. Ou seja, se um nó é removido do DOM, e se torna inalcançável, então ele pode ser coletado pelo coletor de lixo.
 
-The mere fact that a DOM node is observed doesn't prevent the garbage collection.
+O mero fato de um nó do DOM estar sendo observado não impede a coleta de lixo.
 ```
 
-## Summary  
+## Resumo
 
-`MutationObserver` can react to changes in DOM - attributes, text content and adding/removing elements.
+`MutationObserver` pode reagir a mudanças no DOM -- atributos, conteúdo de texto e adição/remoção de elementos.
 
-We can use it to track changes introduced by other parts of our code, as well as to integrate with third-party scripts.
+Podemos usá-lo para rastrear mudanças introduzidas por outras partes do nosso código, assim como para integrar com scripts de terceiros.
 
-`MutationObserver` can track any changes. The config "what to observe" options are used for optimizations, not to spend resources on unneeded callback invocations.
+`MutationObserver` pode rastrear quaisquer mudanças. As opções de configuração "o que observar" são usadas para otimizações, para não gastar recursos com invocações de callback desnecessárias.
