@@ -1,68 +1,68 @@
 # Blob
 
-`ArrayBuffer` and views are a part of ECMA standard, a part of JavaScript.
+`ArrayBuffer` e views são parte do padrão ECMA, parte do JavaScript.
 
-In the browser, there are additional higher-level objects, described in [File API](https://www.w3.org/TR/FileAPI/), in particular `Blob`.
+No navegador, há objetos adicionais de nível mais alto, descritos na [File API](https://www.w3.org/TR/FileAPI/), em particular `Blob`.
 
-`Blob` consists of an optional string `type` (a MIME-type usually), plus `blobParts` -- a sequence of other `Blob` objects, strings and `BufferSource`.
+`Blob` consiste de uma string opcional `type` (geralmente um MIME-type), mais `blobParts` -- uma sequência de outros objetos `Blob`, strings e `BufferSource`.
 
 ![](blob.svg)
 
-The constructor syntax is:
+A sintaxe do construtor é:
 
 ```js
 new Blob(blobParts, options);
 ```
 
-- **`blobParts`** is an array of `Blob`/`BufferSource`/`String` values.
-- **`options`** optional object:
-  - **`type`** -- `Blob` type, usually MIME-type, e.g. `image/png`,
-  - **`endings`** -- whether to transform end-of-line to make the `Blob` correspond to current OS newlines (`\r\n` or `\n`). By default `"transparent"` (do nothing), but also can be `"native"` (transform).
+- **`blobParts`** é um array de valores `Blob`/`BufferSource`/`String`.
+- **`options`** objeto opcional:
+  - **`type`** -- tipo do `Blob`, geralmente um MIME-type, por exemplo `image/png`,
+  - **`endings`** -- se deve transformar o fim de linha para fazer o `Blob` corresponder às quebras de linha do SO atual (`\r\n` ou `\n`). Por padrão `"transparent"` (não faz nada), mas também pode ser `"native"` (transforma).
 
-For example:
+Por exemplo:
 
 ```js
-// create Blob from a string
+// cria um Blob a partir de uma string
 let blob = new Blob(["<html>…</html>"], {type: 'text/html'});
-// please note: the first argument must be an array [...]
+// observe: o primeiro argumento deve ser um array [...]
 ```
 
 ```js
-// create Blob from a typed array and strings
-let hello = new Uint8Array([72, 101, 108, 108, 111]); // "Hello" in binary form
+// cria um Blob a partir de um array tipado e strings
+let hello = new Uint8Array([72, 101, 108, 108, 111]); // "Hello" em forma binária
 
 let blob = new Blob([hello, ' ', 'world'], {type: 'text/plain'});
 ```
 
 
-We can extract `Blob` slices with:
+Podemos extrair fatias do `Blob` com:
 
 ```js
 blob.slice([byteStart], [byteEnd], [contentType]);
 ```
 
-- **`byteStart`** -- the starting byte, by default 0.
-- **`byteEnd`** -- the last byte (exclusive, by default till the end).
-- **`contentType`** -- the `type` of the new blob, by default the same as the source.
+- **`byteStart`** -- o byte inicial, por padrão 0.
+- **`byteEnd`** -- o último byte (exclusivo, por padrão até o fim).
+- **`contentType`** -- o `type` do novo blob, por padrão o mesmo da origem.
 
-The arguments are similar to `array.slice`, negative numbers are allowed too.
+Os argumentos são similares aos de `array.slice`, números negativos também são permitidos.
 
-```smart header="`Blob` objects are immutable"
-We can't change data directly in a `Blob`, but we can slice parts of a `Blob`, create new `Blob` objects from them, mix them into a new `Blob` and so on.
+```smart header="Objetos `Blob` são imutáveis"
+Não podemos mudar dados diretamente num `Blob`, mas podemos fatiar partes de um `Blob`, criar novos objetos `Blob` a partir delas, misturá-las num novo `Blob` e assim por diante.
 
-This behavior is similar to JavaScript strings: we can't change a character in a string, but we can make a new corrected string.
+Esse comportamento é similar ao de strings JavaScript: não podemos mudar um caractere numa string, mas podemos criar uma nova string corrigida.
 ```
 
-## Blob as URL
+## Blob como URL
 
-A Blob can be easily used as a URL for `<a>`, `<img>` or other tags, to show its contents.
+Um Blob pode ser facilmente usado como uma URL para `<a>`, `<img>` ou outras tags, para mostrar seu conteúdo.
 
-Thanks to `type`, we can also download/upload `Blob` objects, and the `type` naturally becomes `Content-Type` in network requests.
+Graças ao `type`, também podemos baixar/enviar objetos `Blob`, e o `type` naturalmente se torna o `Content-Type` em requisições de rede.
 
-Let's start with a simple example. By clicking on a link you download a dynamically-generated `Blob` with `hello world` contents as a file:
+Vamos começar com um exemplo simples. Ao clicar num link, você baixa um `Blob` gerado dinamicamente com o conteúdo `hello world` como um arquivo:
 
 ```html run
-<!-- download attribute forces the browser to download instead of navigating -->
+<!-- o atributo download força o navegador a baixar em vez de navegar -->
 <a download="hello.txt" href='#' id="link">Download</a>
 
 <script>
@@ -72,9 +72,9 @@ link.href = URL.createObjectURL(blob);
 </script>
 ```
 
-We can also create a link dynamically in JavaScript and simulate a click by `link.click()`, then download starts automatically.
+Também podemos criar um link dinamicamente em JavaScript e simular um clique com `link.click()`, então o download começa automaticamente.
 
-Here's the similar code that causes user to download the dynamically created `Blob`, without any HTML:
+Aqui está um código similar que faz o usuário baixar o `Blob` criado dinamicamente, sem nenhum HTML:
 
 ```js run
 let link = document.createElement('a');
@@ -89,50 +89,50 @@ link.click();
 URL.revokeObjectURL(link.href);
 ```
 
-`URL.createObjectURL` takes a `Blob` and creates a unique URL for it, in the form `blob:<origin>/<uuid>`.
+`URL.createObjectURL` pega um `Blob` e cria uma URL única para ele, na forma `blob:<origin>/<uuid>`.
 
-That's what the value of `link.href` looks like:
+É assim que o valor de `link.href` se parece:
 
 ```
 blob:https://javascript.info/1e67e00e-860d-40a5-89ae-6ab0cbee6273
 ```
 
-For each URL generated by `URL.createObjectURL` the browser stores a URL -> `Blob` mapping internally. So such URLs are short, but allow to access the `Blob`.
+Para cada URL gerada por `URL.createObjectURL`, o navegador armazena internamente um mapeamento URL -> `Blob`. Então essas URLs são curtas, mas permitem acessar o `Blob`.
 
-A generated URL (and hence the link with it) is only valid within the current document, while it's open. And it allows to reference the `Blob` in `<img>`, `<a>`, basically any other object that expects a URL.
+Uma URL gerada (e, portanto, o link com ela) é válida apenas dentro do documento atual, enquanto ele estiver aberto. E ela permite referenciar o `Blob` em `<img>`, `<a>`, basicamente qualquer outro objeto que espera uma URL.
 
-There's a side effect though. While there's a mapping for a `Blob`, the `Blob` itself resides in the memory. The browser can't free it.
+Há um efeito colateral, porém. Enquanto há um mapeamento para um `Blob`, o `Blob` em si reside na memória. O navegador não pode liberá-lo.
 
-The mapping is automatically cleared on document unload, so `Blob` objects are freed then. But if an app is long-living, then that doesn't happen soon.
+O mapeamento é automaticamente limpo ao descarregar o documento, então os objetos `Blob` são liberados nesse momento. Mas se um app é de longa duração, isso não acontece tão cedo.
 
-**So if we create a URL, that `Blob` will hang in memory, even if not needed any more.**
+**Então, se criamos uma URL, aquele `Blob` vai ficar pendurado na memória, mesmo que não seja mais necessário.**
 
-`URL.revokeObjectURL(url)` removes the reference from the internal mapping, thus allowing the `Blob` to be deleted (if there are no other references), and the memory to be freed.
+`URL.revokeObjectURL(url)` remove a referência do mapeamento interno, assim permitindo que o `Blob` seja deletado (se não houver outras referências), e a memória seja liberada.
 
-In the last example, we intend the `Blob` to be used only once, for instant downloading, so we call `URL.revokeObjectURL(link.href)` immediately.
+No último exemplo, pretendemos que o `Blob` seja usado apenas uma vez, para download instantâneo, então chamamos `URL.revokeObjectURL(link.href)` imediatamente.
 
-In the previous example with the clickable HTML-link, we don't call `URL.revokeObjectURL(link.href)`, because that would make the `Blob` url invalid. After the revocation, as the mapping is removed, the URL doesn't work any more.
+No exemplo anterior, com o link HTML clicável, não chamamos `URL.revokeObjectURL(link.href)`, porque isso tornaria a url do `Blob` inválida. Depois da revogação, como o mapeamento é removido, a URL não funciona mais.
 
-## Blob to base64
+## Blob para base64
 
-An alternative to `URL.createObjectURL` is to convert a `Blob` into a base64-encoded string.
+Uma alternativa ao `URL.createObjectURL` é converter um `Blob` numa string codificada em base64.
 
-That encoding represents binary data as a string of ultra-safe "readable" characters with ASCII-codes from 0 to 64. And what's more important -- we can use this encoding in "data-urls".
+Essa codificação representa dados binários como uma string de caracteres "legíveis" ultra seguros, com códigos ASCII de 0 a 64. E o que é mais importante -- podemos usar essa codificação em "data-urls".
 
-A [data url](mdn:/http/Data_URIs) has the form `data:[<mediatype>][;base64],<data>`. We can use such urls everywhere, on par with "regular" urls.
+Uma [data url](mdn:/http/Data_URIs) tem a forma `data:[<mediatype>][;base64],<data>`. Podemos usar essas urls em todo lugar, da mesma forma que urls "normais".
 
-For instance, here's a smiley:
+Por exemplo, aqui está um smiley:
 
 ```html
 <img src="data:image/png;base64,R0lGODlhDAAMAKIFAF5LAP/zxAAAANyuAP/gaP///wAAAAAAACH5BAEAAAUALAAAAAAMAAwAAAMlWLPcGjDKFYi9lxKBOaGcF35DhWHamZUW0K4mAbiwWtuf0uxFAgA7">
 ```
 
-The browser will decode the string and show the image: <img src="data:image/png;base64,R0lGODlhDAAMAKIFAF5LAP/zxAAAANyuAP/gaP///wAAAAAAACH5BAEAAAUALAAAAAAMAAwAAAMlWLPcGjDKFYi9lxKBOaGcF35DhWHamZUW0K4mAbiwWtuf0uxFAgA7">
+O navegador vai decodificar a string e mostrar a imagem: <img src="data:image/png;base64,R0lGODlhDAAMAKIFAF5LAP/zxAAAANyuAP/gaP///wAAAAAAACH5BAEAAAUALAAAAAAMAAwAAAMlWLPcGjDKFYi9lxKBOaGcF35DhWHamZUW0K4mAbiwWtuf0uxFAgA7">
 
 
-To transform a `Blob` into base64, we'll use the built-in `FileReader` object. It can read data from Blobs in multiple formats. In the [next chapter](info:file) we'll cover it more in-depth.
+Para transformar um `Blob` em base64, vamos usar o objeto embutido `FileReader`. Ele pode ler dados de Blobs em múltiplos formatos. No [próximo capítulo](info:file) vamos abordar isso mais a fundo.
 
-Here's the demo of downloading a blob, now via base-64:
+Aqui está a demo de download de um blob, agora via base-64:
 
 ```js run
 let link = document.createElement('a');
@@ -142,7 +142,7 @@ let blob = new Blob(['Hello, world!'], {type: 'text/plain'});
 
 *!*
 let reader = new FileReader();
-reader.readAsDataURL(blob); // converts the blob to base64 and calls onload
+reader.readAsDataURL(blob); // converte o blob para base64 e chama onload
 */!*
 
 reader.onload = function() {
@@ -151,116 +151,116 @@ reader.onload = function() {
 };
 ```
 
-Both ways of making a URL of a `Blob` are usable. But usually `URL.createObjectURL(blob)` is simpler and faster.
+Ambas as formas de criar uma URL de um `Blob` são utilizáveis. Mas geralmente `URL.createObjectURL(blob)` é mais simples e rápido.
 
-```compare title-plus="URL.createObjectURL(blob)" title-minus="Blob to data url"
-+ We need to revoke them if care about memory.
-+ Direct access to blob, no "encoding/decoding"
-- No need to revoke anything.
-- Performance and memory losses on big `Blob` objects for encoding.
+```compare title-plus="URL.createObjectURL(blob)" title-minus="Blob para data url"
++ Precisamos revogá-las se nos importamos com memória.
++ Acesso direto ao blob, sem "codificação/decodificação"
+- Não há necessidade de revogar nada.
+- Perdas de desempenho e memória em objetos `Blob` grandes durante a codificação.
 ```
 
-## Image to blob
+## Imagem para blob
 
-We can create a `Blob` of an image, an image part, or even make a page screenshot. That's handy to upload it somewhere.
+Podemos criar um `Blob` de uma imagem, parte de uma imagem, ou até fazer um screenshot da página. Isso é útil para enviá-lo a algum lugar.
 
-Image operations are done via `<canvas>` element:
+Operações com imagem são feitas através do elemento `<canvas>`:
 
-1. Draw an image (or its part) on canvas using [canvas.drawImage](mdn:/api/CanvasRenderingContext2D/drawImage).
-2. Call canvas method [.toBlob(callback, format, quality)](mdn:/api/HTMLCanvasElement/toBlob) that creates a `Blob` and runs `callback` with it when done.
+1. Desenhe uma imagem (ou parte dela) no canvas usando [canvas.drawImage](mdn:/api/CanvasRenderingContext2D/drawImage).
+2. Chame o método do canvas [.toBlob(callback, format, quality)](mdn:/api/HTMLCanvasElement/toBlob), que cria um `Blob` e roda `callback` com ele quando terminar.
 
-In the example below, an image is just copied, but we could cut from it, or transform it on canvas prior to making a blob:
+No exemplo abaixo, uma imagem é apenas copiada, mas poderíamos recortar dela, ou transformá-la no canvas antes de criar um blob:
 
 ```js run
-// take any image
+// pega qualquer imagem
 let img = document.querySelector('img');
 
-// make <canvas> of the same size
+// cria um <canvas> do mesmo tamanho
 let canvas = document.createElement('canvas');
 canvas.width = img.clientWidth;
 canvas.height = img.clientHeight;
 
 let context = canvas.getContext('2d');
 
-// copy image to it (this method allows to cut image)
+// copia a imagem para ele (esse método permite recortar a imagem)
 context.drawImage(img, 0, 0);
-// we can context.rotate(), and do many other things on canvas
+// podemos usar context.rotate(), e fazer muitas outras coisas no canvas
 
-// toBlob is async operation, callback is called when done
+// toBlob é uma operação assíncrona, o callback é chamado quando terminar
 canvas.toBlob(function(blob) {
-  // blob ready, download it
+  // blob pronto, baixe-o
   let link = document.createElement('a');
   link.download = 'example.png';
 
   link.href = URL.createObjectURL(blob);
   link.click();
 
-  // delete the internal blob reference, to let the browser clear memory from it
+  // deleta a referência interna do blob, para deixar o navegador liberar a memória dela
   URL.revokeObjectURL(link.href);
 }, 'image/png');
 ```
 
-If we prefer `async/await` instead of callbacks:
+Se preferirmos `async/await` em vez de callbacks:
 ```js
 let blob = await new Promise(resolve => canvasElem.toBlob(resolve, 'image/png'));
 ```
 
-For screenshotting a page, we can use a library such as <https://github.com/niklasvh/html2canvas>. What it does is just walks the page and draws it on `<canvas>`. Then we can get a `Blob` of it the same way as above.
+Para tirar um screenshot de uma página, podemos usar uma biblioteca como <https://github.com/niklasvh/html2canvas>. O que ela faz é simplesmente percorrer a página e desenhá-la num `<canvas>`. Então podemos obter um `Blob` dela da mesma forma que acima.
 
-## From Blob to ArrayBuffer
+## De Blob para ArrayBuffer
 
-The `Blob` constructor allows to create a blob from almost anything, including any `BufferSource`.
+O construtor de `Blob` permite criar um blob a partir de quase qualquer coisa, incluindo qualquer `BufferSource`.
 
-But if we need to perform low-level processing, we can get the lowest-level `ArrayBuffer` from `blob.arrayBuffer()`:
+Mas se precisarmos realizar processamento de baixo nível, podemos obter o `ArrayBuffer` de nível mais baixo a partir de `blob.arrayBuffer()`:
 
 ```js
-// get arrayBuffer from blob
+// obtém o arrayBuffer do blob
 const bufferPromise = await blob.arrayBuffer();
 
-// or
-blob.arrayBuffer().then(buffer => /* process the ArrayBuffer */);
+// ou
+blob.arrayBuffer().then(buffer => /* processa o ArrayBuffer */);
 ```
 
-## From Blob to stream
+## De Blob para stream
 
-When we read and write to a blob of more than `2 GB`, the use of `arrayBuffer` becomes more memory intensive for us. At this point, we can directly convert the blob to a stream.
+Quando lemos e escrevemos num blob de mais de `2 GB`, o uso de `arrayBuffer` se torna mais intensivo em memória para nós. Nesse ponto, podemos converter o blob diretamente para uma stream.
 
-A stream is a special object that allows to read from it (or write into it) portion by portion. It's outside of our scope here, but here's an example, and you can read more at <https://developer.mozilla.org/en-US/docs/Web/API/Streams_API>. Streams are convenient for data that is suitable for processing piece-by-piece.
+Uma stream é um objeto especial que permite ler dele (ou escrever nele) porção por porção. Está fora do nosso escopo aqui, mas aqui está um exemplo, e você pode ler mais em <https://developer.mozilla.org/en-US/docs/Web/API/Streams_API>. Streams são convenientes para dados que são adequados para processamento pedaço por pedaço.
 
-The `Blob` interface's `stream()` method returns a `ReadableStream` which upon reading returns the data contained within the `Blob`.
+O método `stream()` da interface `Blob` retorna um `ReadableStream` que, ao ser lido, retorna os dados contidos no `Blob`.
 
-Then we can read from it, like this:
+Então podemos ler dele, assim:
 
 ```js
-// get readableStream from blob
+// obtém o readableStream do blob
 const readableStream = blob.stream();
 const stream = readableStream.getReader();
 
 while (true) {
-  // for each iteration: value is the next blob fragment
+  // a cada iteração: value é o próximo fragmento do blob
   let { done, value } = await stream.read();
   if (done) {
-    // no more data in the stream
+    // não há mais dados na stream
     console.log('all blob processed.');
     break;
   }
 
-   // do something with the data portion we've just read from the blob
+   // faça algo com a porção de dados que acabamos de ler do blob
   console.log(value);
 }
 ```
 
-## Summary
+## Resumo
 
-While `ArrayBuffer`, `Uint8Array` and other `BufferSource` are "binary data", a [Blob](https://www.w3.org/TR/FileAPI/#dfn-Blob) represents "binary data with type".
+Enquanto `ArrayBuffer`, `Uint8Array` e outros `BufferSource` são "dados binários", um [Blob](https://www.w3.org/TR/FileAPI/#dfn-Blob) representa "dados binários com tipo".
 
-That makes Blobs convenient for upload/download operations, that are so common in the browser.
+Isso torna os Blobs convenientes para operações de envio/download, que são tão comuns no navegador.
 
-Methods that perform web-requests, such as [XMLHttpRequest](info:xmlhttprequest), [fetch](info:fetch) and so on, can work with `Blob` natively, as well as with other binary types.
+Métodos que realizam requisições web, como [XMLHttpRequest](info:xmlhttprequest), [fetch](info:fetch) e assim por diante, podem trabalhar com `Blob` nativamente, assim como com outros tipos binários.
 
-We can easily convert between `Blob` and low-level binary data types:
+Podemos converter facilmente entre `Blob` e tipos de dados binários de baixo nível:
 
-- We can make a `Blob` from a typed array using `new Blob(...)` constructor.
-- We can get back `ArrayBuffer` from a Blob using `blob.arrayBuffer()`, and then create a view over it for low-level binary processing.
+- Podemos criar um `Blob` a partir de um array tipado usando o construtor `new Blob(...)`.
+- Podemos obter de volta o `ArrayBuffer` de um Blob usando `blob.arrayBuffer()`, e então criar uma view sobre ele para processamento binário de baixo nível.
 
-Conversion streams are very useful when we need to handle large blob. You can easily create a `ReadableStream` from a blob. The `Blob` interface's `stream()` method returns a `ReadableStream` which upon reading returns the data contained within the blob.
+Streams de conversão são muito úteis quando precisamos lidar com um blob grande. Você pode facilmente criar um `ReadableStream` a partir de um blob. O método `stream()` da interface `Blob` retorna um `ReadableStream` que, ao ser lido, retorna os dados contidos no blob.
