@@ -1,55 +1,55 @@
 
-# Sticky flag "y", searching at position
+# Flag sticky "y", buscando numa posição
 
-The flag `pattern:y` allows to perform the search at the given position in the source string.
+A flag `pattern:y` permite realizar a busca na posição dada na string de origem.
 
-To grasp the use case of `pattern:y` flag, and better understand the ways of regexps, let's explore a practical example.
+Para entender o caso de uso da flag `pattern:y`, e compreender melhor as formas de usar regexps, vamos explorar um exemplo prático.
 
-One of common tasks for regexps is "lexical analysis": we get a text, e.g. in a programming language, and need to find its structural elements. For instance, HTML has tags and attributes, JavaScript code has functions, variables, and so on.
+Uma das tarefas comuns para regexps é a "análise léxica": recebemos um texto, por exemplo numa linguagem de programação, e precisamos encontrar seus elementos estruturais. Por exemplo, HTML tem tags e atributos, código JavaScript tem funções, variáveis, e assim por diante.
 
-Writing lexical analyzers is a special area, with its own tools and algorithms, so we don't go deep in there, but there's a common task: to read something at the given position.
+Escrever analisadores léxicos é uma área especial, com suas próprias ferramentas e algoritmos, então não vamos entrar a fundo nisso, mas há uma tarefa comum: ler algo na posição dada.
 
-E.g. we have a code string `subject:let varName = "value"`, and we need to read the variable name from it, that starts at position `4`.
+Por exemplo, temos uma string de código `subject:let varName = "value"`, e precisamos ler o nome da variável a partir dela, que começa na posição `4`.
 
-We'll look for variable name using regexp `pattern:\w+`. Actually, JavaScript variable names need a bit more complex regexp for accurate matching, but here it doesn't matter.
+Vamos procurar o nome da variável usando a regexp `pattern:\w+`. Na verdade, nomes de variáveis JavaScript precisam de uma regexp um pouco mais complexa para uma correspondência precisa, mas aqui isso não importa.
 
-- A call to `str.match(/\w+/)` will find only the first word in the line (`let`). That's not it.
-- We can add the flag `pattern:g`. But then the call `str.match(/\w+/g)` will look for all words in the text, while we need one word at position `4`. Again, not what we need.
+- Uma chamada a `str.match(/\w+/)` encontrará apenas a primeira palavra na linha (`let`). Não é isso que queremos.
+- Podemos adicionar a flag `pattern:g`. Mas então a chamada `str.match(/\w+/g)` procurará todas as palavras no texto, enquanto precisamos de uma palavra na posição `4`. De novo, não é o que precisamos.
 
-**So, how to search for a regexp exactly at the given position?**
+**Então, como buscar por uma regexp exatamente na posição dada?**
 
-Let's try using method `regexp.exec(str)`.
+Vamos tentar usar o método `regexp.exec(str)`.
 
-For a `regexp` without flags `pattern:g` and `pattern:y`, this method looks only for the first match, it works exactly like `str.match(regexp)`.
+Para uma `regexp` sem as flags `pattern:g` e `pattern:y`, esse método procura apenas a primeira correspondência, funciona exatamente como `str.match(regexp)`.
 
-...But if there's flag `pattern:g`, then it performs the search in `str`, starting from position stored in the `regexp.lastIndex` property. And, if it finds a match, then sets `regexp.lastIndex` to the index immediately after the match.
+...Mas se há a flag `pattern:g`, então ele realiza a busca em `str`, começando a partir da posição armazenada na propriedade `regexp.lastIndex`. E, se encontra uma correspondência, então define `regexp.lastIndex` para o índice imediatamente após a correspondência.
 
-In other words, `regexp.lastIndex` serves as a starting point for the search, that each `regexp.exec(str)` call resets to the new value ("after the last match"). That's only if there's `pattern:g` flag, of course.
+Em outras palavras, `regexp.lastIndex` serve como um ponto de partida para a busca, que cada chamada de `regexp.exec(str)` redefine para o novo valor ("depois da última correspondência"). Isso só acontece se houver a flag `pattern:g`, é claro.
 
-So, successive calls to `regexp.exec(str)` return matches one after another.
+Então, chamadas sucessivas a `regexp.exec(str)` retornam correspondências uma após a outra.
 
-Here's an example of such calls:
+Aqui está um exemplo dessas chamadas:
 
 ```js run
-let str = 'let varName'; // Let's find all words in this string
+let str = 'let varName'; // Vamos encontrar todas as palavras nessa string
 let regexp = /\w+/g;
 
-alert(regexp.lastIndex); // 0 (initially lastIndex=0)
+alert(regexp.lastIndex); // 0 (lastIndex=0 inicialmente)
 
 let word1 = regexp.exec(str);
-alert(word1[0]); // let (1st word)
-alert(regexp.lastIndex); // 3 (position after the match)
+alert(word1[0]); // let (1ª palavra)
+alert(regexp.lastIndex); // 3 (posição depois da correspondência)
 
 let word2 = regexp.exec(str);
-alert(word2[0]); // varName (2nd word)
-alert(regexp.lastIndex); // 11 (position after the match)
+alert(word2[0]); // varName (2ª palavra)
+alert(regexp.lastIndex); // 11 (posição depois da correspondência)
 
 let word3 = regexp.exec(str);
-alert(word3); // null (no more matches)
-alert(regexp.lastIndex); // 0 (resets at search end)
+alert(word3); // null (não há mais correspondências)
+alert(regexp.lastIndex); // 0 (reinicia ao fim da busca)
 ```
 
-We can get all matches in the loop:
+Podemos obter todas as correspondências num laço:
 
 ```js run
 let str = 'let varName';
@@ -58,24 +58,24 @@ let regexp = /\w+/g;
 let result;
 
 while (result = regexp.exec(str)) {
-  alert( `Found ${result[0]} at position ${result.index}` );
-  // Found let at position 0, then
-  // Found varName at position 4
+  alert( `Encontrado ${result[0]} na posição ${result.index}` );
+  // Encontrado let na posição 0, depois
+  // Encontrado varName na posição 4
 }
 ```
 
-Such use of `regexp.exec` is an alternative to method `str.matchAll`, with a bit more control over the process.
+Esse uso de `regexp.exec` é uma alternativa ao método `str.matchAll`, com um pouco mais de controle sobre o processo.
 
-Let's go back to our task.
+Vamos voltar à nossa tarefa.
 
-We can manually set `lastIndex` to `4`, to start the search from the given position!
+Podemos definir `lastIndex` manualmente para `4`, para começar a busca a partir da posição dada!
 
-Like this:
+Assim:
 
 ```js run
 let str = 'let varName = "value"';
 
-let regexp = /\w+/g; // without flag "g", property lastIndex is ignored
+let regexp = /\w+/g; // sem a flag "g", a propriedade lastIndex é ignorada
 
 *!*
 regexp.lastIndex = 4;
@@ -85,15 +85,15 @@ let word = regexp.exec(str);
 alert(word); // varName
 ```
 
-Hooray! Problem solved! 
+Eba! Problema resolvido! 
 
-We performed a search of `pattern:\w+`, starting from position `regexp.lastIndex = 4`.
+Realizamos uma busca de `pattern:\w+`, começando da posição `regexp.lastIndex = 4`.
 
-The result is correct.
+O resultado está correto.
 
-...But wait, not so fast.
+...Mas espera, não tão rápido.
 
-Please note: the `regexp.exec` call starts searching at position `lastIndex` and then goes further. If there's no word at position `lastIndex`, but it's somewhere after it, then it will be found:
+Observe: a chamada de `regexp.exec` começa a busca na posição `lastIndex` e então segue adiante. Se não há uma palavra na posição `lastIndex`, mas ela está em algum lugar depois dela, então ela será encontrada:
 
 ```js run
 let str = 'let varName = "value"';
@@ -101,21 +101,21 @@ let str = 'let varName = "value"';
 let regexp = /\w+/g;
 
 *!*
-// start the search from position 3
+// começa a busca a partir da posição 3
 regexp.lastIndex = 3;
 */!*
 
 let word = regexp.exec(str); 
-// found the match at position 4
+// encontrou a correspondência na posição 4
 alert(word[0]); // varName
 alert(word.index); // 4
 ```
 
-For some tasks, including the lexical analysis, that's just wrong. We need to find a match exactly at the given position at the text, not somewhere after it. And that's what the flag `y` is for.
+Para algumas tarefas, incluindo a análise léxica, isso simplesmente está errado. Precisamos encontrar uma correspondência exatamente na posição dada do texto, não em algum lugar depois dela. E é para isso que serve a flag `y`.
 
-**The flag `pattern:y` makes `regexp.exec` to search exactly at position `lastIndex`, not "starting from" it.**
+**A flag `pattern:y` faz `regexp.exec` buscar exatamente na posição `lastIndex`, não "a partir dela".**
 
-Here's the same search with flag `pattern:y`:
+Aqui está a mesma busca com a flag `pattern:y`:
 
 ```js run
 let str = 'let varName = "value"';
@@ -123,16 +123,16 @@ let str = 'let varName = "value"';
 let regexp = /\w+/y;
 
 regexp.lastIndex = 3;
-alert( regexp.exec(str) ); // null (there's a space at position 3, not a word)
+alert( regexp.exec(str) ); // null (há um espaço na posição 3, não uma palavra)
 
 regexp.lastIndex = 4;
-alert( regexp.exec(str) ); // varName (word at position 4)
+alert( regexp.exec(str) ); // varName (palavra na posição 4)
 ```
 
-As we can see, regexp `pattern:/\w+/y` doesn't match at position `3` (unlike the flag  `pattern:g`), but matches at position `4`.
+Como podemos ver, a regexp `pattern:/\w+/y` não corresponde na posição `3` (diferente da flag `pattern:g`), mas corresponde na posição `4`.
 
-Not only that's what we need, there's an important performance gain when using flag `pattern:y`.
+Além de ser o que precisamos, há um ganho importante de desempenho ao usar a flag `pattern:y`.
 
-Imagine, we have a long text, and there are no matches in it, at all. Then a search with flag `pattern:g` will go till the end of the text and find nothing, and this will take significantly more time than the search with flag `pattern:y`, that checks only the exact position.
+Imagine que temos um texto longo, e não há correspondências nele, de forma alguma. Então uma busca com a flag `pattern:g` irá até o fim do texto e não encontrará nada, e isso levará significativamente mais tempo do que a busca com a flag `pattern:y`, que verifica apenas a posição exata.
 
-In tasks like lexical analysis, there are usually many searches at an exact position, to check what we have there. Using flag `pattern:y` is the key for correct implementations and a good performance.
+Em tarefas como a análise léxica, geralmente há muitas buscas numa posição exata, para verificar o que temos ali. Usar a flag `pattern:y` é a chave para implementações corretas e um bom desempenho.
