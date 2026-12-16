@@ -1,25 +1,25 @@
-# Focusing: focus/blur
+# Foco: focus/blur
 
-An element receives the focus when the user either clicks on it or uses the `key:Tab` key on the keyboard. There's also an `autofocus` HTML attribute that puts the focus onto an element by default when a page loads and other means of getting the focus.
+Um elemento recebe o foco quando o usuário clica nele ou usa a tecla `key:Tab` no teclado. Há também o atributo HTML `autofocus`, que coloca o foco num elemento por padrão quando a página carrega, e outras formas de obter o foco.
 
-Focusing on an element generally means: "prepare to accept the data here", so that's the moment when we can run the code to initialize the required functionality.
+Colocar o foco num elemento geralmente significa: "prepare-se para aceitar os dados aqui", então esse é o momento em que podemos executar o código para inicializar a funcionalidade necessária.
 
-The moment of losing the focus ("blur") can be even more important. That's when a user clicks somewhere else or presses `key:Tab` to go to the next form field, or there are other means as well.
+O momento em que se perde o foco ("blur") pode ser ainda mais importante. É quando o usuário clica em outro lugar ou pressiona `key:Tab` para ir ao próximo campo do formulário, ou há outras formas também.
 
-Losing the focus generally means: "the data has been entered", so we can run the code to check it or even to save it to the server and so on.
+Perder o foco geralmente significa: "os dados foram inseridos", então podemos executar o código para verificá-los ou até salvá-los no servidor, e assim por diante.
 
-There are important peculiarities when working with focus events. We'll do the best to cover them further on.
+Há peculiaridades importantes ao trabalhar com eventos de foco. Faremos o possível para abordá-las mais adiante.
 
-## Events focus/blur
+## Eventos focus/blur
 
-The `focus` event is called on focusing, and `blur` -- when the element loses the focus.
+O evento `focus` é disparado ao focar, e `blur` -- quando o elemento perde o foco.
 
-Let's use them for validation of an input field.
+Vamos usá-los para validar um campo de input.
 
-In the example below:
+No exemplo abaixo:
 
-- The `blur` handler checks if the field has an email entered, and if not -- shows an error.
-- The `focus` handler hides the error message (on `blur` it will be checked again):
+- O manipulador de `blur` verifica se o campo tem um email inserido, e caso não -- mostra um erro.
+- O manipulador de `focus` esconde a mensagem de erro (no `blur` ela será verificada novamente):
 
 ```html run autorun height=60
 <style>
@@ -27,21 +27,21 @@ In the example below:
   #error { color: red }
 </style>
 
-Your email please: <input type="email" id="input">
+Seu email, por favor: <input type="email" id="input">
 
 <div id="error"></div>
 
 <script>
 *!*input.onblur*/!* = function() {
-  if (!input.value.includes('@')) { // not email
+  if (!input.value.includes('@')) { // não é email
     input.classList.add('invalid');
-    error.innerHTML = 'Please enter a correct email.'
+    error.innerHTML = 'Por favor, insira um email correto.'
   }
 };
 
 *!*input.onfocus*/!* = function() {
   if (this.classList.contains('invalid')) {
-    // remove the "error" indication, because the user wants to re-enter something
+    // remove a indicação de "erro", porque o usuário quer inserir algo novamente
     this.classList.remove('invalid');
     error.innerHTML = "";
   }
@@ -49,14 +49,14 @@ Your email please: <input type="email" id="input">
 </script>
 ```
 
-Modern HTML allows us to do many validations using input attributes: `required`, `pattern` and so on. And sometimes they are just what we need. JavaScript can be used when we want more flexibility. Also we could automatically send the changed value to the server if it's correct.
+O HTML moderno nos permite fazer muitas validações usando atributos do input: `required`, `pattern` e assim por diante. E às vezes eles são exatamente o que precisamos. JavaScript pode ser usado quando queremos mais flexibilidade. Também poderíamos enviar automaticamente o valor alterado ao servidor se ele estiver correto.
 
 
-## Methods focus/blur
+## Métodos focus/blur
 
-Methods `elem.focus()` and `elem.blur()` set/unset the focus on the element.
+Os métodos `elem.focus()` e `elem.blur()` ativam/desativam o foco no elemento.
 
-For instance, let's make the visitor unable to leave the input if the value is invalid:
+Por exemplo, vamos fazer com que o visitante não consiga sair do input se o valor for inválido:
 
 ```html run autorun height=80
 <style>
@@ -65,16 +65,16 @@ For instance, let's make the visitor unable to leave the input if the value is i
   }
 </style>
 
-Your email please: <input type="email" id="input">
-<input type="text" style="width:220px" placeholder="make email invalid and try to focus here">
+Seu email, por favor: <input type="email" id="input">
+<input type="text" style="width:220px" placeholder="torne o email inválido e tente focar aqui">
 
 <script>
   input.onblur = function() {
-    if (!this.value.includes('@')) { // not email
-      // show the error
+    if (!this.value.includes('@')) { // não é email
+      // mostra o erro
       this.classList.add("error");
 *!*
-      // ...and put the focus back
+      // ...e coloca o foco de volta
       input.focus();
 */!*
     } else {
@@ -84,61 +84,61 @@ Your email please: <input type="email" id="input">
 </script>
 ```
 
-It works in all browsers except Firefox ([bug](https://bugzilla.mozilla.org/show_bug.cgi?id=53579)).
+Funciona em todos os navegadores, exceto Firefox ([bug](https://bugzilla.mozilla.org/show_bug.cgi?id=53579)).
 
-If we enter something into the input and then try to use `key:Tab` or click away from the `<input>`, then `onblur` returns the focus back.
+Se inserirmos algo no input e depois tentarmos usar `key:Tab` ou clicar fora do `<input>`, então `onblur` retorna o foco de volta.
 
-Please note that we can't "prevent losing focus" by calling `event.preventDefault()` in `onblur`, because `onblur` works *after* the element lost the focus.
+Note que não podemos "impedir a perda de foco" chamando `event.preventDefault()` em `onblur`, porque `onblur` funciona *depois* que o elemento perdeu o foco.
 
-In practice though, one should think well, before implementing something like this, because we generally *should show errors* to the user, but *should not prevent their progress* in filling our form. They may want to fill other fields first.
+Na prática, porém, deve-se pensar bem antes de implementar algo assim, porque geralmente *devemos mostrar erros* ao usuário, mas *não devemos impedir seu progresso* no preenchimento do nosso formulário. Ele pode querer preencher outros campos primeiro.
 
-```warn header="JavaScript-initiated focus loss"
-A focus loss can occur for many reasons.
+```warn header="Perda de foco iniciada pelo JavaScript"
+Uma perda de foco pode ocorrer por muitos motivos.
 
-One of them is when the visitor clicks somewhere else. But also JavaScript itself may cause it, for instance:
+Um deles é quando o visitante clica em outro lugar. Mas o próprio JavaScript também pode causá-la, por exemplo:
 
-- An `alert` moves focus to itself, so it causes the focus loss at the element (`blur` event), and when the `alert` is dismissed, the focus comes back (`focus` event).
-- If an element is removed from DOM, then it also causes the focus loss. If it is reinserted later, then the focus doesn't return.
+- Um `alert` move o foco para si mesmo, então isso causa a perda de foco no elemento (evento `blur`), e quando o `alert` é dispensado, o foco volta (evento `focus`).
+- Se um elemento é removido do DOM, isso também causa a perda de foco. Se ele é reinserido depois, o foco não volta.
 
-These features sometimes cause `focus/blur` handlers to misbehave -- to trigger when they are not needed.
+Essas características às vezes fazem os manipuladores de `focus/blur` se comportarem mal -- disparando quando não são necessários.
 
-The best recipe is to be careful when using these events. If we want to track user-initiated focus-loss, then we should avoid causing it ourselves.
+A melhor receita é ter cuidado ao usar esses eventos. Se quisermos rastrear a perda de foco iniciada pelo usuário, devemos evitar causá-la nós mesmos.
 ```
-## Allow focusing on any element: tabindex
+## Permitir foco em qualquer elemento: tabindex
 
-By default, many elements do not support focusing.
+Por padrão, muitos elementos não suportam foco.
 
-The list varies a bit between browsers, but one thing is always correct: `focus/blur` support is guaranteed for elements that a visitor can interact with: `<button>`, `<input>`, `<select>`, `<a>` and so on.
+A lista varia um pouco entre navegadores, mas uma coisa é sempre verdadeira: o suporte a `focus/blur` é garantido para elementos com os quais o visitante pode interagir: `<button>`, `<input>`, `<select>`, `<a>` e assim por diante.
 
-On the other hand, elements that exist to format something, such as `<div>`, `<span>`, `<table>` -- are unfocusable by default. The method `elem.focus()` doesn't work on them, and `focus/blur` events are never triggered.
+Por outro lado, elementos que existem para formatar algo, como `<div>`, `<span>`, `<table>` -- não são focáveis por padrão. O método `elem.focus()` não funciona neles, e os eventos `focus/blur` nunca são disparados.
 
-This can be changed using HTML-attribute `tabindex`.
+Isso pode ser mudado usando o atributo HTML `tabindex`.
 
-Any element becomes focusable if it has `tabindex`. The value of the attribute is the order number of the element when `key:Tab` (or something like that) is used to switch between them.
+Qualquer elemento se torna focável se tiver `tabindex`. O valor do atributo é o número de ordem do elemento quando `key:Tab` (ou algo parecido) é usado para alternar entre eles.
 
-That is: if we have two elements, the first has `tabindex="1"`, and the second has `tabindex="2"`, then pressing `key:Tab` while in the first element -- moves the focus into the second one.
+Ou seja: se temos dois elementos, o primeiro com `tabindex="1"` e o segundo com `tabindex="2"`, então pressionar `key:Tab` enquanto estamos no primeiro elemento -- move o foco para o segundo.
 
-The switch order is: elements with `tabindex` from `1` and above go first (in the `tabindex` order), and then elements without `tabindex` (e.g. a regular `<input>`).
+A ordem de alternância é: elementos com `tabindex` a partir de `1` vêm primeiro (na ordem do `tabindex`), e depois os elementos sem `tabindex` (por exemplo, um `<input>` comum).
 
-Elements without matching `tabindex` are switched in the document source order (the default order).
+Elementos sem `tabindex` correspondente são alternados na ordem do código-fonte do documento (a ordem padrão).
 
-There are two special values:
+Há dois valores especiais:
 
-- `tabindex="0"` puts an element among those without `tabindex`. That is, when we switch elements, elements with `tabindex=0` go after elements with `tabindex ≥ 1`.
+- `tabindex="0"` coloca um elemento entre aqueles sem `tabindex`. Ou seja, ao alternar elementos, elementos com `tabindex=0` vêm depois dos elementos com `tabindex ≥ 1`.
 
-    Usually it's used to make an element focusable, but keep the default switching order. To make an element a part of the form on par with `<input>`.
+    Normalmente é usado para tornar um elemento focável, mas mantendo a ordem de alternância padrão. Para fazer um elemento ser parte do formulário em pé de igualdade com `<input>`.
 
-- `tabindex="-1"` allows only programmatic focusing on an element. The `key:Tab` key ignores such elements, but method `elem.focus()` works.
+- `tabindex="-1"` só permite o foco programático num elemento. A tecla `key:Tab` ignora esses elementos, mas o método `elem.focus()` funciona.
 
-For instance, here's a list. Click the first item and press `key:Tab`:
+Por exemplo, aqui está uma lista. Clique no primeiro item e pressione `key:Tab`:
 
 ```html autorun no-beautify
-Click the first item and press Tab. Keep track of the order. Please note that many subsequent Tabs can move the focus out of the iframe in the example.
+Clique no primeiro item e pressione Tab. Acompanhe a ordem. Note que vários Tabs subsequentes podem mover o foco para fora do iframe no exemplo.
 <ul>
-  <li tabindex="1">One</li>
+  <li tabindex="1">Um</li>
   <li tabindex="0">Zero</li>
-  <li tabindex="2">Two</li>
-  <li tabindex="-1">Minus one</li>
+  <li tabindex="2">Dois</li>
+  <li tabindex="-1">Menos um</li>
 </ul>
 
 <style>
@@ -147,20 +147,20 @@ Click the first item and press Tab. Keep track of the order. Please note that ma
 </style>
 ```
 
-The order is like this: `1 - 2 - 0`. Normally, `<li>` does not support focusing, but `tabindex` full enables it, along with events and styling with `:focus`.
+A ordem é assim: `1 - 2 - 0`. Normalmente, `<li>` não suporta foco, mas `tabindex` o habilita completamente, junto com eventos e estilização com `:focus`.
 
-```smart header="The property `elem.tabIndex` works too"
-We can add `tabindex` from JavaScript by using the `elem.tabIndex` property. That has the same effect.
+```smart header="A propriedade `elem.tabIndex` também funciona"
+Podemos adicionar `tabindex` via JavaScript usando a propriedade `elem.tabIndex`. Isso tem o mesmo efeito.
 ```
 
-## Delegation: focusin/focusout
+## Delegação: focusin/focusout
 
-Events `focus` and `blur` do not bubble.
+Os eventos `focus` e `blur` não borbulham.
 
-For instance, we can't put `onfocus` on the `<form>` to highlight it, like this:
+Por exemplo, não podemos colocar `onfocus` no `<form>` para destacá-lo, assim:
 
 ```html autorun height=80
-<!-- on focusing in the form -- add the class -->
+<!-- ao focar no formulário -- adiciona a classe -->
 <form *!*onfocus="this.className='focused'"*/!*>
   <input type="text" name="name" value="Name">
   <input type="text" name="surname" value="Surname">
@@ -169,13 +169,13 @@ For instance, we can't put `onfocus` on the `<form>` to highlight it, like this:
 <style> .focused { outline: 1px solid red; } </style>
 ```
 
-The example above doesn't work, because when user focuses on an `<input>`, the `focus` event triggers on that input only. It doesn't bubble up. So `form.onfocus` never triggers.
+O exemplo acima não funciona, porque quando o usuário foca num `<input>`, o evento `focus` dispara apenas nesse input. Ele não borbulha. Então `form.onfocus` nunca é disparado.
 
-There are two solutions.
+Há duas soluções.
 
-First, there's a funny historical feature: `focus/blur` do not bubble up, but propagate down on the capturing phase.
+Primeiro, há uma característica histórica curiosa: `focus/blur` não borbulham para cima, mas se propagam para baixo na fase de captura.
 
-This will work:
+Isso vai funcionar:
 
 ```html autorun height=80
 <form id="form">
@@ -187,18 +187,18 @@ This will work:
 
 <script>
 *!*
-  // put the handler on capturing phase (last argument true)
+  // coloca o manipulador na fase de captura (último argumento true)
   form.addEventListener("focus", () => form.classList.add('focused'), true);
   form.addEventListener("blur", () => form.classList.remove('focused'), true);
 */!*
 </script>
 ```
 
-Second, there are `focusin` and `focusout` events -- exactly the same as `focus/blur`, but they bubble.
+Segundo, há os eventos `focusin` e `focusout` -- exatamente iguais a `focus/blur`, mas eles borbulham.
 
-Note that they must be assigned using `elem.addEventListener`, not `on<event>`.
+Note que eles devem ser atribuídos usando `elem.addEventListener`, não `on<event>`.
 
-So here's another working variant:
+Então aqui está outra variante que funciona:
 
 ```html autorun height=80
 <form id="form">
@@ -216,12 +216,12 @@ So here's another working variant:
 </script>
 ```
 
-## Summary
+## Resumo
 
-Events `focus` and `blur` trigger on an element focusing/losing focus.
+Os eventos `focus` e `blur` disparam quando um elemento ganha/perde o foco.
 
-Their specials are:
-- They do not bubble. Can use capturing state instead or `focusin/focusout`.
-- Most elements do not support focus by default. Use `tabindex` to make anything focusable.
+Suas particularidades são:
+- Eles não borbulham. Pode-se usar a fase de captura em vez disso, ou `focusin/focusout`.
+- A maioria dos elementos não suporta foco por padrão. Use `tabindex` para tornar qualquer coisa focável.
 
-The current focused element is available as `document.activeElement`.
+O elemento atualmente focado está disponível como `document.activeElement`.
