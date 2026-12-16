@@ -1,4 +1,4 @@
-The solution, step by step:
+A solução, passo a passo:
 
 ```html run
 <select id="genres">
