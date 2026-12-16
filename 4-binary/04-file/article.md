@@ -1,27 +1,27 @@
-# File and FileReader
+# File e FileReader
 
-A [File](https://www.w3.org/TR/FileAPI/#dfn-file) object inherits from `Blob` and is extended with filesystem-related capabilities.
+Um objeto [File](https://www.w3.org/TR/FileAPI/#dfn-file) herda de `Blob` e é estendido com capacidades relacionadas ao sistema de arquivos.
 
-There are two ways to obtain it.
+Há duas formas de obtê-lo.
 
-First, there's a constructor, similar to `Blob`:
+Primeiro, há um construtor, similar ao de `Blob`:
 
 ```js
 new File(fileParts, fileName, [options])
 ```
 
-- **`fileParts`** -- is an array of Blob/BufferSource/String values.
-- **`fileName`** -- file name string.
-- **`options`** -- optional object:
-    - **`lastModified`** -- the timestamp (integer date) of last modification.
+- **`fileParts`** -- é um array de valores Blob/BufferSource/String.
+- **`fileName`** -- string com o nome do arquivo.
+- **`options`** -- objeto opcional:
+    - **`lastModified`** -- o timestamp (data inteira) da última modificação.
 
-Second, more often we get a file from `<input type="file">` or drag'n'drop or other browser interfaces. In that case, the file gets this information from OS.
+Segundo, com mais frequência obtemos um arquivo de `<input type="file">` ou drag'n'drop ou outras interfaces do navegador. Nesse caso, o arquivo obtém essa informação do SO.
 
-As `File` inherits from `Blob`, `File` objects have the same properties, plus:
-- `name` -- the file name,
-- `lastModified` -- the timestamp of last modification.
+Como `File` herda de `Blob`, objetos `File` têm as mesmas propriedades, além de:
+- `name` -- o nome do arquivo,
+- `lastModified` -- o timestamp da última modificação.
 
-That's how we can get a `File` object from `<input type="file">`:
+É assim que podemos obter um objeto `File` de `<input type="file">`:
 
 ```html run
 <input type="file" onchange="showFile(this)">
@@ -37,49 +37,49 @@ function showFile(input) {
 ```
 
 ```smart
-The input may select multiple files, so `input.files` is an array-like object with them. Here we have only one file, so we just take `input.files[0]`.
+O input pode selecionar múltiplos arquivos, então `input.files` é um objeto semelhante a array com eles. Aqui temos apenas um arquivo, então só pegamos `input.files[0]`.
 ```
 
 ## FileReader
 
-[FileReader](https://www.w3.org/TR/FileAPI/#dfn-filereader) is an object with the sole purpose of reading data from `Blob` (and hence `File` too) objects.
+[FileReader](https://www.w3.org/TR/FileAPI/#dfn-filereader) é um objeto com o único propósito de ler dados de objetos `Blob` (e, portanto, também `File`).
 
-It delivers the data using events, as reading from disk may take time.
+Ele entrega os dados usando eventos, já que a leitura do disco pode levar tempo.
 
-The constructor:
+O construtor:
 
 ```js
-let reader = new FileReader(); // no arguments
+let reader = new FileReader(); // sem argumentos
 ```
 
-The main methods:
+Os principais métodos:
 
-- **`readAsArrayBuffer(blob)`** -- read the data in binary format `ArrayBuffer`.
-- **`readAsText(blob, [encoding])`** -- read the data as a text string with the given encoding (`utf-8` by default).
-- **`readAsDataURL(blob)`** -- read the binary data and encode it as base64 data url.
-- **`abort()`** -- cancel the operation.
+- **`readAsArrayBuffer(blob)`** -- lê os dados no formato binário `ArrayBuffer`.
+- **`readAsText(blob, [encoding])`** -- lê os dados como uma string de texto com a codificação dada (`utf-8` por padrão).
+- **`readAsDataURL(blob)`** -- lê os dados binários e os codifica como uma data url em base64.
+- **`abort()`** -- cancela a operação.
 
-The choice of `read*` method depends on which format we prefer, how we're going to use the data.
+A escolha do método `read*` depende de qual formato preferimos, de como vamos usar os dados.
 
-- `readAsArrayBuffer` -- for binary files, to do low-level binary operations. For high-level operations, like slicing, `File` inherits from `Blob`, so we can call them directly, without reading.
-- `readAsText` -- for text files, when we'd like to get a string.
-- `readAsDataURL` -- when we'd like to use this data in `src` for `img` or another tag. There's an alternative to reading a file for that, as discussed in chapter <info:blob>: `URL.createObjectURL(file)`.
+- `readAsArrayBuffer` -- para arquivos binários, para fazer operações binárias de baixo nível. Para operações de alto nível, como fatiamento, `File` herda de `Blob`, então podemos chamá-las diretamente, sem ler.
+- `readAsText` -- para arquivos de texto, quando queremos obter uma string.
+- `readAsDataURL` -- quando queremos usar esses dados em `src` para `img` ou outra tag. Há uma alternativa para a leitura de arquivo nesse caso, como discutido no capítulo <info:blob>: `URL.createObjectURL(file)`.
 
-As the reading proceeds, there are events:
-- `loadstart` -- loading started.
-- `progress` -- occurs during reading.
-- `load` -- no errors, reading complete.
-- `abort` -- `abort()` called.
-- `error` -- error has occurred.
-- `loadend` -- reading finished with either success or failure.
+Enquanto a leitura prossegue, há eventos:
+- `loadstart` -- carregamento iniciado.
+- `progress` -- ocorre durante a leitura.
+- `load` -- sem erros, leitura completa.
+- `abort` -- `abort()` foi chamado.
+- `error` -- ocorreu um erro.
+- `loadend` -- leitura terminada, com sucesso ou falha.
 
-When the reading is finished, we can access the result as:
-- `reader.result` is the result (if successful)
-- `reader.error` is the error (if failed).
+Quando a leitura termina, podemos acessar o resultado como:
+- `reader.result` é o resultado (se bem-sucedido)
+- `reader.error` é o erro (se falhou).
 
-The most widely used events are for sure `load` and `error`.
+Os eventos mais amplamente usados são certamente `load` e `error`.
 
-Here's an example of reading a file:
+Aqui está um exemplo de leitura de um arquivo:
 
 ```html run
 <input type="file" onchange="readFile(this)">
@@ -104,35 +104,35 @@ function readFile(input) {
 </script>
 ```
 
-```smart header="`FileReader` for blobs"
-As mentioned in the chapter <info:blob>, `FileReader` can read not just files, but any blobs.
+```smart header="`FileReader` para blobs"
+Como mencionado no capítulo <info:blob>, `FileReader` pode ler não só arquivos, mas qualquer blob.
 
-We can use it to convert a blob to another format:
-- `readAsArrayBuffer(blob)` -- to `ArrayBuffer`,
-- `readAsText(blob, [encoding])` -- to string (an alternative to `TextDecoder`),
-- `readAsDataURL(blob)` -- to base64 data url.
+Podemos usá-lo para converter um blob para outro formato:
+- `readAsArrayBuffer(blob)` -- para `ArrayBuffer`,
+- `readAsText(blob, [encoding])` -- para string (uma alternativa ao `TextDecoder`),
+- `readAsDataURL(blob)` -- para data url em base64.
 ```
 
 
-```smart header="`FileReaderSync` is available inside Web Workers"
-For Web Workers, there also exists a synchronous variant of `FileReader`, called [FileReaderSync](https://www.w3.org/TR/FileAPI/#FileReaderSync).
+```smart header="`FileReaderSync` está disponível dentro de Web Workers"
+Para Web Workers, também existe uma variante síncrona de `FileReader`, chamada [FileReaderSync](https://www.w3.org/TR/FileAPI/#FileReaderSync).
 
-Its reading methods `read*` do not generate events, but rather return a result, as regular functions do.
+Seus métodos de leitura `read*` não geram eventos, mas sim retornam um resultado, como funções comuns fazem.
 
-That's only inside a Web Worker though, because delays in synchronous calls, that are possible while reading from files, in Web Workers are less important. They do not affect the page.
+Isso só acontece dentro de um Web Worker, porque atrasos em chamadas síncronas, que são possíveis durante a leitura de arquivos, são menos importantes em Web Workers. Eles não afetam a página.
 ```
 
-## Summary
+## Resumo
 
-`File` objects inherit from `Blob`.
+Objetos `File` herdam de `Blob`.
 
-In addition to `Blob` methods and properties, `File` objects also have `name` and `lastModified` properties, plus the internal ability to read from filesystem. We usually get `File` objects from user input, like `<input>` or Drag'n'Drop events (`ondragend`).
+Além dos métodos e propriedades de `Blob`, objetos `File` também têm as propriedades `name` e `lastModified`, além da capacidade interna de ler do sistema de arquivos. Geralmente obtemos objetos `File` a partir de entrada do usuário, como `<input>` ou eventos de Drag'n'Drop (`ondragend`).
 
-`FileReader` objects can read from a file or a blob, in one of three formats:
+Objetos `FileReader` podem ler de um arquivo ou de um blob, em um de três formatos:
 - String (`readAsText`).
 - `ArrayBuffer` (`readAsArrayBuffer`).
-- Data url, base-64 encoded (`readAsDataURL`).
+- Data url, codificada em base-64 (`readAsDataURL`).
 
-In many cases though, we don't have to read the file contents. Just as we did with blobs, we can create a short url with `URL.createObjectURL(file)` and assign it to `<a>` or `<img>`. This way the file can be downloaded or shown up as an image, as a part of canvas etc.
+Em muitos casos, porém, não precisamos ler o conteúdo do arquivo. Assim como fizemos com blobs, podemos criar uma url curta com `URL.createObjectURL(file)` e atribuí-la a `<a>` ou `<img>`. Dessa forma o arquivo pode ser baixado ou mostrado como uma imagem, como parte de um canvas etc.
 
-And if we're going to send a `File` over a network, that's also easy: network API like `XMLHttpRequest` or `fetch` natively accepts `File` objects.
+E se formos enviar um `File` pela rede, isso também é fácil: APIs de rede como `XMLHttpRequest` ou `fetch` aceitam objetos `File` nativamente.
