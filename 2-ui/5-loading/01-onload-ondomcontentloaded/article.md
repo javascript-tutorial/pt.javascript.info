@@ -1,39 +1,39 @@
-# Page: DOMContentLoaded, load, beforeunload, unload
+# Página: DOMContentLoaded, load, beforeunload, unload
 
-The lifecycle of an HTML page has three important events:
+O ciclo de vida de uma página HTML tem três eventos importantes:
 
-- `DOMContentLoaded` -- the browser fully loaded HTML, and the DOM tree is built, but external resources like pictures `<img>` and stylesheets may not yet have loaded.
-- `load` -- not only HTML is loaded, but also all the external resources: images, styles etc.
-- `beforeunload/unload` -- the user is leaving the page.
+- `DOMContentLoaded` -- o navegador carregou totalmente o HTML, e a árvore DOM está construída, mas recursos externos como imagens `<img>` e folhas de estilo podem ainda não ter carregado.
+- `load` -- não só o HTML é carregado, mas também todos os recursos externos: imagens, estilos etc.
+- `beforeunload/unload` -- o usuário está saindo da página.
 
-Each event may be useful:
+Cada evento pode ser útil:
 
-- `DOMContentLoaded` event -- DOM is ready, so the handler can lookup DOM nodes, initialize the interface.
-- `load` event -- external resources are loaded, so styles are applied, image sizes are known etc.
-- `beforeunload` event -- the user is leaving: we can check if the user saved the changes and ask them whether they really want to leave.
-- `unload` -- the user almost left, but we still can initiate some operations, such as sending out statistics.
+- Evento `DOMContentLoaded` -- o DOM está pronto, então o manipulador pode procurar nós do DOM, inicializar a interface.
+- Evento `load` -- recursos externos são carregados, então estilos são aplicados, tamanhos de imagem são conhecidos etc.
+- Evento `beforeunload` -- o usuário está saindo: podemos verificar se o usuário salvou as mudanças e perguntar se ele realmente quer sair.
+- `unload` -- o usuário quase saiu, mas ainda podemos iniciar algumas operações, como enviar estatísticas.
 
-Let's explore the details of these events.
+Vamos explorar os detalhes desses eventos.
 
 ## DOMContentLoaded
 
-The `DOMContentLoaded` event happens on the `document` object.
+O evento `DOMContentLoaded` acontece no objeto `document`.
 
-We must use `addEventListener` to catch it:
+Precisamos usar `addEventListener` para capturá-lo:
 
 ```js
 document.addEventListener("DOMContentLoaded", ready);
-// not "document.onDOMContentLoaded = ..."
+// não "document.onDOMContentLoaded = ..."
 ```
 
-For instance:
+Por exemplo:
 
 ```html run height=200 refresh
 <script>
   function ready() {
-    alert('DOM is ready');
+    alert('DOM está pronto');
 
-    // image is not yet loaded (unless it was cached), so the size is 0x0
+    // a imagem ainda não foi carregada (a menos que estivesse em cache), então o tamanho é 0x0
     alert(`Image size: ${img.offsetWidth}x${img.offsetHeight}`);
   }
 
@@ -45,79 +45,79 @@ For instance:
 <img id="img" src="https://en.js.cx/clipart/train.gif?speed=1&cache=0">
 ```
 
-In the example, the `DOMContentLoaded` handler runs when the document is loaded, so it can see all the elements, including `<img>` below.
+No exemplo, o manipulador de `DOMContentLoaded` roda quando o documento é carregado, então ele pode ver todos os elementos, incluindo o `<img>` abaixo.
 
-But it doesn't wait for the image to load. So `alert` shows zero sizes.
+Mas ele não espera a imagem carregar. Então o `alert` mostra tamanhos zerados.
 
-At first sight, the `DOMContentLoaded` event is very simple. The DOM tree is ready -- here's the event. There are few peculiarities though.
+À primeira vista, o evento `DOMContentLoaded` é bem simples. A árvore DOM está pronta -- aí está o evento. Porém, há algumas particularidades.
 
-### DOMContentLoaded and scripts
+### DOMContentLoaded e scripts
 
-When the browser processes an HTML-document and comes across a `<script>` tag, it needs to execute before continuing building the DOM. That's a precaution, as scripts may want to modify DOM, and even `document.write` into it, so `DOMContentLoaded` has to wait.
+Quando o navegador processa um documento HTML e encontra uma tag `<script>`, ele precisa executá-la antes de continuar construindo o DOM. Essa é uma precaução, já que scripts podem querer modificar o DOM, e até usar `document.write` nele, então `DOMContentLoaded` precisa esperar.
 
-So DOMContentLoaded definitely happens after such scripts:
+Então DOMContentLoaded definitivamente acontece depois desses scripts:
 
 ```html run
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    alert("DOM ready!");
+    alert("DOM pronto!");
   });
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.3.0/lodash.js"></script>
 
 <script>
-  alert("Library loaded, inline script executed");
+  alert("Biblioteca carregada, script inline executado");
 </script>
 ```
 
-In the example above, we first see "Library loaded...", and then "DOM ready!" (all scripts are executed).
+No exemplo acima, primeiro vemos "Biblioteca carregada...", e depois "DOM pronto!" (todos os scripts são executados).
 
-```warn header="Scripts that don't block DOMContentLoaded"
-There are two exceptions from this rule:
-1. Scripts with the `async` attribute, that we'll cover [a bit later](info:script-async-defer), don't block `DOMContentLoaded`.
-2. Scripts that are generated dynamically with `document.createElement('script')` and then added to the webpage also don't block this event.
+```warn header="Scripts que não bloqueiam DOMContentLoaded"
+Há duas exceções a essa regra:
+1. Scripts com o atributo `async`, que vamos abordar [um pouco mais adiante](info:script-async-defer), não bloqueiam `DOMContentLoaded`.
+2. Scripts que são gerados dinamicamente com `document.createElement('script')` e então adicionados à página também não bloqueiam esse evento.
 ```
 
-### DOMContentLoaded and styles
+### DOMContentLoaded e estilos
 
-External style sheets don't affect DOM, so `DOMContentLoaded` does not wait for them.
+Folhas de estilo externas não afetam o DOM, então `DOMContentLoaded` não espera por elas.
 
-But there's a pitfall. If we have a script after the style, then that script must wait until the stylesheet loads:
+Mas há uma pegadinha. Se temos um script depois do estilo, então esse script deve esperar até a folha de estilo carregar:
 
 ```html run
 <link type="text/css" rel="stylesheet" href="style.css">
 <script>
-  // the script doesn't execute until the stylesheet is loaded
+  // o script não executa até a folha de estilo carregar
   alert(getComputedStyle(document.body).marginTop);
 </script>
 ```
 
-The reason for this is that the script may want to get coordinates and other style-dependent properties of elements, like in the example above. Naturally, it has to wait for styles to load.
+A razão para isso é que o script pode querer obter coordenadas e outras propriedades de elementos que dependem do estilo, como no exemplo acima. Naturalmente, ele precisa esperar os estilos carregarem.
 
-As `DOMContentLoaded` waits for scripts, it now waits for styles before them as well.
+Como `DOMContentLoaded` espera pelos scripts, agora ele também espera pelos estilos antes deles.
 
-### Built-in browser autofill
+### Preenchimento automático embutido do navegador
 
-Firefox, Chrome and Opera autofill forms on `DOMContentLoaded`.
+Firefox, Chrome e Opera preenchem automaticamente formulários no `DOMContentLoaded`.
 
-For instance, if the page has a form with login and password, and the browser remembered the values, then on `DOMContentLoaded` it may try to autofill them (if approved by the user).
+Por exemplo, se a página tem um formulário com login e senha, e o navegador lembrou os valores, então no `DOMContentLoaded` ele pode tentar preenchê-los automaticamente (se aprovado pelo usuário).
 
-So if `DOMContentLoaded` is postponed by long-loading scripts, then autofill also awaits. You probably saw that on some sites (if you use browser autofill) -- the login/password fields don't get autofilled immediately, but there's a delay till the page fully loads. That's actually the delay until the `DOMContentLoaded` event.
+Então, se `DOMContentLoaded` é adiado por scripts que demoram para carregar, o preenchimento automático também espera. Você provavelmente já viu isso em alguns sites (se você usa o preenchimento automático do navegador) -- os campos de login/senha não são preenchidos automaticamente de imediato, mas há um atraso até a página carregar completamente. Isso é, na verdade, o atraso até o evento `DOMContentLoaded`.
 
 
 ## window.onload [#window-onload]
 
-The `load` event on the `window` object triggers when the whole page is loaded including styles, images and other resources. This event is available via the `onload` property.
+O evento `load` no objeto `window` dispara quando a página inteira é carregada, incluindo estilos, imagens e outros recursos. Esse evento está disponível através da propriedade `onload`.
 
-The example below correctly shows image sizes, because `window.onload` waits for all images:
+O exemplo abaixo mostra corretamente os tamanhos da imagem, porque `window.onload` espera por todas as imagens:
 
 ```html run height=200 refresh
 <script>
-  window.onload = function() { // can also use window.addEventListener('load', (event) => {
-    alert('Page loaded');
+  window.onload = function() { // também pode usar window.addEventListener('load', (event) => {
+    alert('Página carregada');
 
-    // image is loaded at this time
+    // a imagem está carregada neste momento
     alert(`Image size: ${img.offsetWidth}x${img.offsetHeight}`);
   };
 </script>
@@ -127,45 +127,45 @@ The example below correctly shows image sizes, because `window.onload` waits for
 
 ## window.onunload
 
-When a visitor leaves the page, the `unload` event triggers on `window`. We can do something there that doesn't involve a delay, like closing related popup windows.
+Quando um visitante sai da página, o evento `unload` dispara em `window`. Podemos fazer algo ali que não envolva atraso, como fechar janelas popup relacionadas.
 
-The notable exception is sending analytics.
+A exceção notável é enviar dados de analytics.
 
-Let's say we gather data about how the page is used: mouse clicks, scrolls, viewed page areas, and so on.
+Digamos que reunimos dados sobre como a página é usada: cliques do mouse, rolagens, áreas visualizadas da página, e assim por diante.
 
-Naturally, `unload` event is when the user leaves us, and we'd like to save the data on our server.
+Naturalmente, o evento `unload` é quando o usuário nos deixa, e gostaríamos de salvar os dados no nosso servidor.
 
-There exists a special `navigator.sendBeacon(url, data)` method for such needs, described in the specification <https://w3c.github.io/beacon/>.
+Existe um método especial `navigator.sendBeacon(url, data)` para essas necessidades, descrito na especificação <https://w3c.github.io/beacon/>.
 
-It sends the data in background. The transition to another page is not delayed: the browser leaves the page, but still performs `sendBeacon`.
+Ele envia os dados em segundo plano. A transição para outra página não é atrasada: o navegador deixa a página, mas ainda assim executa `sendBeacon`.
 
-Here's how to use it:
+Veja como usá-lo:
 ```js
-let analyticsData = { /* object with gathered data */ };
+let analyticsData = { /* objeto com dados reunidos */ };
 
 window.addEventListener("unload", function() {
   navigator.sendBeacon("/analytics", JSON.stringify(analyticsData));
 });
 ```
 
-- The request is sent as POST.
-- We can send not only a string, but also forms and other formats, as described in the chapter <info:fetch>, but usually it's a stringified object.
-- The data is limited by 64kb.
+- A requisição é enviada como POST.
+- Podemos enviar não só uma string, mas também formulários e outros formatos, como descrito no capítulo <info:fetch>, mas geralmente é um objeto convertido em string.
+- Os dados são limitados a 64kb.
 
-When the `sendBeacon` request is finished, the browser probably has already left the document, so there's no way to get server response (which is usually empty for analytics).
+Quando a requisição `sendBeacon` termina, o navegador provavelmente já deixou o documento, então não há como obter a resposta do servidor (que geralmente é vazia para analytics).
 
-There's also a `keepalive` flag for doing such "after-page-left" requests in  [fetch](info:fetch) method for generic network requests. You can find more information in the chapter <info:fetch-api>.
+Há também uma flag `keepalive` para fazer esse tipo de requisição "depois que a página foi deixada" no método [fetch](info:fetch) para requisições de rede genéricas. Você pode encontrar mais informações no capítulo <info:fetch-api>.
 
 
-If we want to cancel the transition to another page, we can't do it here. But we can use another event -- `onbeforeunload`.
+Se quisermos cancelar a transição para outra página, não podemos fazer isso aqui. Mas podemos usar outro evento -- `onbeforeunload`.
 
 ## window.onbeforeunload [#window.onbeforeunload]
 
-If a visitor initiated navigation away from the page or tries to close the window, the `beforeunload` handler asks for additional confirmation.
+Se um visitante iniciou a navegação para fora da página ou tenta fechar a janela, o manipulador `beforeunload` pede uma confirmação adicional.
 
-If we cancel the event, the browser may ask the visitor if they are sure.
+Se cancelarmos o evento, o navegador pode perguntar ao visitante se ele tem certeza.
 
-You can try it by running this code and then reloading the page:
+Você pode tentar isso rodando esse código e então recarregando a página:
 
 ```js run
 window.onbeforeunload = function() {
@@ -173,85 +173,85 @@ window.onbeforeunload = function() {
 };
 ```
 
-For historical reasons, returning a non-empty string also counts as canceling the event. Some time ago browsers used to show it as a message, but as the [modern specification](https://html.spec.whatwg.org/#unloading-documents) says, they shouldn't.
+Por razões históricas, retornar uma string não vazia também conta como cancelar o evento. Algum tempo atrás, os navegadores costumavam mostrá-la como uma mensagem, mas como a [especificação moderna](https://html.spec.whatwg.org/#unloading-documents) diz, eles não deveriam.
 
-Here's an example:
+Aqui está um exemplo:
 
 ```js run
 window.onbeforeunload = function() {
-  return "There are unsaved changes. Leave now?";
+  return "Há mudanças não salvas. Sair agora?";
 };
 ```
 
-The behavior was changed, because some webmasters abused this event handler by showing misleading and annoying messages. So right now old browsers still may show it as a message, but aside of that -- there's no way to customize the message shown to the user.
+O comportamento foi mudado, porque alguns webmasters abusavam desse manipulador de evento mostrando mensagens enganosas e irritantes. Então, hoje em dia, navegadores antigos ainda podem mostrá-la como uma mensagem, mas, além disso -- não há como personalizar a mensagem mostrada ao usuário.
 
-````warn header="The `event.preventDefault()` doesn't work from a `beforeunload` handler"
-That may sound weird, but most browsers ignore `event.preventDefault()`.
+````warn header="O `event.preventDefault()` não funciona num manipulador de `beforeunload`"
+Isso pode soar estranho, mas a maioria dos navegadores ignora `event.preventDefault()`.
 
-Which means, following code may not work:
+O que significa que o código a seguir pode não funcionar:
 ```js run
 window.addEventListener("beforeunload", (event) => {
-  // doesn't work, so this event handler doesn't do anything
+  // não funciona, então esse manipulador de evento não faz nada
 	event.preventDefault();
 });
 ```
 
-Instead, in such handlers one should set `event.returnValue` to a string to get the result similar to the code above:
+Em vez disso, nesses manipuladores devemos definir `event.returnValue` como uma string para obter um resultado similar ao código acima:
 ```js run
 window.addEventListener("beforeunload", (event) => {
-  // works, same as returning from window.onbeforeunload
-	event.returnValue = "There are unsaved changes. Leave now?";
+  // funciona, o mesmo que retornar de window.onbeforeunload
+	event.returnValue = "Há mudanças não salvas. Sair agora?";
 });
 ```
 ````
 
 ## readyState
 
-What happens if we set the `DOMContentLoaded` handler after the document is loaded?
+O que acontece se definirmos o manipulador de `DOMContentLoaded` depois que o documento foi carregado?
 
-Naturally, it never runs.
+Naturalmente, ele nunca roda.
 
-There are cases when we are not sure whether the document is ready or not. We'd like our function to execute when the DOM is loaded, be it now or later.
+Há casos em que não temos certeza se o documento está pronto ou não. Gostaríamos que nossa função executasse quando o DOM estivesse carregado, seja agora ou mais tarde.
 
-The `document.readyState` property tells us about the current loading state.
+A propriedade `document.readyState` nos informa sobre o estado atual de carregamento.
 
-There are 3 possible values:
+Há 3 valores possíveis:
 
-- `"loading"` -- the document is loading.
-- `"interactive"` -- the document was fully read.
-- `"complete"` -- the document was fully read and all resources (like images) are loaded too.
+- `"loading"` -- o documento está carregando.
+- `"interactive"` -- o documento foi totalmente lido.
+- `"complete"` -- o documento foi totalmente lido e todos os recursos (como imagens) também foram carregados.
 
-So we can check `document.readyState` and setup a handler or execute the code immediately if it's ready.
+Então podemos verificar `document.readyState` e configurar um manipulador ou executar o código imediatamente se já estiver pronto.
 
-Like this:
+Assim:
 
 ```js
 function work() { /*...*/ }
 
 if (document.readyState == 'loading') {
-  // still loading, wait for the event
+  // ainda carregando, espera pelo evento
   document.addEventListener('DOMContentLoaded', work);
 } else {
-  // DOM is ready!
+  // DOM está pronto!
   work();
 }
 ```
 
-There's also the `readystatechange` event that triggers when the state changes, so we can print all these states like this:
+Também há o evento `readystatechange`, que dispara quando o estado muda, então podemos imprimir todos esses estados assim:
 
 ```js run
-// current state
+// estado atual
 console.log(document.readyState);
 
-// print state changes
+// imprime mudanças de estado
 document.addEventListener('readystatechange', () => console.log(document.readyState));
 ```
 
-The `readystatechange` event is an alternative mechanics of tracking the document loading state, it appeared long ago. Nowadays, it is rarely used.
+O evento `readystatechange` é um mecanismo alternativo para rastrear o estado de carregamento do documento, apareceu muito tempo atrás. Hoje em dia, é raramente usado.
 
-Let's see the full events flow for the completeness.
+Vamos ver o fluxo completo de eventos para completude.
 
-Here's a document with `<iframe>`, `<img>` and handlers that log events:
+Aqui está um documento com `<iframe>`, `<img>` e manipuladores que registram eventos:
 
 ```html
 <script>
@@ -271,9 +271,9 @@ Here's a document with `<iframe>`, `<img>` and handlers that log events:
 </script>
 ```
 
-The working example is [in the sandbox](sandbox:readystate).
+O exemplo funcionando está [na sandbox](sandbox:readystate).
 
-The typical output:
+A saída típica:
 1. [1] initial readyState:loading
 2. [2] readyState:interactive
 3. [2] DOMContentLoaded
@@ -282,23 +282,23 @@ The typical output:
 6. [4] readyState:complete
 7. [4] window onload
 
-The numbers in square brackets denote the approximate time of when it happens. Events labeled with the same digit happen approximately at the same time (+- a few ms).
+Os números entre colchetes denotam o tempo aproximado de quando aquilo acontece. Eventos rotulados com o mesmo dígito acontecem aproximadamente ao mesmo tempo (+- alguns ms).
 
-- `document.readyState` becomes `interactive` right before `DOMContentLoaded`. These two things actually mean the same.
-- `document.readyState` becomes `complete` when all resources (`iframe` and `img`) are loaded. Here we can see that it happens in about the same time as `img.onload` (`img` is the last resource) and `window.onload`. Switching to `complete` state means the same as `window.onload`. The difference is that `window.onload` always works after all other `load` handlers.
+- `document.readyState` se torna `interactive` logo antes de `DOMContentLoaded`. Essas duas coisas na verdade significam o mesmo.
+- `document.readyState` se torna `complete` quando todos os recursos (`iframe` e `img`) são carregados. Aqui podemos ver que isso acontece em torno do mesmo tempo que `img.onload` (`img` é o último recurso) e `window.onload`. Mudar para o estado `complete` significa o mesmo que `window.onload`. A diferença é que `window.onload` sempre funciona depois de todos os outros manipuladores de `load`.
 
 
-## Summary
+## Resumo
 
-Page load events:
+Eventos de carregamento de página:
 
-- The `DOMContentLoaded` event triggers on `document` when the DOM is ready. We can apply JavaScript to elements at this stage.
-  - Script such as `<script>...</script>` or `<script src="..."></script>` block DOMContentLoaded, the browser waits for them to execute.
-  - Images and other resources may also still continue loading.
-- The `load` event on `window` triggers when the page and all resources are loaded. We rarely use it, because there's usually no need to wait for so long.
-- The `beforeunload` event on `window` triggers when the user wants to leave the page. If we cancel the event, browser asks whether the user really wants to leave (e.g we have unsaved changes).
-- The `unload` event on `window` triggers when the user is finally leaving, in the handler we can only do simple things that do not involve delays or asking a user. Because of that limitation, it's rarely used. We can send out a network request with `navigator.sendBeacon`.
-- `document.readyState` is the current state of the document, changes can be tracked in the `readystatechange` event:
-  - `loading` -- the document is loading.
-  - `interactive` -- the document is parsed, happens at about the same time as `DOMContentLoaded`, but before it.
-  - `complete` -- the document and resources are loaded, happens at about the same time as `window.onload`, but before it.
+- O evento `DOMContentLoaded` dispara em `document` quando o DOM está pronto. Podemos aplicar JavaScript a elementos nesse estágio.
+  - Scripts como `<script>...</script>` ou `<script src="..."></script>` bloqueiam DOMContentLoaded, o navegador espera eles executarem.
+  - Imagens e outros recursos ainda podem continuar carregando.
+- O evento `load` em `window` dispara quando a página e todos os recursos são carregados. Raramente o usamos, porque geralmente não há necessidade de esperar tanto tempo.
+- O evento `beforeunload` em `window` dispara quando o usuário quer sair da página. Se cancelarmos o evento, o navegador pergunta se o usuário realmente quer sair (por exemplo, se temos mudanças não salvas).
+- O evento `unload` em `window` dispara quando o usuário está finalmente saindo, no manipulador só podemos fazer coisas simples que não envolvam atrasos ou perguntas ao usuário. Por causa dessa limitação, é raramente usado. Podemos enviar uma requisição de rede com `navigator.sendBeacon`.
+- `document.readyState` é o estado atual do documento, mudanças podem ser rastreadas no evento `readystatechange`:
+  - `loading` -- o documento está carregando.
+  - `interactive` -- o documento foi analisado, acontece aproximadamente ao mesmo tempo que `DOMContentLoaded`, mas antes dele.
+  - `complete` -- o documento e os recursos foram carregados, acontece aproximadamente ao mesmo tempo que `window.onload`, mas antes dele.
