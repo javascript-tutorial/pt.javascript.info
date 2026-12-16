@@ -1,5 +1,5 @@
 
-The solution is `pattern:<[^<>]+>`.
+A solução é `pattern:<[^<>]+>`.
 
 ```js run
 let regexp = /<[^<>]+>/g;

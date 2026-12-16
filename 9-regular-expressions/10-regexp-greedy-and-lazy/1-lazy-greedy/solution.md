@@ -1,6 +1,6 @@
 
-The result is: `match:123 4`.
+O resultado é: `match:123 4`.
 
-First the lazy `pattern:\d+?` tries to take as little digits as it can, but it has to reach the space, so it takes  `match:123`.
+Primeiro, o lazy `pattern:\d+?` tenta pegar o mínimo de dígitos que puder, mas precisa alcançar o espaço, então pega `match:123`.
 
-Then the second `\d+?` takes only one digit, because that's enough.
+Então o segundo `\d+?` pega só um dígito, porque isso já é suficiente.

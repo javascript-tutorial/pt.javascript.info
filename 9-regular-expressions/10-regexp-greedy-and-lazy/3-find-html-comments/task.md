@@ -1,9 +1,9 @@
-# Find HTML comments
+# Encontre comentários HTML
 
-Find all HTML comments in the text:
+Encontre todos os comentários HTML no texto:
 
 ```js
-let regexp = /your regexp/g;
+let regexp = /sua regexp/g;
 
 let str = `... <!-- My -- comment
  test --> ..  <!----> .. 

@@ -1,8 +1,8 @@
-We need to find the beginning of the comment `match:<!--`, then everything till the end of `match:-->`.
+Precisamos encontrar o início do comentário `match:<!--`, depois tudo até o fim de `match:-->`.
 
-An acceptable variant is `pattern:<!--.*?-->` -- the lazy quantifier makes the dot stop right before `match:-->`. We also need to add flag `pattern:s` for the dot to include newlines.
+Uma variante aceitável é `pattern:<!--.*?-->` -- o quantificador lazy faz o ponto parar logo antes de `match:-->`. Também precisamos adicionar a flag `pattern:s` para o ponto incluir quebras de linha.
 
-Otherwise multiline comments won't be found:
+Caso contrário, comentários de múltiplas linhas não serão encontrados:
 
 ```js run
 let regexp = /<!--.*?-->/gs;
