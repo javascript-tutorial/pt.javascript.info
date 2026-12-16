@@ -2,20 +2,20 @@ importance: 5
 
 ---
 
-# Deposit calculator
+# Calculadora de depósito
 
-Create an interface that allows to enter a sum of bank deposit and percentage, then calculates how much it will be after given periods of time.
+Crie uma interface que permita inserir um valor de depósito bancário e a porcentagem, e então calcule quanto isso será depois de determinados períodos de tempo.
 
-Here's the demo:
+Aqui está a demo:
 
 [iframe src="solution" height="350" border="1"]
 
-Any input change should be processed immediately.
+Qualquer mudança no input deve ser processada imediatamente.
 
-The formula is:
+A fórmula é:
 ```js
-// initial: the initial money sum
-// interest: e.g. 0.05 means 5% per year
-// years: how many years to wait
+// initial: o valor inicial de dinheiro
+// interest: por exemplo, 0.05 significa 5% ao ano
+// years: quantos anos esperar
 let result = Math.round(initial * (1 + interest) ** years);
 ```

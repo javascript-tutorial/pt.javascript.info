@@ -1,39 +1,39 @@
-# Events: change, input, cut, copy, paste
+# Eventos: change, input, cut, copy, paste
 
-Let's cover various events that accompany data updates.
+Vamos abordar vários eventos que acompanham a atualização de dados.
 
-## Event: change
+## Evento: change
 
-The `change` event triggers when the element has finished changing.
+O evento `change` dispara quando o elemento termina de mudar.
 
-For text inputs that means that the event occurs when it loses focus.
+Para inputs de texto, isso significa que o evento ocorre quando ele perde o foco.
 
-For instance, while we are typing in the text field below -- there's no event. But when we move the focus somewhere else, for instance, click on a button -- there will be a `change` event:
+Por exemplo, enquanto estamos digitando no campo de texto abaixo -- não há evento. Mas quando movemos o foco para outro lugar, por exemplo, clicando num botão -- haverá um evento `change`:
 
 ```html autorun height=40 run
 <input type="text" onchange="alert(this.value)">
 <input type="button" value="Button">
 ```
 
-For other elements: `select`, `input type=checkbox/radio` it triggers right after the selection changes:
+Para outros elementos: `select`, `input type=checkbox/radio`, ele dispara logo depois que a seleção muda:
 
 ```html autorun height=40 run
 <select onchange="alert(this.value)">
-  <option value="">Select something</option>
-  <option value="1">Option 1</option>
-  <option value="2">Option 2</option>
-  <option value="3">Option 3</option>
+  <option value="">Selecione algo</option>
+  <option value="1">Opção 1</option>
+  <option value="2">Opção 2</option>
+  <option value="3">Opção 3</option>
 </select>
 ```
 
 
-## Event: input
+## Evento: input
 
-The `input` event triggers every time after a value is modified by the user.
+O evento `input` dispara toda vez depois que um valor é modificado pelo usuário.
 
-Unlike keyboard events, it triggers on any value change, even those that does not involve keyboard actions: pasting with a mouse or using speech recognition to dictate the text.
+Diferente dos eventos de teclado, ele dispara em qualquer mudança de valor, mesmo aquelas que não envolvem ações do teclado: colar com o mouse ou usar reconhecimento de voz para ditar o texto.
 
-For instance:
+Por exemplo:
 
 ```html autorun height=40 run
 <input type="text" id="input"> oninput: <span id="result"></span>
@@ -44,25 +44,25 @@ For instance:
 </script>
 ```
 
-If we want to handle every modification of an `<input>` then this event is the best choice.
+Se quisermos tratar toda modificação de um `<input>`, então esse evento é a melhor escolha.
 
-On the other hand, `input` event doesn't trigger on keyboard input and other actions that do not involve value change, e.g. pressing arrow keys `key:⇦` `key:⇨` while in the input.
+Por outro lado, o evento `input` não dispara em entradas de teclado e outras ações que não envolvem mudança de valor, por exemplo pressionar as setas `key:⇦` `key:⇨` enquanto está no input.
 
-```smart header="Can't prevent anything in `oninput`"
-The `input` event occurs after the value is modified.
+```smart header="Não é possível prevenir nada em `oninput`"
+O evento `input` ocorre depois que o valor é modificado.
 
-So we can't use `event.preventDefault()` there -- it's just too late, there would be no effect.
+Então não podemos usar `event.preventDefault()` ali -- já é tarde demais, não teria efeito nenhum.
 ```
 
-## Events: cut, copy, paste
+## Eventos: cut, copy, paste
 
-These events occur on cutting/copying/pasting a value.
+Esses eventos ocorrem ao cortar/copiar/colar um valor.
 
-They belong to [ClipboardEvent](https://www.w3.org/TR/clipboard-apis/#clipboard-event-interfaces) class and provide access to the data that is cut/copied/pasted.
+Eles pertencem à classe [ClipboardEvent](https://www.w3.org/TR/clipboard-apis/#clipboard-event-interfaces) e fornecem acesso aos dados que são cortados/copiados/colados.
 
-We also can use `event.preventDefault()` to abort the action, then nothing gets copied/pasted.
+Também podemos usar `event.preventDefault()` para abortar a ação, então nada é copiado/colado.
 
-For instance, the code below prevents all `cut/copy/paste` events and shows the text we're trying to cut/copy/paste:
+Por exemplo, o código abaixo previne todos os eventos `cut/copy/paste` e mostra o texto que estamos tentando cortar/copiar/colar:
 
 ```html autorun height=40 run
 <input type="text" id="input">
@@ -79,36 +79,36 @@ For instance, the code below prevents all `cut/copy/paste` events and shows the 
 </script>
 ```
 
-Please note: inside `cut` and `copy` event handlers a call to  `event.clipboardData.getData(...)` returns an empty string. That's because technically the data isn't in the clipboard yet. If we use `event.preventDefault()` it won't be copied at all.
+Observe: dentro dos manipuladores de evento `cut` e `copy`, uma chamada a `event.clipboardData.getData(...)` retorna uma string vazia. Isso acontece porque, tecnicamente, os dados ainda não estão na área de transferência. Se usarmos `event.preventDefault()`, nada será copiado de forma alguma.
 
-So the example above uses `document.getSelection()` to get the selected text. You can find more details about document selection in the article <info:selection-range>.
+Então o exemplo acima usa `document.getSelection()` para obter o texto selecionado. Você pode encontrar mais detalhes sobre a seleção de documento no artigo <info:selection-range>.
 
-It's possible to copy/paste not just text, but everything. For instance, we can copy a file in the OS file manager, and paste it.
+É possível copiar/colar não só texto, mas qualquer coisa. Por exemplo, podemos copiar um arquivo no gerenciador de arquivos do sistema operacional, e colá-lo.
 
-That's because `clipboardData` implements `DataTransfer` interface, commonly used for drag'n'drop and copy/pasting. It's a bit beyond our scope now, but you can find its methods in the [DataTransfer specification](https://html.spec.whatwg.org/multipage/dnd.html#the-datatransfer-interface).
+Isso acontece porque `clipboardData` implementa a interface `DataTransfer`, comumente usada para drag'n'drop e copiar/colar. Está um pouco além do nosso escopo agora, mas você pode encontrar seus métodos na [especificação do DataTransfer](https://html.spec.whatwg.org/multipage/dnd.html#the-datatransfer-interface).
 
-Also, there's an additional asynchronous API of accessing the clipboard: `navigator.clipboard`. More about it in the specification [Clipboard API and events](https://www.w3.org/TR/clipboard-apis/), [not supported by Firefox](https://caniuse.com/async-clipboard).
+Além disso, há uma API assíncrona adicional para acessar a área de transferência: `navigator.clipboard`. Mais sobre ela na especificação [Clipboard API and events](https://www.w3.org/TR/clipboard-apis/), [não suportada pelo Firefox](https://caniuse.com/async-clipboard).
 
-### Safety restrictions
+### Restrições de segurança
 
-The clipboard is a "global" OS-level thing. A user may switch between various applications, copy/paste different things, and a browser page shouldn't see all that.
+A área de transferência é algo "global", em nível de sistema operacional. Um usuário pode alternar entre várias aplicações, copiar/colar coisas diferentes, e uma página do navegador não deveria ver tudo isso.
 
-So most browsers allow seamless read/write access to the clipboard only in the scope of certain user actions, such as copying/pasting etc.
+Então a maioria dos navegadores permite acesso de leitura/escrita contínuo à área de transferência apenas no escopo de certas ações do usuário, como copiar/colar, etc.
 
-It's forbidden to generate "custom" clipboard events with `dispatchEvent` in all browsers except Firefox. And even if we manage to dispatch such event, the specification clearly states that such "synthetic" events must not provide access to the clipboard.
+É proibido gerar eventos de área de transferência "personalizados" com `dispatchEvent` em todos os navegadores, exceto Firefox. E mesmo que consigamos disparar tal evento, a especificação declara claramente que esses eventos "sintéticos" não devem fornecer acesso à área de transferência.
 
-Even if someone decides to save `event.clipboardData` in an event handler, and then access it later -- it won't work.
+Mesmo que alguém decida salvar `event.clipboardData` num manipulador de evento, e depois acessá-lo mais tarde -- não vai funcionar.
 
-To reiterate, [event.clipboardData](https://www.w3.org/TR/clipboard-apis/#clipboardevent-clipboarddata) works solely in the context of user-initiated event handlers.
+Reiterando, [event.clipboardData](https://www.w3.org/TR/clipboard-apis/#clipboardevent-clipboarddata) funciona apenas no contexto de manipuladores de evento iniciados pelo usuário.
 
-On the other hand, [navigator.clipboard](https://www.w3.org/TR/clipboard-apis/#h-navigator-clipboard) is the more recent API, meant for use in any context. It asks for user permission, if needed.
+Por outro lado, [navigator.clipboard](https://www.w3.org/TR/clipboard-apis/#h-navigator-clipboard) é a API mais recente, pensada para uso em qualquer contexto. Ela pede permissão ao usuário, se necessário.
 
-## Summary
+## Resumo
 
-Data change events:
+Eventos de mudança de dados:
 
-| Event | Description | Specials |
+| Evento | Descrição | Particularidades |
 |---------|----------|-------------|
-| `change`| A value was changed. | For text inputs triggers on focus loss. |
-| `input` | For text inputs on every change. | Triggers immediately unlike `change`. |
-| `cut/copy/paste` | Cut/copy/paste actions. | The action can be prevented. The `event.clipboardData` property gives access to the clipboard. All browsers except Firefox also support `navigator.clipboard`. |
+| `change`| Um valor foi alterado. | Para inputs de texto, dispara na perda de foco. |
+| `input` | Para inputs de texto, a cada mudança. | Dispara imediatamente, diferente de `change`. |
+| `cut/copy/paste` | Ações de cortar/copiar/colar. | A ação pode ser prevenida. A propriedade `event.clipboardData` dá acesso à área de transferência. Todos os navegadores, exceto Firefox, também suportam `navigator.clipboard`. |
