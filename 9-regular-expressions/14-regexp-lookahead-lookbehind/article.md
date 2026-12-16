@@ -1,16 +1,16 @@
-# Lookahead and lookbehind
+# Lookahead e lookbehind
 
-Sometimes we need to find only those matches for a pattern that are followed or preceded by another pattern.
+Às vezes precisamos encontrar apenas as correspondências de um padrão que são seguidas ou precedidas por outro padrão.
 
-There's a special syntax for that, called "lookahead" and "lookbehind", together referred to as "lookaround".
+Há uma sintaxe especial para isso, chamada "lookahead" e "lookbehind", chamadas juntas de "lookaround".
 
-For the start, let's find the price from the string like `subject:1 turkey costs 30€`. That is: a number, followed by `subject:€` sign.
+Para começar, vamos encontrar o preço na string `subject:1 turkey costs 30€`. Ou seja: um número, seguido pelo sinal `subject:€`.
 
 ## Lookahead
 
-The syntax is: `pattern:X(?=Y)`, it means "look for `pattern:X`, but match only if followed by `pattern:Y`". There may be any pattern instead of `pattern:X` and `pattern:Y`.
+A sintaxe é: `pattern:X(?=Y)`, significa "procure por `pattern:X`, mas corresponda apenas se seguido por `pattern:Y`". Pode haver qualquer padrão no lugar de `pattern:X` e `pattern:Y`.
 
-For an integer number followed by `subject:€`, the regexp will be `pattern:\d+(?=€)`:
+Para um número inteiro seguido por `subject:€`, a regexp será `pattern:\d+(?=€)`:
 
 ```js run
 let str = "1 turkey costs 30€";
@@ -18,22 +18,22 @@ let str = "1 turkey costs 30€";
 alert( str.match(/\d+(?=€)/) ); // 30, the number 1 is ignored, as it's not followed by €
 ```
 
-Please note: the lookahead is merely a test, the contents of the parentheses `pattern:(?=...)` is not included in the result `match:30`.
+Observe: o lookahead é apenas um teste, o conteúdo dos parênteses `pattern:(?=...)` não é incluído no resultado `match:30`.
 
-When we look for `pattern:X(?=Y)`, the regular expression engine finds `pattern:X` and then checks if there's `pattern:Y` immediately after it. If it's not so, then the potential match is skipped, and the search continues.
+Quando procuramos por `pattern:X(?=Y)`, o motor de expressão regular encontra `pattern:X` e então verifica se há `pattern:Y` imediatamente depois. Se não houver, a correspondência em potencial é ignorada, e a busca continua.
 
-More complex tests are possible, e.g. `pattern:X(?=Y)(?=Z)` means:
+Testes mais complexos são possíveis, por exemplo `pattern:X(?=Y)(?=Z)` significa:
 
-1. Find `pattern:X`.
-2. Check if `pattern:Y` is immediately after `pattern:X` (skip if isn't).
-3. Check if `pattern:Z` is also immediately after `pattern:X` (skip if isn't).
-4. If both tests passed, then the `pattern:X` is a match, otherwise continue searching.
+1. Encontre `pattern:X`.
+2. Verifique se `pattern:Y` está imediatamente depois de `pattern:X` (ignore se não estiver).
+3. Verifique se `pattern:Z` também está imediatamente depois de `pattern:X` (ignore se não estiver).
+4. Se ambos os testes passarem, então `pattern:X` é uma correspondência, caso contrário continue a busca.
 
-In other words, such pattern means that we're looking for `pattern:X` followed by `pattern:Y` and `pattern:Z` at the same time.
+Em outras palavras, esse padrão significa que estamos procurando por `pattern:X` seguido por `pattern:Y` e `pattern:Z` ao mesmo tempo.
 
-That's only possible if patterns `pattern:Y` and `pattern:Z` aren't mutually exclusive.
+Isso só é possível se os padrões `pattern:Y` e `pattern:Z` não forem mutuamente exclusivos.
 
-For example, `pattern:\d+(?=\s)(?=.*30)` looks for `pattern:\d+` that is followed by a space `pattern:(?=\s)`, and there's `30` somewhere after it `pattern:(?=.*30)`:
+Por exemplo, `pattern:\d+(?=\s)(?=.*30)` procura por `pattern:\d+` que é seguido por um espaço `pattern:(?=\s)`, e há `30` em algum lugar depois disso `pattern:(?=.*30)`:
 
 ```js run
 let str = "1 turkey costs 30€";
@@ -41,71 +41,71 @@ let str = "1 turkey costs 30€";
 alert( str.match(/\d+(?=\s)(?=.*30)/) ); // 1
 ```
 
-In our string that exactly matches the number `1`.
+Na nossa string isso corresponde exatamente ao número `1`.
 
-## Negative lookahead
+## Lookahead negativo
 
-Let's say that we want a quantity instead, not a price from the same string. That's a number `pattern:\d+`, NOT followed by `subject:€`.
+Digamos que queremos uma quantidade, em vez de um preço, da mesma string. Isso é um número `pattern:\d+`, NÃO seguido por `subject:€`.
 
-For that, a negative lookahead can be applied.
+Para isso, um lookahead negativo pode ser aplicado.
 
-The syntax is: `pattern:X(?!Y)`, it means "search `pattern:X`, but only if not followed by `pattern:Y`".
+A sintaxe é: `pattern:X(?!Y)`, significa "procure `pattern:X`, mas apenas se não for seguido por `pattern:Y`".
 
 ```js run
 let str = "2 turkeys cost 60€";
 
-alert( str.match(/\d+\b(?!€)/g) ); // 2 (the price is not matched)
+alert( str.match(/\d+\b(?!€)/g) ); // 2 (o preço não é correspondido)
 ```
 
 ## Lookbehind
 
-```warn header="Lookbehind browser compatibility"
-Please Note: Lookbehind is not supported in non-V8 browsers, such as Safari, Internet Explorer.
+```warn header="Compatibilidade de navegador do lookbehind"
+Observe: Lookbehind não é suportado em navegadores que não usam o V8, como Safari e Internet Explorer.
 ```
 
-Lookahead allows to add a condition for "what follows".
+Lookahead permite adicionar uma condição para "o que segue".
 
-Lookbehind is similar, but it looks behind. That is, it allows to match a pattern only if there's something before it.
+Lookbehind é similar, mas olha para trás. Ou seja, permite corresponder a um padrão apenas se há algo antes dele.
 
-The syntax is:
-- Positive lookbehind: `pattern:(?<=Y)X`, matches `pattern:X`, but only if there's  `pattern:Y` before it.
-- Negative lookbehind: `pattern:(?<!Y)X`, matches `pattern:X`, but only if there's no `pattern:Y` before it.
+A sintaxe é:
+- Lookbehind positivo: `pattern:(?<=Y)X`, corresponde a `pattern:X`, mas apenas se houver `pattern:Y` antes dele.
+- Lookbehind negativo: `pattern:(?<!Y)X`, corresponde a `pattern:X`, mas apenas se não houver `pattern:Y` antes dele.
 
-For example, let's change the price to US dollars. The dollar sign is usually before the number, so to look for `$30` we'll use `pattern:(?<=\$)\d+` -- an amount preceded by `subject:$`:
+Por exemplo, vamos mudar o preço para dólares americanos. O sinal de dólar geralmente vem antes do número, então para procurar `$30` vamos usar `pattern:(?<=\$)\d+` -- um valor precedido por `subject:$`:
 
 ```js run
 let str = "1 turkey costs $30";
 
-// the dollar sign is escaped \$
-alert( str.match(/(?<=\$)\d+/) ); // 30 (skipped the sole number)
+// o sinal de dólar é escapado \$
+alert( str.match(/(?<=\$)\d+/) ); // 30 (ignorou o número isolado)
 ```
 
-And, if we need the quantity -- a number, not preceded by `subject:$`, then we can use a negative lookbehind `pattern:(?<!\$)\d+`:
+E, se precisarmos da quantidade -- um número, não precedido por `subject:$`, então podemos usar um lookbehind negativo `pattern:(?<!\$)\d+`:
 
 ```js run
 let str = "2 turkeys cost $60";
 
-alert( str.match(/(?<!\$)\b\d+/g) ); // 2 (the price is not matched)
+alert( str.match(/(?<!\$)\b\d+/g) ); // 2 (o preço não é correspondido)
 ```
 
-## Capturing groups
+## Grupos de captura
 
-Generally, the contents inside lookaround parentheses does not become a part of the result.
+Geralmente, o conteúdo dentro dos parênteses de lookaround não se torna parte do resultado.
 
-E.g. in the pattern `pattern:\d+(?=€)`, the `pattern:€` sign doesn't get captured as a part of the match. That's natural: we look for a number `pattern:\d+`, while `pattern:(?=€)` is just a test that it should be followed by `subject:€`.
+Por exemplo, no padrão `pattern:\d+(?=€)`, o sinal `pattern:€` não é capturado como parte da correspondência. Isso é natural: procuramos por um número `pattern:\d+`, enquanto `pattern:(?=€)` é apenas um teste de que ele deve ser seguido por `subject:€`.
 
-But in some situations we might want to capture the lookaround expression as well, or a part of it. That's possible. Just wrap that part into additional parentheses.
+Mas em algumas situações, podemos querer capturar a expressão de lookaround também, ou parte dela. Isso é possível. Basta envolver essa parte em parênteses adicionais.
 
-In the example below the currency sign `pattern:(€|kr)` is captured, along with the amount:
+No exemplo abaixo, o sinal da moeda `pattern:(€|kr)` é capturado, junto com o valor:
 
 ```js run
 let str = "1 turkey costs 30€";
-let regexp = /\d+(?=(€|kr))/; // extra parentheses around €|kr
+let regexp = /\d+(?=(€|kr))/; // parênteses extras ao redor de €|kr
 
 alert( str.match(regexp) ); // 30, €
 ```
 
-And here's the same for lookbehind:
+E aqui está o mesmo para lookbehind:
 
 ```js run
 let str = "1 turkey costs $30";
@@ -114,21 +114,21 @@ let regexp = /(?<=(\$|£))\d+/;
 alert( str.match(regexp) ); // 30, $
 ```
 
-## Summary
+## Resumo
 
-Lookahead and lookbehind (commonly referred to as "lookaround") are useful when we'd like to match something depending on the context before/after it.
+Lookahead e lookbehind (comumente chamados de "lookaround") são úteis quando queremos corresponder a algo dependendo do contexto antes/depois dele.
 
-For simple regexps we can do the similar thing manually. That is: match everything, in any context, and then filter by context in the loop.
+Para regexps simples, podemos fazer algo parecido manualmente. Ou seja: corresponder a tudo, em qualquer contexto, e então filtrar pelo contexto no laço.
 
-Remember, `str.match` (without flag `pattern:g`) and `str.matchAll` (always) return matches as arrays with `index` property, so we know where exactly in the text it is, and can check the context.
+Lembre-se, `str.match` (sem a flag `pattern:g`) e `str.matchAll` (sempre) retornam correspondências como arrays com a propriedade `index`, então sabemos exatamente onde no texto isso está, e podemos verificar o contexto.
 
-But generally lookaround is more convenient.
+Mas geralmente o lookaround é mais conveniente.
 
-Lookaround types:
+Tipos de lookaround:
 
-| Pattern            | type             | matches |
+| Padrão            | tipo             | corresponde a |
 |--------------------|------------------|---------|
-| `X(?=Y)`   | Positive lookahead | `pattern:X` if followed by `pattern:Y` |
-| `X(?!Y)`   | Negative lookahead | `pattern:X` if not followed by `pattern:Y` |
-| `(?<=Y)X` |  Positive lookbehind | `pattern:X` if after `pattern:Y` |
-| `(?<!Y)X` | Negative lookbehind | `pattern:X` if not after `pattern:Y` |
+| `X(?=Y)`   | Lookahead positivo | `pattern:X` se seguido por `pattern:Y` |
+| `X(?!Y)`   | Lookahead negativo | `pattern:X` se não seguido por `pattern:Y` |
+| `(?<=Y)X` |  Lookbehind positivo | `pattern:X` se depois de `pattern:Y` |
+| `(?<!Y)X` | Lookbehind negativo | `pattern:X` se não depois de `pattern:Y` |

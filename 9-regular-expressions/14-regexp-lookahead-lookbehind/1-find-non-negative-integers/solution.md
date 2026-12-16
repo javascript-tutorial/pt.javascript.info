@@ -1,9 +1,9 @@
 
-The regexp for an integer number is `pattern:\d+`.
+A regexp para um número inteiro é `pattern:\d+`.
 
-We can exclude negatives by prepending it with the negative lookbehind: `pattern:(?<!-)\d+`.
+Podemos excluir os negativos colocando antes um lookbehind negativo: `pattern:(?<!-)\d+`.
 
-Although, if we try it now, we may notice one more "extra" result:
+Porém, se tentarmos isso agora, podemos notar mais um resultado "extra":
 
 ```js run
 let regexp = /(?<!-)\d+/g;
@@ -13,11 +13,11 @@ let str = "0 12 -5 123 -18";
 console.log( str.match(regexp) ); // 0, 12, 123, *!*8*/!*
 ```
 
-As you can see, it matches `match:8`, from `subject:-18`. To exclude it, we need to ensure that the regexp starts matching a number not from the middle of another (non-matching) number.
+Como você pode ver, ele corresponde a `match:8`, de `subject:-18`. Para excluí-lo, precisamos garantir que a regexp comece a corresponder a um número não a partir do meio de outro número (que não deveria corresponder).
 
-We can do it by specifying another negative lookbehind: `pattern:(?<!-)(?<!\d)\d+`. Now `pattern:(?<!\d)` ensures that a match does not start after another digit, just what we need.
+Podemos fazer isso especificando outro lookbehind negativo: `pattern:(?<!-)(?<!\d)\d+`. Agora `pattern:(?<!\d)` garante que uma correspondência não comece depois de outro dígito, exatamente o que precisamos.
 
-We can also join them into a single lookbehind here:
+Também podemos juntá-los num único lookbehind aqui:
 
 ```js run
 let regexp = /(?<![-\d])\d+/g;

@@ -1,8 +1,8 @@
-In order to insert after the `<body>` tag, we must first find it. We can use the regular expression pattern `pattern:<body.*?>` for that.
+Para inserir depois da tag `<body>`, precisamos primeiro encontrá-la. Podemos usar o padrão de expressão regular `pattern:<body.*?>` para isso.
 
-In this task, we don't need to modify the `<body>` tag. We only need to add the text after it.
+Nesta tarefa, não precisamos modificar a tag `<body>`. Só precisamos adicionar o texto depois dela.
 
-Here's how we can do it:
+Veja como podemos fazer isso:
 
 ```js run
 let str = '...<body style="...">...';
@@ -11,9 +11,9 @@ str = str.replace(/<body.*?>/, '$&<h1>Hello</h1>');
 alert(str); // ...<body style="..."><h1>Hello</h1>...
 ```
 
-In the replacement string `$&` means the match itself, that is, the part of the source text that corresponds to `pattern:<body.*?>`. It gets replaced by itself plus `<h1>Hello</h1>`.
+Na string de substituição, `$&` significa a própria correspondência, isto é, a parte do texto de origem que corresponde a `pattern:<body.*?>`. Ela é substituída por ela mesma mais `<h1>Hello</h1>`.
 
-An alternative is to use lookbehind:
+Uma alternativa é usar lookbehind:
 
 ```js run
 let str = '...<body style="...">...';
@@ -22,15 +22,15 @@ str = str.replace(/(?<=<body.*?>)/, `<h1>Hello</h1>`);
 alert(str); // ...<body style="..."><h1>Hello</h1>...
 ```
 
-As you can see, there's only lookbehind part in this regexp.
+Como você pode ver, há apenas a parte de lookbehind nessa regexp.
 
-It works like this:
-- At every position in the text.
-- Check if it's preceded by `pattern:<body.*?>`.
-- If it's so, then we have the match.
+Funciona assim:
+- Em cada posição no texto.
+- Verifica se é precedida por `pattern:<body.*?>`.
+- Se for, então temos a correspondência.
 
-The tag `pattern:<body.*?>` won't be returned. The result of this regexp is literally an empty string, but it matches only at positions preceded by `pattern:<body.*?>`.
+A tag `pattern:<body.*?>` não será retornada. O resultado dessa regexp é literalmente uma string vazia, mas ela corresponde apenas em posições precedidas por `pattern:<body.*?>`.
 
-So it replaces the "empty line", preceded by `pattern:<body.*?>`, with `<h1>Hello</h1>`. That's the insertion after `<body>`.
+Então ela substitui a "linha vazia", precedida por `pattern:<body.*?>`, por `<h1>Hello</h1>`. Essa é a inserção depois de `<body>`.
 
-P.S. Regexp flags, such as `pattern:s` and `pattern:i` can also be useful: `pattern:/<body.*?>/si`. The `pattern:s` flag makes the dot `pattern:.` match a newline character, and `pattern:i` flag makes `pattern:<body>` also match `match:<BODY>` case-insensitively.
+P.S. Flags de regexp, como `pattern:s` e `pattern:i`, também podem ser úteis: `pattern:/<body.*?>/si`. A flag `pattern:s` faz o ponto `pattern:.` corresponder a um caractere de quebra de linha, e a flag `pattern:i` faz `pattern:<body>` corresponder também a `match:<BODY>`, sem diferenciar maiúsculas de minúsculas.

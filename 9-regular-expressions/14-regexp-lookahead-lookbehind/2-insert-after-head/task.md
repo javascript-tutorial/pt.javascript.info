@@ -1,13 +1,13 @@
-# Insert After Head
+# Insira Depois do Head
 
-We have a string with an HTML Document.
+Temos uma string com um Documento HTML.
 
-Write a regular expression that inserts `<h1>Hello</h1>` immediately after `<body>` tag. The tag may have attributes.
+Escreva uma expressão regular que insere `<h1>Hello</h1>` imediatamente depois da tag `<body>`. A tag pode ter atributos.
 
-For instance:
+Por exemplo:
 
 ```js
-let regexp = /your regular expression/;
+let regexp = /sua expressão regular/;
 
 let str = `
 <html>
@@ -20,7 +20,7 @@ let str = `
 str = str.replace(regexp, `<h1>Hello</h1>`);
 ```
 
-After that the value of `str` should be:
+Depois disso, o valor de `str` deve ser:
 
 ```html
 <html>
