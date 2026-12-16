@@ -2,35 +2,35 @@ importance: 4
 
 ---
 
-# Load images with a callback
+# Carregar imagens com um callback
 
-Normally, images are loaded when they are created. So when we add `<img>` to the page, the user does not see the picture immediately. The browser needs to load it first.
+Normalmente, as imagens são carregadas quando são criadas. Então, quando adicionamos um `<img>` à página, o usuário não vê a imagem imediatamente. O navegador precisa carregá-la primeiro.
 
-To show an image immediately, we can create it "in advance", like this:
+Para mostrar uma imagem imediatamente, podemos criá-la "com antecedência", assim:
 
 ```js
 let img = document.createElement('img');
 img.src = 'my.jpg';
 ```
 
-The browser starts loading the image and remembers it in the cache. Later, when the same image appears in the document (no matter how), it shows up immediately.
+O navegador começa a carregar a imagem e a guarda no cache. Mais tarde, quando a mesma imagem aparece no documento (não importa como), ela aparece imediatamente.
 
-**Create a function `preloadImages(sources, callback)` that loads all images from the array `sources` and, when ready, runs `callback`.**
+**Crie uma função `preloadImages(sources, callback)` que carrega todas as imagens do array `sources` e, quando prontas, executa `callback`.**
 
-For instance, this will show an `alert` after the images are loaded:
+Por exemplo, isso vai mostrar um `alert` depois que as imagens forem carregadas:
 
 ```js
 function loaded() {
-  alert("Images loaded")
+  alert("Imagens carregadas")
 }
 
 preloadImages(["1.jpg", "2.jpg", "3.jpg"], loaded);
 ```
 
-In case of an error, the function should still assume the picture "loaded".
+Em caso de erro, a função ainda deve considerar a imagem "carregada".
 
-In other words, the `callback` is executed when all images are either loaded or errored out.
+Em outras palavras, o `callback` é executado quando todas as imagens foram carregadas ou falharam.
 
-The function is useful, for instance, when we plan to show a gallery with many scrollable images, and want to be sure that all images are loaded.
+A função é útil, por exemplo, quando planejamos mostrar uma galeria com muitas imagens roláveis, e queremos ter certeza de que todas foram carregadas.
 
-In the source document you can find links to test images, and also the code to check whether they are loaded or not. It should output `300`.
+No documento de origem você pode encontrar links para imagens de teste, e também o código para verificar se elas foram carregadas ou não. Deve exibir `300`.

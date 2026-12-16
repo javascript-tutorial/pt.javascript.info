@@ -1,6 +1,6 @@
 
-The algorithm:
-1. Make `img` for every source.
-2. Add `onload/onerror` for every image.
-3. Increase the counter when either `onload` or `onerror` triggers.
-4. When the counter value equals to the sources count -- we're done: `callback()`.
+O algoritmo:
+1. Crie um `img` para cada source.
+2. Adicione `onload/onerror` para cada imagem.
+3. Aumente o contador quando `onload` ou `onerror` disparar.
+4. Quando o valor do contador for igual à quantidade de sources -- terminamos: `callback()`.

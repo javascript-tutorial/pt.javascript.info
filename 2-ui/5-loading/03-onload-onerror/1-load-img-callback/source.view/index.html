@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
 </head>
@@ -7,10 +7,10 @@
 
   <script>
     function preloadImages(sources, callback) {
-      /* your code */
+      /* seu código */
     }
 
-    // ---------- The test ----------
+    // ---------- O teste ----------
 
     let sources = [
       "https://en.js.cx/images-load/1.jpg",
@@ -18,13 +18,13 @@
       "https://en.js.cx/images-load/3.jpg"
     ];
 
-    // add random characters to prevent browser caching
+    // adiciona caracteres aleatórios para evitar o cache do navegador
     for (let i = 0; i < sources.length; i++) {
       sources[i] += '?' + Math.random();
     }
 
-    // for each image,
-    // let's create another img with the same src and check that we have its width immediately
+    // para cada imagem,
+    // vamos criar outra img com o mesmo src e verificar que temos sua largura imediatamente
     function testLoaded() {
       let widthSum = 0;
       for (let i = 0; i < sources.length; i++) {
@@ -35,7 +35,7 @@
       alert(widthSum);
     }
 
-    // every image is 100x100, the total width should be 300
+    // cada imagem é 100x100, a largura total deve ser 300
     preloadImages(sources, testLoaded);
   </script>
 
