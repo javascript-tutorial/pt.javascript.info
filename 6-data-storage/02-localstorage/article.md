@@ -1,84 +1,84 @@
 # LocalStorage, sessionStorage
 
-Web storage objects `localStorage` and `sessionStorage` allow to save key/value pairs in the browser.
+Os objetos de armazenamento web `localStorage` e `sessionStorage` permitem salvar pares de chave/valor no navegador.
 
-What's interesting about them is that the data survives a page refresh (for `sessionStorage`) and even a full browser restart (for `localStorage`). We'll see that very soon.
+O que é interessante sobre eles é que os dados sobrevivem a uma atualização da página (para `sessionStorage`) e até a uma reinicialização completa do navegador (para `localStorage`). Veremos isso muito em breve.
 
-We already have cookies. Why additional objects?
+Já temos cookies. Por que objetos adicionais?
 
-- Unlike cookies, web storage objects are not sent to server with each request. Because of that, we can store much more. Most modern browsers allow at least 5 megabytes of data (or more) and have settings to configure that.
-- Also unlike cookies, the server can't manipulate storage objects via HTTP headers. Everything's done in JavaScript.
-- The storage is bound to the origin (domain/protocol/port triplet). That is, different protocols or subdomains infer different storage objects, they can't access data from each other.
+- Ao contrário dos cookies, os objetos de armazenamento web não são enviados ao servidor a cada requisição. Por causa disso, podemos armazenar muito mais. A maioria dos navegadores modernos permite pelo menos 5 megabytes de dados (ou mais) e tem configurações para ajustar isso.
+- Também ao contrário dos cookies, o servidor não pode manipular objetos de armazenamento via cabeçalhos HTTP. Tudo é feito em JavaScript.
+- O armazenamento está vinculado à origem (a tripla domínio/protocolo/porta). Ou seja, protocolos ou subdomínios diferentes geram objetos de armazenamento diferentes, que não podem acessar os dados um do outro.
 
-Both storage objects provide the same methods and properties:
+Ambos os objetos de armazenamento fornecem os mesmos métodos e propriedades:
 
-- `setItem(key, value)` -- store key/value pair.
-- `getItem(key)` -- get the value by key.
-- `removeItem(key)` -- remove the key with its value.
-- `clear()` -- delete everything.
-- `key(index)` -- get the key on a given position.
-- `length` -- the number of stored items.
+- `setItem(key, value)` -- armazena o par chave/valor.
+- `getItem(key)` -- obtém o valor pela chave.
+- `removeItem(key)` -- remove a chave com seu valor.
+- `clear()` -- apaga tudo.
+- `key(index)` -- obtém a chave numa posição determinada.
+- `length` -- o número de itens armazenados.
 
-As you can see, it's like a `Map` collection (`setItem/getItem/removeItem`), but also allows access by index with `key(index)`.
+Como você pode ver, é como uma coleção `Map` (`setItem/getItem/removeItem`), mas também permite acesso por índice com `key(index)`.
 
-Let's see how it works.
+Vamos ver como funciona.
 
-## localStorage demo
+## Demo do localStorage
 
-The main features of `localStorage` are:
+As principais características do `localStorage` são:
 
-- Shared between all tabs and windows from the same origin.
-- The data does not expire. It remains after the browser restart and even OS reboot.
+- Compartilhado entre todas as abas e janelas da mesma origem.
+- Os dados não expiram. Permanecem após reiniciar o navegador e até depois de reiniciar o sistema operacional.
 
-For instance, if you run this code...
+Por exemplo, se você rodar este código...
 
 ```js run
 localStorage.setItem('test', 1);
 ```
 
-...And close/open the browser or just open the same page in a different window, then you can get it like this:
+...E feche/abra o navegador ou apenas abra a mesma página numa janela diferente, então você pode obtê-lo assim:
 
 ```js run
 alert( localStorage.getItem('test') ); // 1
 ```
 
-We only have to be on the same origin (domain/port/protocol), the url path can be different.
+Só precisamos estar na mesma origem (domínio/porta/protocolo), o caminho da url pode ser diferente.
 
-The `localStorage` is shared between all windows with the same origin, so if we set the data in one window, the change becomes visible in another one.
+O `localStorage` é compartilhado entre todas as janelas com a mesma origem, então se definirmos os dados numa janela, a mudança fica visível na outra.
 
-## Object-like access
+## Acesso como objeto
 
-We can also use a plain object way of getting/setting keys, like this:
+Também podemos usar uma forma de objeto comum para obter/definir chaves, assim:
 
 ```js run
-// set key
+// define a chave
 localStorage.test = 2;
 
-// get key
+// obtém a chave
 alert( localStorage.test ); // 2
 
-// remove key
+// remove a chave
 delete localStorage.test;
 ```
 
-That's allowed for historical reasons, and mostly works, but generally not recommended, because:
+Isso é permitido por razões históricas, e geralmente funciona, mas em geral não é recomendado, porque:
 
-1. If the key is user-generated, it can be anything, like `length` or `toString`, or another built-in method of `localStorage`. In that case `getItem/setItem` work fine, while object-like access fails:
+1. Se a chave for gerada pelo usuário, ela pode ser qualquer coisa, como `length` ou `toString`, ou outro método embutido de `localStorage`. Nesse caso, `getItem/setItem` funcionam bem, enquanto o acesso como objeto falha:
 
     ```js run
     let key = 'length';
-    localStorage[key] = 5; // Error, can't assign length
+    localStorage[key] = 5; // Erro, não é possível atribuir length
     ```
 
-2. There's a `storage` event, it triggers when we modify the data. That event does not happen for object-like access. We'll see that later in this chapter.
+2. Há um evento `storage`, que dispara quando modificamos os dados. Esse evento não acontece no acesso como objeto. Veremos isso mais adiante neste capítulo.
 
-## Looping over keys
+## Iterando sobre as chaves
 
-As we've seen, the methods provide "get/set/remove by key" functionality. But how to get all saved values or keys?
+Como vimos, os métodos fornecem a funcionalidade "obter/definir/remover por chave". Mas como obter todos os valores ou chaves salvos?
 
-Unfortunately, storage objects are not iterable.
+Infelizmente, os objetos de armazenamento não são iteráveis.
 
-One way is to loop over them as over an array:
+Uma forma é iterar sobre eles como se fossem um array:
 
 ```js run
 for(let i=0; i<localStorage.length; i++) {
@@ -87,29 +87,29 @@ for(let i=0; i<localStorage.length; i++) {
 }
 ```
 
-Another way is to use `for key in localStorage` loop, just as we do with regular objects.
+Outra forma é usar um laço `for key in localStorage`, assim como fazemos com objetos comuns.
 
-It iterates over keys, but also outputs few built-in fields that we don't need:
+Ele itera sobre as chaves, mas também mostra alguns campos embutidos de que não precisamos:
 
 ```js run
-// bad try
+// tentativa ruim
 for(let key in localStorage) {
-  alert(key); // shows getItem, setItem and other built-in stuff
+  alert(key); // mostra getItem, setItem e outras coisas embutidas
 }
 ```
 
-...So we need either to filter fields from the prototype with `hasOwnProperty` check:
+...Então precisamos ou filtrar os campos do protótipo com a checagem `hasOwnProperty`:
 
 ```js run
 for(let key in localStorage) {
   if (!localStorage.hasOwnProperty(key)) {
-    continue; // skip keys like "setItem", "getItem" etc
+    continue; // pula chaves como "setItem", "getItem" etc
   }
   alert(`${key}: ${localStorage.getItem(key)}`);
 }
 ```
 
-...Or just get the "own" keys with `Object.keys` and then loop over them if needed:
+...Ou simplesmente obter as chaves "próprias" com `Object.keys` e então iterar sobre elas se necessário:
 
 ```js run
 let keys = Object.keys(localStorage);
@@ -118,90 +118,90 @@ for(let key of keys) {
 }
 ```
 
-The latter works, because `Object.keys` only returns the keys that belong to the object, ignoring the prototype.
+A última funciona, porque `Object.keys` só retorna as chaves que pertencem ao objeto, ignorando o protótipo.
 
-## Strings only
+## Apenas strings
 
-Please note that both key and value must be strings.
+Note que tanto a chave quanto o valor devem ser strings.
 
-If they were any other type, like a number, or an object, they would get converted to a string automatically:
+Se fossem de qualquer outro tipo, como um número, ou um objeto, eles seriam convertidos para string automaticamente:
 
 ```js run
 localStorage.user = {name: "John"};
 alert(localStorage.user); // [object Object]
 ```
 
-We can use `JSON` to store objects though:
+Porém, podemos usar `JSON` para armazenar objetos:
 
 ```js run
 localStorage.user = JSON.stringify({name: "John"});
 
-// sometime later
+// algum tempo depois
 let user = JSON.parse( localStorage.user );
 alert( user.name ); // John
 ```
 
-Also it is possible to stringify the whole storage object, e.g. for debugging purposes:
+Também é possível converter em string o objeto de armazenamento inteiro, por exemplo para fins de depuração:
 
 ```js run
-// added formatting options to JSON.stringify to make the object look nicer
+// adicionamos opções de formatação ao JSON.stringify para deixar o objeto com aparência melhor
 alert( JSON.stringify(localStorage, null, 2) );
 ```
 
 ## sessionStorage
 
-The `sessionStorage` object is used much less often than `localStorage`.
+O objeto `sessionStorage` é usado bem menos frequentemente que `localStorage`.
 
-Properties and methods are the same, but it's much more limited:
+As propriedades e métodos são os mesmos, mas é bem mais limitado:
 
-- The `sessionStorage` exists only within the current browser tab.
-  - Another tab with the same page will have a different storage.
-  - But it is shared between iframes in the same tab (assuming they come from the same origin).
-- The data survives page refresh, but not closing/opening the tab.
+- O `sessionStorage` existe apenas dentro da aba atual do navegador.
+  - Outra aba com a mesma página terá um armazenamento diferente.
+  - Mas ele é compartilhado entre iframes na mesma aba (supondo que venham da mesma origem).
+- Os dados sobrevivem a uma atualização da página, mas não ao fechar/abrir a aba.
 
-Let's see that in action.
+Vamos ver isso em ação.
 
-Run this code...
+Rode este código...
 
 ```js run
 sessionStorage.setItem('test', 1);
 ```
 
-...Then refresh the page. Now you can still get the data:
+...Depois atualize a página. Agora você ainda consegue obter os dados:
 
 ```js run
-alert( sessionStorage.getItem('test') ); // after refresh: 1
+alert( sessionStorage.getItem('test') ); // depois de atualizar: 1
 ```
 
-...But if you open the same page in another tab, and try again there, the code above returns `null`, meaning "nothing found".
+...Mas se você abrir a mesma página em outra aba, e tentar novamente lá, o código acima retorna `null`, significando "nada encontrado".
 
-That's exactly because `sessionStorage` is bound not only to the origin, but also to the browser tab. For that reason, `sessionStorage` is used sparingly.
+Isso é exatamente porque `sessionStorage` está vinculado não só à origem, mas também à aba do navegador. Por essa razão, `sessionStorage` é usado com moderação.
 
-## Storage event
+## Evento storage
 
-When the data gets updated in `localStorage` or `sessionStorage`, [storage](https://html.spec.whatwg.org/multipage/webstorage.html#the-storageevent-interface) event triggers, with properties:
+Quando os dados são atualizados em `localStorage` ou `sessionStorage`, o evento [storage](https://html.spec.whatwg.org/multipage/webstorage.html#the-storageevent-interface) dispara, com as propriedades:
 
-- `key` – the key that was changed (`null` if `.clear()` is called).
-- `oldValue` – the old value (`null` if the key is newly added).
-- `newValue` – the new value (`null` if the key is removed).
-- `url` – the url of the document where the update happened.
-- `storageArea` – either `localStorage` or `sessionStorage` object where the update happened.
+- `key` – a chave que foi alterada (`null` se `.clear()` for chamado).
+- `oldValue` – o valor antigo (`null` se a chave for recém-adicionada).
+- `newValue` – o valor novo (`null` se a chave for removida).
+- `url` – a url do documento onde a atualização aconteceu.
+- `storageArea` – o objeto `localStorage` ou `sessionStorage` onde a atualização aconteceu.
 
-The important thing is: the event triggers on all `window` objects where the storage is accessible, except the one that caused it.
+O importante é: o evento dispara em todos os objetos `window` onde o armazenamento é acessível, exceto naquele que o causou.
 
-Let's elaborate.
+Vamos detalhar.
 
-Imagine, you have two windows with the same site in each. So `localStorage` is shared between them.
+Imagine que você tem duas janelas, cada uma com o mesmo site. Então `localStorage` é compartilhado entre elas.
 
 ```online
-You might want to open this page in two browser windows to test the code below.
+Você pode querer abrir esta página em duas janelas do navegador para testar o código abaixo.
 ```
 
-If both windows are listening for `window.onstorage`, then each one will react on updates that happened in the other one.
+Se ambas as janelas estiverem escutando `window.onstorage`, então cada uma vai reagir às atualizações que aconteceram na outra.
 
 ```js run
-// triggers on updates made to the same storage from other documents
-window.onstorage = event => { // can also use window.addEventListener('storage', event => {
+// dispara em atualizações feitas no mesmo armazenamento a partir de outros documentos
+window.onstorage = event => { // também pode-se usar window.addEventListener('storage', event => {
   if (event.key != 'now') return;
   alert(event.key + ':' + event.newValue + " at " + event.url);
 };
@@ -209,41 +209,41 @@ window.onstorage = event => { // can also use window.addEventListener('storage',
 localStorage.setItem('now', Date.now());
 ```
 
-Please note that the event also contains: `event.url` -- the url of the document where the data was updated.
+Note que o evento também contém: `event.url` -- a url do documento onde os dados foram atualizados.
 
-Also, `event.storageArea` contains the storage object -- the event is the same for both `sessionStorage` and `localStorage`, so `event.storageArea` references the one that was modified. We may even want to set something back in it, to "respond" to a change.
+Além disso, `event.storageArea` contém o objeto de armazenamento -- o evento é o mesmo tanto para `sessionStorage` quanto para `localStorage`, então `event.storageArea` referencia aquele que foi modificado. Podemos até querer definir algo de volta nele, para "responder" a uma mudança.
 
-**That allows different windows from the same origin to exchange messages.**
+**Isso permite que diferentes janelas da mesma origem troquem mensagens.**
 
-Modern browsers also support [Broadcast channel API](mdn:/api/Broadcast_Channel_API), the special API for same-origin inter-window communication, it's more full featured, but less supported. There are libraries that polyfill that API, based on `localStorage`, that make it available everywhere.
+Navegadores modernos também suportam a [Broadcast channel API](mdn:/api/Broadcast_Channel_API), a API especial para comunicação entre janelas da mesma origem, que é mais completa, mas menos suportada. Há bibliotecas que fazem polyfill dessa API, baseadas em `localStorage`, que a tornam disponível em todo lugar.
 
-## Summary
+## Resumo
 
-Web storage objects `localStorage` and `sessionStorage` allow to store key/value pairs in the browser.
+Os objetos de armazenamento web `localStorage` e `sessionStorage` permitem armazenar pares de chave/valor no navegador.
 
-- Both `key` and `value` must be strings.
-- The limit is 5mb+, depends on the browser.
-- They do not expire.
-- The data is bound to the origin (domain/port/protocol).
+- Tanto `key` quanto `value` devem ser strings.
+- O limite é de 5mb+, depende do navegador.
+- Eles não expiram.
+- Os dados estão vinculados à origem (domínio/porta/protocolo).
 
 | `localStorage` | `sessionStorage` |
 |----------------|------------------|
-| Shared between all tabs and windows with the same origin | Visible within a browser tab, including iframes from the same origin |
-| Survives browser restart | Survives page refresh (but not tab close) |
+| Compartilhado entre todas as abas e janelas com a mesma origem | Visível dentro de uma aba do navegador, incluindo iframes da mesma origem |
+| Sobrevive a reinicialização do navegador | Sobrevive a atualização da página (mas não ao fechar a aba) |
 
 API:
 
-- `setItem(key, value)` -- store key/value pair.
-- `getItem(key)` -- get the value by key.
-- `removeItem(key)` -- remove the key with its value.
-- `clear()` -- delete everything.
-- `key(index)` -- get the key number `index`.
-- `length` -- the number of stored items.
-- Use `Object.keys` to get all keys.
-- We access keys as object properties, in that case `storage` event isn't triggered.
+- `setItem(key, value)` -- armazena o par chave/valor.
+- `getItem(key)` -- obtém o valor pela chave.
+- `removeItem(key)` -- remove a chave com seu valor.
+- `clear()` -- apaga tudo.
+- `key(index)` -- obtém a chave número `index`.
+- `length` -- o número de itens armazenados.
+- Use `Object.keys` para obter todas as chaves.
+- Acessamos as chaves como propriedades do objeto, nesse caso o evento `storage` não é disparado.
 
-Storage event:
+Evento storage:
 
-- Triggers on `setItem`, `removeItem`, `clear` calls.
-- Contains all the data about the operation (`key/oldValue/newValue`), the document `url` and the storage object `storageArea`.
-- Triggers on all `window` objects that have access to the storage except the one that generated it (within a tab for `sessionStorage`, globally for `localStorage`).
+- Dispara nas chamadas `setItem`, `removeItem`, `clear`.
+- Contém todos os dados sobre a operação (`key/oldValue/newValue`), a `url` do documento e o objeto de armazenamento `storageArea`.
+- Dispara em todos os objetos `window` que têm acesso ao armazenamento, exceto aquele que o gerou (dentro de uma aba para `sessionStorage`, globalmente para `localStorage`).
