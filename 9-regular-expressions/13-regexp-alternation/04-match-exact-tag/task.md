@@ -1,13 +1,13 @@
-# Find the full tag
+# Encontre a tag completa
 
-Write a regexp to find the tag `<style...>`. It should match the full tag: it may have no attributes  `<style>` or have several of them `<style type="..." id="...">`.
+Escreva uma regexp para encontrar a tag `<style...>`. Ela deve corresponder à tag completa: pode não ter atributos `<style>` ou ter vários deles `<style type="..." id="...">`.
 
-...But the regexp should not match `<styler>`!
+...Mas a regexp não deve corresponder a `<styler>`!
 
-For instance:
+Por exemplo:
 
 ```js
-let regexp = /your regexp/g;
+let regexp = /sua regexp/g;
 
 alert( '<style> <styler> <style test="...">'.match(regexp) ); // <style>, <style test="...">
 ```

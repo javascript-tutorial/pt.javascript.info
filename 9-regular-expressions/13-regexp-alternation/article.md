@@ -1,14 +1,14 @@
-# Alternation (OR) |
+# Alternação (OU) |
 
-Alternation is the term in regular expression that is actually a simple "OR".
+Alternação é o termo em expressão regular que, na verdade, é um simples "OU".
 
-In a regular expression it is denoted with a vertical line character `pattern:|`.
+Numa expressão regular, ela é denotada com um caractere de barra vertical `pattern:|`.
 
-For instance, we need to find programming languages: HTML, PHP, Java or JavaScript.
+Por exemplo, precisamos encontrar linguagens de programação: HTML, PHP, Java ou JavaScript.
 
-The corresponding regexp: `pattern:html|php|java(script)?`.
+A regexp correspondente: `pattern:html|php|java(script)?`.
 
-A usage example:
+Um exemplo de uso:
 
 ```js run
 let regexp = /html|php|css|java(script)?/gi;
@@ -18,50 +18,50 @@ let str = "First HTML appeared, then CSS, then JavaScript";
 alert( str.match(regexp) ); // 'HTML', 'CSS', 'JavaScript'
 ```
 
-We already saw a similar thing -- square brackets. They allow to choose between multiple characters, for instance `pattern:gr[ae]y` matches `match:gray` or `match:grey`.
+Já vimos algo parecido -- colchetes. Eles permitem escolher entre múltiplos caracteres, por exemplo `pattern:gr[ae]y` corresponde a `match:gray` ou `match:grey`.
 
-Square brackets allow only characters or character classes. Alternation allows any expressions. A regexp `pattern:A|B|C` means one of expressions `A`, `B` or `C`.
+Colchetes permitem apenas caracteres ou classes de caracteres. Alternação permite qualquer expressão. Uma regexp `pattern:A|B|C` significa uma das expressões `A`, `B` ou `C`.
 
-For instance:
+Por exemplo:
 
-- `pattern:gr(a|e)y` means exactly the same as `pattern:gr[ae]y`.
-- `pattern:gra|ey` means `match:gra` or `match:ey`.
+- `pattern:gr(a|e)y` significa exatamente o mesmo que `pattern:gr[ae]y`.
+- `pattern:gra|ey` significa `match:gra` ou `match:ey`.
 
-To apply alternation to a chosen part of the pattern, we can enclose it in parentheses:
-- `pattern:I love HTML|CSS` matches `match:I love HTML` or `match:CSS`.
-- `pattern:I love (HTML|CSS)` matches `match:I love HTML` or `match:I love CSS`.
+Para aplicar a alternação a uma parte escolhida do padrão, podemos envolvê-la em parênteses:
+- `pattern:I love HTML|CSS` corresponde a `match:I love HTML` ou `match:CSS`.
+- `pattern:I love (HTML|CSS)` corresponde a `match:I love HTML` ou `match:I love CSS`.
 
-## Example: regexp for time
+## Exemplo: regexp para hora
 
-In previous articles there was a task to build a regexp for searching time in the form `hh:mm`, for instance `12:00`. But a simple `pattern:\d\d:\d\d` is too vague. It accepts `25:99` as the time (as 99 minutes match the pattern, but that time is invalid).
+Em artigos anteriores, havia uma tarefa para construir uma regexp para buscar horas no formato `hh:mm`, por exemplo `12:00`. Mas uma simples `pattern:\d\d:\d\d` é vaga demais. Ela aceita `25:99` como hora válida (já que 99 minutos corresponde ao padrão, mas essa hora é inválida).
 
-How can we make a better pattern?
+Como podemos fazer um padrão melhor?
 
-We can use more careful matching. First, the hours:
+Podemos usar uma correspondência mais cuidadosa. Primeiro, as horas:
 
-- If the first digit is `0` or `1`, then the next digit can be any: `pattern:[01]\d`.
-- Otherwise, if the first digit is `2`, then the next must be `pattern:[0-3]`.
-- (no other first digit is allowed)
+- Se o primeiro dígito é `0` ou `1`, então o próximo dígito pode ser qualquer um: `pattern:[01]\d`.
+- Caso contrário, se o primeiro dígito é `2`, então o próximo deve ser `pattern:[0-3]`.
+- (nenhum outro primeiro dígito é permitido)
 
-We can write both variants in a regexp using alternation: `pattern:[01]\d|2[0-3]`.
+Podemos escrever ambas as variantes numa regexp usando alternação: `pattern:[01]\d|2[0-3]`.
 
-Next, minutes must be from `00` to `59`. In the regular expression language that can be written as `pattern:[0-5]\d`: the first digit `0-5`, and then any digit.
+Em seguida, os minutos devem ir de `00` a `59`. Na linguagem de expressão regular, isso pode ser escrito como `pattern:[0-5]\d`: o primeiro dígito `0-5`, e depois qualquer dígito.
 
-If we glue hours and minutes together, we get the pattern: `pattern:[01]\d|2[0-3]:[0-5]\d`.
+Se juntarmos horas e minutos, obtemos o padrão: `pattern:[01]\d|2[0-3]:[0-5]\d`.
 
-We're almost done, but there's a problem. The alternation `pattern:|` now happens to be between `pattern:[01]\d` and `pattern:2[0-3]:[0-5]\d`.
+Estamos quase terminando, mas há um problema. A alternação `pattern:|` agora acaba ficando entre `pattern:[01]\d` e `pattern:2[0-3]:[0-5]\d`.
 
-That is: minutes are added to the second alternation variant, here's a clear picture:
+Ou seja: os minutos são adicionados à segunda variante da alternação, aqui está um quadro claro:
 
 ```
 [01]\d  |  2[0-3]:[0-5]\d
 ```
 
-That pattern looks for `pattern:[01]\d` or `pattern:2[0-3]:[0-5]\d`.
+Esse padrão procura por `pattern:[01]\d` ou `pattern:2[0-3]:[0-5]\d`.
 
-But that's wrong, the alternation should only be used in the "hours" part of the regular expression, to allow `pattern:[01]\d` OR `pattern:2[0-3]`. Let's correct that by enclosing "hours" into parentheses: `pattern:([01]\d|2[0-3]):[0-5]\d`.
+Mas isso está errado, a alternação deveria ser usada apenas na parte das "horas" da expressão regular, para permitir `pattern:[01]\d` OU `pattern:2[0-3]`. Vamos corrigir isso envolvendo as "horas" em parênteses: `pattern:([01]\d|2[0-3]):[0-5]\d`.
 
-The final solution:
+A solução final:
 
 ```js run
 let regexp = /([01]\d|2[0-3]):[0-5]\d/g;
