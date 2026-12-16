@@ -1,12 +1,12 @@
-# Scrolling
+# Rolagem
 
-The `scroll` event allows reacting to a page or element scrolling. There are quite a few good things we can do here.
+O evento `scroll` permite reagir à rolagem de uma página ou de um elemento. Há bastante coisa boa que podemos fazer aqui.
 
-For instance:
-- Show/hide additional controls or information depending on where in the document the user is.
-- Load more data when the user scrolls down till the end of the page.
+Por exemplo:
+- Mostrar/esconder controles ou informações adicionais dependendo de onde o usuário está no documento.
+- Carregar mais dados quando o usuário rolar para baixo até o fim da página.
 
-Here's a small function to show the current scroll:
+Aqui está uma pequena função para mostrar a rolagem atual:
 
 ```js autorun
 window.addEventListener('scroll', function() {
@@ -15,23 +15,23 @@ window.addEventListener('scroll', function() {
 ```
 
 ```online
-In action:
+Em ação:
 
-Current scroll = <b id="showScroll">scroll the window</b>
+Rolagem atual = <b id="showScroll">role a janela</b>
 ```
 
-The `scroll` event works both on the `window` and on scrollable elements.
+O evento `scroll` funciona tanto no `window` quanto em elementos roláveis.
 
-## Prevent scrolling
+## Impedir a rolagem
 
-How do we make something unscrollable?
+Como fazemos algo não-rolável?
 
-We can't prevent scrolling by using `event.preventDefault()` in `onscroll` listener, because it triggers *after* the scroll has already happened.
+Não podemos impedir a rolagem usando `event.preventDefault()` no manipulador de `onscroll`, porque ele dispara *depois* que a rolagem já aconteceu.
 
-But we can prevent scrolling by `event.preventDefault()` on an event that causes the scroll, for instance `keydown` event for `key:pageUp` and `key:pageDown`.
+Mas podemos impedir a rolagem com `event.preventDefault()` num evento que causa a rolagem, por exemplo o evento `keydown` para `key:pageUp` e `key:pageDown`.
 
-If we add an event handler to these events and `event.preventDefault()` in it, then the scroll won't start.
+Se adicionarmos um manipulador de evento a esses eventos e `event.preventDefault()` nele, a rolagem não vai começar.
 
-There are many ways to initiate a scroll, so it's more reliable to use CSS, `overflow` property.
+Há muitas formas de iniciar uma rolagem, então é mais confiável usar a propriedade CSS `overflow`.
 
-Here are few tasks that you can solve or look through to see applications of `onscroll`.
+Aqui estão algumas tarefas que você pode resolver ou examinar para ver aplicações de `onscroll`.

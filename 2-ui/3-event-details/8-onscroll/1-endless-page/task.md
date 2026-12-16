@@ -2,19 +2,19 @@ importance: 5
 
 ---
 
-# Endless page
+# Página infinita
 
-Create an endless page. When a visitor scrolls it to the end, it auto-appends current date-time to the text (so that a visitor can scroll more).
+Crie uma página infinita. Quando um visitante rolar até o fim, ela adiciona automaticamente a data e hora atuais ao texto (para que o visitante possa rolar mais).
 
-Like this:
+Como esta:
 
 [iframe src="solution" height=200]
 
-Please note two important features of the scroll:
+Observe duas características importantes da rolagem:
 
-1. **The scroll is "elastic".** We can scroll a little beyond the document start or end in some browsers/devices (empty space below is shown, and then the document will automatically "bounces back" to normal).
-2. **The scroll is imprecise.** When we scroll to page end, then we may be in fact like 0-50px away from the real document bottom.
+1. **A rolagem é "elástica".** Podemos rolar um pouco além do início ou fim do documento em alguns navegadores/dispositivos (um espaço vazio abaixo é mostrado, e então o documento automaticamente "volta" ao normal).
+2. **A rolagem é imprecisa.** Quando rolamos até o fim da página, podemos na verdade estar algo como 0-50px longe do fim real do documento.
 
-So, "scrolling to the end" should mean that the visitor is no more than 100px away from the document end.
+Então, "rolar até o fim" deve significar que o visitante está a não mais do que 100px do fim do documento.
 
-P.S. In real life we may want to show "more messages" or "more goods".
+P.S. Na vida real, talvez queiramos mostrar "mais mensagens" ou "mais produtos".

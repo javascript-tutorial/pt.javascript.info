@@ -1,65 +1,65 @@
-The core of the solution is a function that adds more dates to the page (or loads more stuff in real-life) while we're at the page end.
+O núcleo da solução é uma função que adiciona mais datas à página (ou carrega mais conteúdo na vida real) enquanto estamos no fim da página.
 
-We can call it immediately and add as a `window.onscroll` handler.
+Podemos chamá-la imediatamente e adicioná-la como manipulador de `window.onscroll`.
 
-The most important question is: "How do we detect that the page is scrolled to bottom?"
+A pergunta mais importante é: "Como detectamos que a página foi rolada até o fim?"
 
-Let's use window-relative coordinates.
+Vamos usar coordenadas relativas à janela.
 
-The document is represented (and contained) within `<html>` tag, that is `document.documentElement`.
+O documento é representado (e contido) dentro da tag `<html>`, que é `document.documentElement`.
 
-We can get window-relative coordinates of the whole document as `document.documentElement.getBoundingClientRect()`, the `bottom` property will be window-relative coordinate of the document bottom.
+Podemos obter coordenadas relativas à janela de todo o documento com `document.documentElement.getBoundingClientRect()`; a propriedade `bottom` será a coordenada relativa à janela do fim do documento.
 
-For instance, if the height of the whole HTML document is `2000px`, then:
+Por exemplo, se a altura de todo o documento HTML é `2000px`, então:
 
 ```js
-// when we're on the top of the page
-// window-relative top = 0
+// quando estamos no topo da página
+// topo relativo à janela = 0
 document.documentElement.getBoundingClientRect().top = 0
 
-// window-relative bottom = 2000
-// the document is long, so that is probably far beyond the window bottom
+// fim relativo à janela = 2000
+// o documento é longo, então isso provavelmente está bem além do fim da janela
 document.documentElement.getBoundingClientRect().bottom = 2000
 ```
 
-If we scroll `500px` below, then:
+Se rolarmos `500px` para baixo, então:
 
 ```js
-// document top is above the window 500px
+// o topo do documento está 500px acima da janela
 document.documentElement.getBoundingClientRect().top = -500
-// document bottom is 500px closer
+// o fim do documento está 500px mais próximo
 document.documentElement.getBoundingClientRect().bottom = 1500
 ```
 
-When we scroll till the end, assuming that the window height is `600px`:
+Quando rolamos até o fim, supondo que a altura da janela seja `600px`:
 
 
 ```js
-// document top is above the window 1400px
+// o topo do documento está 1400px acima da janela
 document.documentElement.getBoundingClientRect().top = -1400
-// document bottom is below the window 600px
+// o fim do documento está 600px abaixo da janela
 document.documentElement.getBoundingClientRect().bottom = 600
 ```
 
-Please note that the `bottom` can't be `0`, because it never reaches the window top. The lowest limit of the `bottom` coordinate is the window height (we assumed it to be `600`), we can't scroll it any more up.
+Observe que `bottom` nunca pode ser `0`, porque ele nunca alcança o topo da janela. O limite mínimo da coordenada `bottom` é a altura da janela (supomos que seja `600`), não podemos rolar mais para cima do que isso.
 
-We can obtain the window height as `document.documentElement.clientHeight`.
+Podemos obter a altura da janela com `document.documentElement.clientHeight`.
 
-For our task, we need to know when the document bottom is not no more than `100px` away from it (that is: `600-700px`, if the height is `600`).
+Para nossa tarefa, precisamos saber quando o fim do documento está a não mais do que `100px` de distância dele (ou seja: `600-700px`, se a altura for `600`).
 
-So here's the function:
+Então aqui está a função:
 
 ```js
 function populate() {
   while(true) {
-    // document bottom
+    // fim do documento
     let windowRelativeBottom = document.documentElement.getBoundingClientRect().bottom;
 
-    // if the user hasn't scrolled far enough (>100px to the end)
+    // se o usuário ainda não rolou o suficiente (>100px até o fim)
     if (windowRelativeBottom > document.documentElement.clientHeight + 100) break;
     
-    // let's add more data
-    document.body.insertAdjacentHTML("beforeend", `<p>Date: ${new Date()}</p>`);
+    // vamos adicionar mais dados
+    document.body.insertAdjacentHTML("beforeend", `<p>Data: ${new Date()}</p>`);
   }
 }
 ```
