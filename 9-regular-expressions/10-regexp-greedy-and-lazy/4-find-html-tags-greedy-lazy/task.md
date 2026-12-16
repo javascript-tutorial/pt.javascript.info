@@ -1,15 +1,15 @@
-# Find HTML tags
+# Encontre tags HTML
 
-Create a regular expression to find all (opening and closing) HTML tags with their attributes.
+Crie uma expressão regular para encontrar todas as tags HTML (de abertura e fechamento) com seus atributos.
 
-An example of use:
+Um exemplo de uso:
 
 ```js run
-let regexp = /your regexp/g;
+let regexp = /sua regexp/g;
 
 let str = '<> <a href="/"> <input type="radio" checked> <b>';
 
 alert( str.match(regexp) ); // '<a href="/">', '<input type="radio" checked>', '<b>'
 ```
 
-Here we assume that tag attributes may not contain `<` and `>` (inside quotes too), that simplifies things a bit.
+Aqui assumimos que os atributos da tag não podem conter `<` e `>` (mesmo dentro de aspas), isso simplifica um pouco as coisas.

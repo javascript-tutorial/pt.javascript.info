@@ -1,6 +1,6 @@
-# A match for /d+? d+?/
+# Uma correspondência para /d+? d+?/
 
-What's the match here?
+Qual é a correspondência aqui?
 
 ```js
 alert( "123 456".match(/\d+? \d+?/g) ); // ?
