@@ -1,13 +1,13 @@
-# Fetch users from GitHub
+# Buscar usuários do GitHub
 
-Create an async function `getUsers(names)`, that gets an array of GitHub logins, fetches the users from GitHub and returns an array of GitHub users.
+Crie uma função assíncrona `getUsers(names)`, que recebe um array de logins do GitHub, busca os usuários do GitHub e retorna um array de usuários do GitHub.
 
-The GitHub url with user information for the given `USERNAME` is: `https://api.github.com/users/USERNAME`.
+A URL do GitHub com informações do usuário para o `USERNAME` dado é: `https://api.github.com/users/USERNAME`.
 
-There's a test example in the sandbox.
+Há um exemplo de teste na sandbox.
 
-Important details:
+Detalhes importantes:
 
-1. There should be one `fetch` request per user.
-2. Requests shouldn't wait for each other. So that the data arrives as soon as possible.
-3. If any request fails, or if there's no such user, the function should return `null` in the resulting array.
+1. Deve haver uma requisição `fetch` por usuário.
+2. As requisições não devem esperar umas pelas outras. Para que os dados cheguem o mais rápido possível.
+3. Se qualquer requisição falhar, ou se não houver tal usuário, a função deve retornar `null` no array resultante.

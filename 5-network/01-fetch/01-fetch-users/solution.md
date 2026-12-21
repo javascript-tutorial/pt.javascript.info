@@ -1,11 +1,10 @@
+Para buscar um usuário, precisamos de: `fetch('https://api.github.com/users/USERNAME')`.
 
-To fetch a user we need: `fetch('https://api.github.com/users/USERNAME')`.
+Se a resposta tiver status `200`, chamamos `.json()` para ler o objeto JS.
 
-If the response has status `200`, call `.json()` to read the JS object.
+Caso contrário, se um `fetch` falhar, ou a resposta tiver status diferente de 200, simplesmente retornamos `null` no array resultante.
 
-Otherwise, if a `fetch` fails, or the response has non-200 status, we just return `null` in the resulting array.
-
-So here's the code:
+Então aqui está o código:
 
 ```js demo
 async function getUsers(names) {
@@ -33,8 +32,8 @@ async function getUsers(names) {
 }
 ```
 
-Please note: `.then` call is attached directly to `fetch`, so that when we have the response, it doesn't wait for other fetches, but starts to read `.json()` immediately.
+Observe: a chamada `.then` é anexada diretamente ao `fetch`, de modo que, quando temos a resposta, ela não espera por outros fetches, mas começa a ler `.json()` imediatamente.
 
-If we used `await Promise.all(names.map(name => fetch(...)))`, and call `.json()` on the results, then it would wait for all fetches to respond. By adding `.json()` directly to each `fetch`, we ensure that individual fetches start reading data as JSON without waiting for each other.
+Se usássemos `await Promise.all(names.map(name => fetch(...)))` e chamássemos `.json()` nos resultados, ele esperaria que todos os fetches respondessem. Ao adicionar `.json()` diretamente a cada `fetch`, garantimos que fetches individuais comecem a ler os dados como JSON sem esperar uns pelos outros.
 
-That's an example of how low-level Promise API can still be useful even if we mainly use `async/await`.
+Esse é um exemplo de como a API de Promises de baixo nível ainda pode ser útil, mesmo que usemos principalmente `async/await`.
